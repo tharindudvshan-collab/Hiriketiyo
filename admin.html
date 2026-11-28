@@ -687,7 +687,10 @@ function prodCard(p){
     <label>Product name<input type="text" class="f-t" maxlength="80" value="${esc(p.title)}"></label>
     <div class="sh-two"><label>Price (LKR)<input type="number" class="f-p" min="0" step="0.01" value="${p.price||""}" placeholder="e.g. 2500"></label>
     <label>Availability<select class="f-s">${opt(p.status||"in",[["in","In stock"],["order","Made to order"],["out","Sold out"]])}</select></label></div>
-    <label>Category (optional, e.g. Batik)<input type="text" class="f-c" maxlength="40" value="${esc(p.cat||"")}"></label>
+    <label>Category (optional, e.g. Fashion, Batik)<input type="text" class="f-c" maxlength="40" value="${esc(p.cat||"")}"></label>
+    <label>Fashion collection<select class="f-g">${opt(p.gender||"",[["","Not fashion"],["women","Women"],["men","Men"],["unisex","Unisex (shows under both)"]])}</select></label>
+    <div class="sh-two"><label>Sizes (comma separated)<input type="text" class="f-sz" maxlength="120" value="${esc(p.sizes||"")}" placeholder="S, M, L, XL"></label>
+    <label>Colours (comma separated)<input type="text" class="f-cl" maxlength="200" value="${esc(p.colors||"")}" placeholder="Indigo, Cream:#f1e8d4, Black"></label></div>
     <label>Description<textarea class="f-d" maxlength="1500" placeholder="Material, size, who made it, care instructions...">${esc(p.desc||"")}</textarea></label>
     <label>Photos (the first is the main photo)</label><div class="sh-imgs"></div>
     <label class="sh-cb"><input type="checkbox" class="f-v"${p.show===false?"":" checked"}> Show on the website</label>
@@ -712,7 +715,7 @@ function prodCard(p){
           const up=await sb.storage.from(BUCKET).upload(path,stage[k].blob,{contentType:"image/webp",cacheControl:"31536000"});
           if(up.error)throw up.error;u=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
         if(u)out.push(u)}
-      Object.assign(p,{title,price:Math.round(pr*100)/100,status:$(".f-s",d).value,cat:$(".f-c",d).value.trim(),desc:$(".f-d",d).value.trim(),show:$(".f-v",d).checked,imgs:out});delete p._new;
+      Object.assign(p,{title,price:Math.round(pr*100)/100,status:$(".f-s",d).value,cat:$(".f-c",d).value.trim(),gender:$(".f-g",d).value,sizes:$(".f-sz",d).value.trim(),colors:$(".f-cl",d).value.trim(),desc:$(".f-d",d).value.trim(),show:$(".f-v",d).checked,imgs:out});delete p._new;
       const r=await saveShop();if(r.error)throw r.error;
       openS.add(p.id);buildShop();toast("Product saved. The live Shopping page now shows it.","ok");$("#reload").click()
     }catch(x){msg("Save failed: "+(x.message||"unknown error")+". Make sure you are signed in as the admin email.","no");b.disabled=false}};
