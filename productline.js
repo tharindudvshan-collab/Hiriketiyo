@@ -35,7 +35,7 @@ function build(list){
 function place(){
   const pg=document.querySelector('.page.on');
   if(!pg||!current.length||pg.id==='shop'){sec.remove();return}
-  const kids=[...pg.children].filter(e=>e!==sec&&!/^(SCRIPT|STYLE)$/.test(e.tagName));if(!kids.length)return;
+  const kids=[...pg.children].filter(e=>e!==sec&&!e.classList.contains('mdr')&&!/^(SCRIPT|STYLE)$/.test(e.tagName));if(!kids.length)return;
   const at=kids[Math.max(0,Math.ceil(kids.length/2)-1)];
   if(sec.parentElement===pg&&at.nextElementSibling===sec)return;
   at.after(sec);

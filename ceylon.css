@@ -8,13 +8,12 @@ h1,h2,h3,h4{font-family:var(--script);font-weight:500;letter-spacing:.005em}
 h2{font-size:clamp(2rem,4.2vw,3.1rem)}h3{font-size:clamp(1.35rem,2.2vw,1.7rem)}
 /* mandala ornament */
 .hero,.dhero,footer,.pline{position:relative;overflow:clip}
-.mdl{position:absolute;pointer-events:none;z-index:1;width:min(120vw,820px);aspect-ratio:1;left:50%;top:50%;margin:calc(min(120vw,820px)/-2) 0 0 calc(min(120vw,820px)/-2);background:var(--mdl) center/contain no-repeat;opacity:.3;animation:mdlSpin 360s linear infinite}
+.mdl{position:absolute;pointer-events:none;z-index:1;width:min(120vw,820px);aspect-ratio:1;left:50%;top:50%;margin:calc(min(120vw,820px)/-2) 0 0 calc(min(120vw,820px)/-2);background:var(--mdl) center/contain no-repeat;opacity:.42;animation:mdlSpin 360s linear infinite}
 footer .mdl{top:100%;left:88%;width:min(90vw,560px);margin:calc(min(90vw,560px)/-2) 0 0 calc(min(90vw,560px)/-2);opacity:.28}
-.pline .mdl{background-image:var(--mdl-d);width:min(70vw,420px);margin:calc(min(70vw,420px)/-2) 0 0 calc(min(70vw,420px)/-2);top:0;opacity:.14}
 @keyframes mdlSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.mdl{animation:none}}
 /* header and ornaments */
-.hd{border-bottom:1px solid #c2a15a66;background:linear-gradient(180deg,#0a2e2bf5,#0d3a36eb)}
+.hd{border-bottom:2px solid;border-image:linear-gradient(90deg,#e8a317,#d4325c,#0fa3a8,#3f9a5f,#e8a317) 1;background:linear-gradient(180deg,#0a2e2bf5,#0d3a36eb)}
 .dhero h2,.ph h2{text-shadow:0 2px 24px #0008}
 .dhero h2::after,.ph h2::after{content:"";display:block;width:132px;height:12px;margin:.55rem auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 12'%3E%3Cpath d='M0 6h50M82 6h50' stroke='%23d9c28a' stroke-width='.8'/%3E%3Cpath d='M66 1l4 5-4 5-4-5z' fill='%23d9c28a'/%3E%3Cpath d='M54 6l4-3 4 3-4 3zM70 6l4-3 4 3-4 3z' fill='none' stroke='%23d9c28a' stroke-width='.8'/%3E%3C/svg%3E") center/contain no-repeat}
 /* buttons and cards: square, gold-edged, with an engraved inner frame */
@@ -22,22 +21,33 @@ footer .mdl{top:100%;left:88%;width:min(90vw,560px);margin:calc(min(90vw,560px)/
 .btn:hover,.btn:focus-visible{background:var(--ink);color:#f3e7c4;border-color:var(--ink)}
 .card,.svc,.dpl,.sp{border:1px solid var(--line);border-radius:2px;background:var(--card);box-shadow:none;outline:1px solid #b8964c4d;outline-offset:-7px}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-/* product line: luxury, minimal. Ivory, hairlines, quiet type, nothing else */
-.pline{background:var(--paper);color:var(--ink);padding:4.2rem 0 3.4rem;border-block:1px solid #b8964c80}
+/* product line: minimalist boxes, endless run, hairlines, one colour accent */
+.pline{background:var(--paper);color:var(--ink);padding:3.4rem 0 3rem;border-block:1px solid transparent;border-image:linear-gradient(90deg,#e8a317,#d4325c,#0fa3a8,#3f9a5f,#e8a317) 1}
 .pline::before,.pline::after{display:none}
+.pline .mdl{background-image:var(--mdl-d);width:min(70vw,420px);margin:calc(min(70vw,420px)/-2) 0 0 calc(min(70vw,420px)/-2);top:0;opacity:.16}
 .pl-hd h2{font-size:clamp(1.7rem,3vw,2.3rem);color:var(--ink)}
 .pl-hd h2::after{display:none}
 .pl-hd p{margin:.2rem 0 0;font:300 .7rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
-.pl-run{position:relative;z-index:2}
-.pl-i{width:clamp(130px,14vw,170px);margin:0 clamp(1rem,2.2vw,1.8rem)}
-.pl-f{aspect-ratio:4/5;border-radius:0;border:0;background:#efe6d0;box-shadow:none;color:#8a6a2c;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.pl-f img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.pl-i:hover .pl-f,.pl-i:focus-visible .pl-f{transform:none;border:0;box-shadow:none}
-.pl-i:hover .pl-f img{transform:scale(1.045)}
-.pl-n{margin-top:.9rem;font:500 1.15rem/1.2 var(--script);color:var(--ink)}
-.pl-p{margin-top:.25rem;font:300 .62rem var(--sans);letter-spacing:.26em;color:var(--cin)}
-.pl-all{position:relative;z-index:2;margin-top:1.8rem;font:400 .64rem var(--sans);letter-spacing:.34em;color:var(--ink);border-bottom:1px solid var(--gold)}
+.pl-run{position:relative;z-index:2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.pline:hover .pl-t{animation-play-state:paused}
+.pl-i{display:flex;flex-direction:column;flex:none;width:clamp(150px,15vw,184px);margin:0 .5rem;padding:.55rem .55rem .75rem;background:#fffdf7;border:1px solid var(--line);border-radius:2px;text-align:left;text-decoration:none;color:var(--ink);box-shadow:none;transition:border-color .25s,transform .35s cubic-bezier(.22,1,.36,1)}
+.pl-i:hover,.pl-i:focus-visible{border-color:var(--gold);transform:translateY(-3px)}
+.pl-f{display:block;position:relative;width:100%;aspect-ratio:1/1;border-radius:0;border:0;background:#f1e9d4;overflow:hidden;box-shadow:none;color:#8a6a2c;transform:none!important}
+.pl-f img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.pl-f svg{position:absolute;inset:0;margin:auto;width:40%;height:40%}
+.pl-i:hover .pl-f img{transform:scale(1.05)}
+.pl-n{display:block;margin:.7rem .2rem 0;font:500 1.05rem/1.2 var(--script);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-p{display:block;margin:.3rem .2rem 0;font:400 .62rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--cin)}
+.pl-i::after{content:"";display:block;height:2px;width:22px;margin:.7rem .2rem 0;background:linear-gradient(90deg,#e8a317,#d4325c);transition:width .35s}
+.pl-i:hover::after{width:56px}
+.pl-all{position:relative;z-index:2;margin-top:1.6rem;font:400 .64rem var(--sans);letter-spacing:.34em;color:var(--ink);border-bottom:1px solid var(--gold)}
 .pl-all:hover{color:var(--cin)}
+/* small random mandalas (placed by mandala.js on every page) */
+.page{position:relative;overflow:clip}
+.mdr{position:absolute;z-index:1;pointer-events:none;background-position:center;background-size:contain;background-repeat:no-repeat;opacity:0;transform:rotate(var(--r0));transition:opacity 1.6s ease}
+.mdr.in{opacity:var(--o);animation:mdrSpin var(--d) linear infinite}
+@keyframes mdrSpin{from{transform:rotate(var(--r0))}to{transform:rotate(var(--r1))}}
+@media (prefers-reduced-motion:reduce){.mdr.in{animation:none}}
 /* shop: gender tabs, colour swatches, size chips */
 .shop-gen{display:flex;gap:0;border:1px solid var(--gold)}
 .shop-gen button{flex:1;min-height:40px;padding:0 1.2rem;border:0;background:none;font:400 .68rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);cursor:pointer}
