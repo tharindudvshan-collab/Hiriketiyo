@@ -44,3 +44,7 @@ function scatter(pg){
 const go=()=>requestAnimationFrame(()=>scatter(document.querySelector('.page.on')));
 addEventListener('hashchange',go);go();
 })();
+
+/* the commercial-disclosure note must never show to customers: remove it wherever it appears (even from an old cached page) */
+(()=>{const kill=()=>document.querySelectorAll('p,div,small,span').forEach(e=>{if(e.children.length===0&&/^\s*Commercial disclosure:/i.test(e.textContent))e.remove()});
+kill();new MutationObserver(kill).observe(document.body,{childList:true,subtree:true});})();
