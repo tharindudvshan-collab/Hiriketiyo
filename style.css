@@ -1107,3 +1107,63 @@ dialog#sed .se-x{position:sticky;top:0;grid-column:2;grid-row:1;justify-self:end
 .sf-card{border-radius:18px;box-shadow:0 16px 34px -22px #04303d88;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s}.sf-card:hover{transform:translateY(-4px);box-shadow:0 26px 44px -22px #04303d99}
 .sf-ph{background:linear-gradient(145deg,#0b2e33,#087F83 70%,#2bb3b7)}.sf-hd h3{font:400 1.5rem var(--script)}
 @media(prefers-reduced-motion:reduce){.se-card,.sf-card,.se-ph img{transition:none}.se-card:hover,.sf-card:hover{transform:none}}
+
+/* ===== Balanced card grids (every page): fixed columns so rows fill the width with no empty slots =====
+   Desktop 4 across, tablet 2 across, phone 1. Counts that don't divide evenly (3, 5, 6, 7) get their own layout below. */
+:root{--gg:clamp(1rem,1.4vw,1.6rem)}
+
+/* 8 cards -> 4 x 2 (Discover > Nearby, Do HIRIKETIYO categories) */
+.dpl-grid,#d-places .dpl-grid,.dgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gg);align-items:stretch}
+.dpl-grid>.dpl{min-width:0;height:100%}
+.dpl .bd{padding:clamp(1.05rem,1.3vw,1.5rem)}
+.dpl h4{font-size:clamp(1.25rem,.9vw + .95rem,1.55rem);line-height:1.2;overflow-wrap:anywhere}
+.dpl .dact{display:flex;flex-wrap:wrap;gap:.55rem}
+.dpl .dbtn{flex:1 1 auto;justify-content:center;white-space:nowrap}
+
+/* 6 cards -> 3 x 2 (Home services, Experiences "things to do") */
+.svc-grid,.xthings{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gg)}
+
+/* 4 facts -> 4 across */
+.facts,.dfacts{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gg);max-width:none}
+
+/* 3 cards -> 3 across */
+.dcards,.tp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gg)}
+
+/* Services page: 3 per row; a group of 5 -> 3 + 2 centred; a group of 4 -> 4 across */
+.xs-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gg)}
+.xs-grid>*{grid-column:span 2}
+.xs-grid:has(>:nth-child(5):last-child)>:nth-child(4){grid-column:2/span 2}
+.xs-grid:has(>:nth-child(4):last-child)>*{grid-column:span 3}
+@media(min-width:1100px){.xs-grid:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}.xs-grid:has(>:nth-child(4):last-child)>*{grid-column:auto}}
+
+/* 7 checklist items -> 4 + 3, the last row centred */
+.dcheck{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gg);max-width:min(100%,1600px)}
+.dcheck li{flex:0 0 calc((100% - 3*var(--gg))/4);min-width:0}
+
+/* Partner grids filled by JS (Stay & Eat, Do, Shop, Surf partners): 4 across, rows stay level */
+.se-grid,.dx-grid,.shop-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gg);align-items:stretch}
+.sf-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gg)}
+
+/* Laptop: tighten so 4 across still reads well */
+@media(max-width:1280px){
+  .dpl .dbtn{font-size:.58rem;padding:.5rem .8rem}
+  .dpl .dmeta{font-size:.74rem}
+}
+/* Tablet: 2 across (8 -> 4 rows of 2, 6 -> 3 rows of 2, nothing left over) */
+@media(max-width:1000px){
+  .dpl-grid,#d-places .dpl-grid,.dgrid,.svc-grid,.xthings,.se-grid,.dx-grid,.shop-grid,.dcards,.tp-grid,.facts,.dfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dcards>:last-child:nth-child(odd),.tp-grid>:last-child:nth-child(odd){grid-column:1/-1}
+  .xs-grid,.xs-grid:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xs-grid>*,.xs-grid:has(>:nth-child(4):last-child)>*,.xs-grid:has(>:nth-child(5):last-child)>:nth-child(4){grid-column:auto}
+  .xs-grid:has(>:nth-child(5):last-child)>:nth-child(5){grid-column:1/-1}
+  .dcheck li{flex-basis:calc((100% - var(--gg))/2)}
+  .sf-list{grid-template-columns:1fr}
+  .xthings{display:grid;overflow:visible;margin-inline:0;padding:0}
+}
+/* Phone: single column */
+@media(max-width:600px){
+  .dpl-grid,#d-places .dpl-grid,.svc-grid,.xthings,.se-grid,.dx-grid,.shop-grid,.dcards,.tp-grid,.xs-grid,.xs-grid:has(>:nth-child(4):last-child){grid-template-columns:1fr}
+  .xs-grid:has(>:nth-child(5):last-child)>:nth-child(5){grid-column:auto}
+  .dcheck li{flex-basis:100%}
+  .dgrid,.facts,.dfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
