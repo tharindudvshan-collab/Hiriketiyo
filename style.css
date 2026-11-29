@@ -1174,3 +1174,53 @@ dialog#sed .se-x{position:sticky;top:0;grid-column:2;grid-row:1;justify-self:end
 /* never blur the photo behind text; the dark gradient does the legibility work */
 .hero-shade,.dhero::before{-webkit-backdrop-filter:none;backdrop-filter:none}
 @media(prefers-reduced-motion:reduce){.hero-bg img,.dhero>img{animation:none;transform:none}}
+
+/* ===== Forms: two-column layout, form sits in a card and fills its column (Experiences page) ===== */
+#partner .in.pt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(100%,820px));grid-template-areas:"h f" "l f" "p f" "x f";grid-template-rows:auto auto auto 1fr;column-gap:clamp(2rem,6vw,6rem);align-items:start}
+#partner .pt>h3{grid-area:h;font:400 clamp(2rem,3.2vw,2.9rem)/1.15 var(--script);color:var(--ink);margin:0 0 1rem}
+#partner .pt-lead{grid-area:l;max-width:46ch;font-size:1.02rem;color:var(--mut);margin:0 0 1.6rem}
+#partner .pt-pts{grid-area:p;list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;max-width:46ch}
+#partner .pt-pts li{display:flex;gap:.9rem;align-items:flex-start;font-size:.92rem;color:var(--mut);line-height:1.55}
+#partner .pt-pts svg{flex:none;width:30px;height:30px;padding:7px;border-radius:50%;background:var(--teal);color:#fff;margin-top:.1rem}
+#partner .pt-pts b{display:block;color:var(--ink);font-weight:600;font-size:.98rem;margin-bottom:.1rem}
+#partner form{grid-area:f}
+
+/* the form card */
+#partner form,#trip .split form{max-width:none;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.25rem;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(1.3rem,2.4vw,2.2rem);box-shadow:0 16px 34px -22px #04303d88}
+#partner form>label:first-child,#trip .split form>label:first-child{grid-column:1/-1}
+#partner form>.btn,#partner form>.msg,#trip .split form>.btn,#trip .split form>.msg{grid-column:1/-1}
+#trip .split form>label:nth-last-child(3){grid-column:1/-1}
+#partner form label,#trip .split form label{color:var(--ink);letter-spacing:.14em}
+#partner input,#partner select,#trip .split input,#trip .split select{border-radius:10px;min-height:48px;padding:.75rem .9rem;background:var(--bg,var(--card));transition:border-color .2s,box-shadow .2s}
+#partner input:hover,#partner select:hover,#trip .split input:hover,#trip .split select:hover{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+#partner input:focus-visible,#partner select:focus-visible,#trip .split input:focus-visible,#trip .split select:focus-visible{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent)}
+#partner form>.btn,#trip .split form>.btn{width:100%;min-height:52px;border:0;border-radius:999px;color:#fff;background:linear-gradient(135deg,#0aa3a7,#087F83);box-shadow:0 8px 22px #087f8359;transition:transform .2s,box-shadow .2s,filter .2s}
+#partner form>.btn:hover,#trip .split form>.btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 12px 26px #087f8366}
+#partner form>.btn:focus-visible,#trip .split form>.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#partner .msg.show,#trip .split .msg.show{max-width:none;margin:0;border-radius:10px}
+
+/* Listings + booking: equal-height columns, the empty listings card fills its column */
+#trip .split{align-items:stretch;gap:clamp(2rem,5vw,4.5rem)}
+#trip .split>div{display:flex;flex-direction:column;gap:1rem}
+#trip .split>div>h3{margin:0}
+#trip .split .grid.live{flex:1;display:grid}
+#trip .split .card.empty{display:grid;align-content:center;min-height:100%;border-radius:18px;border:1px dashed var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);text-align:center;padding:2rem}
+#trip .split .card.empty p{margin-inline:auto}
+
+@media(max-width:900px){
+  #partner .in.pt{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "l" "p" "f";grid-template-rows:none;row-gap:0}
+  #partner .pt-pts{margin-bottom:1.8rem}
+}
+@media(max-width:560px){
+  #partner form,#trip .split form{grid-template-columns:1fr;border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){#partner form>.btn,#trip .split form>.btn{transition:none}#partner form>.btn:hover,#trip .split form>.btn:hover{transform:none}}
+
+/* ===== Partner form: honeypot, privacy note, result states ===== */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fnote{grid-column:1/-1;margin:-.2rem 0 0;font-size:.8rem;color:var(--mut)}
+#partner .msg.ok{border-left-color:var(--teal)}
+#partner .msg.err{border-left-color:#c0392b}
+#partner .msg a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+#partner form[aria-busy=true]{opacity:.85}
+#partner form>.btn:disabled{cursor:progress;filter:none;transform:none;opacity:.8}

@@ -142,3 +142,11 @@ hiriketiyo/
 - Admin Studio keeps every uploaded photo as the original file (no resize, no re-compression). Only unsupported formats or files over 25 MB are re-encoded at full size. Check the `site-images` bucket file-size limit in Supabase.
 - To get true full resolution for the files in `assets/`, replace them with exports from the original photos using the same names.
 - Upload together: `index.html`, `style.css`, `app.js`, `admin.html`, `sw.js`, `manifest.webmanifest`, `README.md`.
+
+## Forms layout (v57)
+- Experiences page: "Become a local experience partner" is a 2-column block (intro + 3 points on the left, form card on the right, fields in 2 columns). "Request a booking" uses the same card look. Both stack on tablet/phone. CSS is at the end of `style.css`; the extra intro copy is plain text in `index.html` (`#partner .pt`).
+
+## Partner applications (v58)
+- `partner-apply.js` sends `#partner form` to the Supabase function `submit_partner_application`; rows land in `partner_applications`. Admin Studio > **Applications** lists them (status, private notes, email / WhatsApp links, delete).
+- Setup steps, SQL and the email Edge Function: `PARTNER-SETUP.md`, `supabase-partner-applications.sql`, `supabase/functions/partner-notify/index.ts`.
+- `partner-apply.js` is in the offline `CORE` list. It takes over the form before any other submit handler, so the form is never handled twice.

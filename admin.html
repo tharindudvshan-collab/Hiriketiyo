@@ -162,6 +162,12 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
 #splist details.grp summary{display:flex;justify-content:space-between;gap:8px;padding:11px 12px;cursor:pointer}#splist details.grp summary small{color:var(--mut);text-align:right}
 #splist .sec{font-size:.98rem;margin:20px 0 6px;padding-top:12px;border-top:1px solid var(--line)}#splist .sec:first-child{border-top:0;margin-top:4px}
 .sp-sub{margin:8px 0;padding:11px}.sp-sub .row{margin-top:8px}
+
+.ap-top{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.ap-top button{padding:5px 12px;font-size:.84rem}.ap-top button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#aplist details.grp summary{display:flex;justify-content:space-between;gap:8px;padding:11px 12px;cursor:pointer}#aplist details.grp summary small{color:var(--mut);text-align:right}
+.ap-b{padding:0 12px 12px}.ap-b dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.ap-b dt{color:var(--mut)}.ap-b dd{margin:0;word-break:break-word}
+.ap-b label{display:block;margin:10px 0 4px;font-size:.88rem}.ap-b .row{margin-top:12px;flex-wrap:wrap}
+.ap-st{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid var(--line);font-size:.74rem;margin-right:6px}.ap-st.pending{border-color:var(--gold);color:var(--gold);font-weight:650}.ap-st.approved{border-color:var(--ok);color:var(--ok)}.ap-st.rejected{border-color:var(--bad);color:var(--bad)}
 </style>
 </head>
 <body>
@@ -195,6 +201,7 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
       <div class="tabs" role="tablist" aria-label="Editor sections">
         <button type="button" role="tab" data-t="content" aria-selected="true">Text &amp; links</button>
         <button type="button" role="tab" data-t="photos" aria-selected="false">Photos</button>
+        <button type="button" role="tab" data-t="apps" aria-selected="false" id="apptab">Applications</button>
         <button type="button" role="tab" data-t="surfp" aria-selected="false">Surf partners</button>
         <button type="button" role="tab" data-t="stay" aria-selected="false">Stay &amp; Eat</button>
         <button type="button" role="tab" data-t="shop" aria-selected="false">Products</button>
@@ -245,6 +252,12 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
           <div class="help"><b>Products for the Shopping page.</b> Add a product with its name, price (LKR), description and up to 3 photos, then press <b>Save product</b>. It goes live straight away (no need to press Publish). Switch <b>Show on the website</b> off to hide a product without deleting it. Use ↑ ↓ to change the order.</div>
           <div class="sh-top"><button type="button" id="shopadd">+ Add product</button><span class="mut" id="shopcount"></span></div>
           <div id="shoplist"></div>
+        </div>
+
+        <div class="panel" id="p-apps">
+          <div class="help"><b>Partner applications.</b> Everything sent from the website form "Become a local experience partner" arrives here. Open one, contact the business, then set its status and add a private note. Notes and statuses are never shown on the website.</div>
+          <div class="ap-top" id="apfilters" role="group" aria-label="Filter by status"></div>
+          <div id="aplist"></div>
         </div>
 
         <div class="panel" id="p-pay">
@@ -392,7 +405,7 @@ async function loadDefaults(){
 async function boot(){
   pv.src="index.html?hkpreview=1#"+$("#pgsel").value;
   await loadDefaults();
-  build();buildTheme();buildContent();fit();loadShop();loadSP();loadSTY();
+  build();buildTheme();buildContent();fit();loadShop();loadSP();loadSTY();loadApps();
   const [im,tr]=await Promise.all([sb.from("site_images").select("*"),sb.from("site_theme").select("key,value").in("key",["theme","content"])]);
   if(im.error)toast("Could not load images: "+im.error.message+". Run the Supabase SQL (site_images table) first.","no");
   rows=Object.fromEntries((im.data||[]).map(r=>[r.slot,r]));build();
@@ -660,6 +673,47 @@ function paint(){const d=theme.design;ensureFont(d.hFont,d.bFont);
     $(".warn",bx).textContent=w.join(" ")});
   changed()}
 $("#treset").onclick=()=>{if(!confirm("Put the colors, pattern and fonts back to the original design?"))return;theme=ALL();buildTheme();toast("Original design is in the preview. Press Publish to make it live.","ok")};
+
+
+/* ---------------- PARTNER APPLICATIONS (table partner_applications, see supabase-partner-applications.sql) ---------------- */
+const AP_TYPE={surf:"Surf school",stay:"Stay",food:"Food",transport:"Transport",experience:"Experience",shop_vendor:"Shop / products"},
+  AP_ST={pending:"New",contacted:"Contacted",approved:"Approved",rejected:"Rejected"};
+let APPS=[],apF="pending";const openA=new Set();
+async function loadApps(){
+  const r=await sb.from("partner_applications").select("*").order("created_at",{ascending:false}).limit(500);
+  if(r.error){APPS=[];$("#apfilters").replaceChildren();$("#aplist").innerHTML=`<p class="st no">Could not load applications: ${esc(r.error.message)}. Run supabase-partner-applications.sql in Supabase and make sure your admin email is in it.</p>`;return}
+  APPS=r.data||[];buildApps()}
+function buildApps(){
+  const n=s=>APPS.filter(a=>a.status===s).length,pend=n("pending");
+  $("#apptab").textContent=pend?`Applications (${pend})`:"Applications";
+  const F=$("#apfilters");F.replaceChildren();
+  [["pending","New"],["contacted","Contacted"],["approved","Approved"],["rejected","Rejected"],["all","All"]].forEach(([k,l])=>{
+    const b=document.createElement("button");b.type="button";b.className="ghost";b.setAttribute("aria-pressed",String(apF===k));
+    b.textContent=k==="all"?`${l} (${APPS.length})`:`${l} (${n(k)})`;b.onclick=()=>{apF=k;buildApps()};F.append(b)});
+  const L=$("#aplist");L.replaceChildren();const rows=APPS.filter(a=>apF==="all"||a.status===apF);
+  if(!rows.length)L.innerHTML='<p class="mut">No applications here yet.</p>';
+  rows.forEach(a=>L.append(appCard(a)))}
+function appCard(a){
+  const d=document.createElement("details");d.className="grp";d.open=openA.has(a.id);d.ontoggle=()=>d.open?openA.add(a.id):openA.delete(a.id);
+  const when=new Date(a.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  let wn=String(a.phone||"").replace(/\D/g,"");if(wn.startsWith("0"))wn="94"+wn.slice(1);
+  const opt=Object.entries(AP_ST).map(([k,l])=>`<option value="${k}"${k===a.status?" selected":""}>${l}</option>`).join("");
+  d.innerHTML=`<summary><span><span class="ap-st ${esc(a.status)}">${esc(AP_ST[a.status]||a.status)}</span>${esc(a.business_name)}</span><small>${esc(AP_TYPE[a.service_type]||a.service_type)} · ${esc(when)}</small></summary><div class="ap-b">
+    <dl><dt>Business</dt><dd>${esc(a.business_name)}</dd><dt>Type</dt><dd>${esc(AP_TYPE[a.service_type]||a.service_type)}</dd>
+    <dt>Email</dt><dd><a href="mailto:${esc(a.email)}?subject=${encodeURIComponent("Your HIRIKETIYO partner application")}">${esc(a.email)}</a></dd>
+    <dt>Phone</dt><dd>${a.phone?`${esc(a.phone)}${wn?` · <a href="https://wa.me/${wn}" target="_blank" rel="noopener">WhatsApp</a>`:""}`:"Not given"}</dd></dl>
+    <label>Status<select class="f-st">${opt}</select></label>
+    <label>Private note (only you can see this)<textarea class="f-n" maxlength="2000" placeholder="Who you spoke to, what is missing, next step...">${esc(a.admin_notes||"")}</textarea></label>
+    <div class="row"><button type="button" class="f-save">Save</button><button type="button" class="ghost f-del">Delete</button><span class="st"></span></div></div>`;
+  const st=$(".st",d);
+  $(".f-save",d).onclick=async()=>{const u=(await sb.auth.getUser()).data.user,status=$(".f-st",d).value;
+    const r=await sb.from("partner_applications").update({status,admin_notes:$(".f-n",d).value.trim()||null,reviewed_at:new Date().toISOString(),reviewed_by:u?u.id:null}).eq("id",a.id);
+    if(r.error){st.textContent="Not saved: "+r.error.message;st.className="st no";return}
+    toast("Application saved.","ok");await loadApps()};
+  $(".f-del",d).onclick=async()=>{if(!confirm('Delete the application from "'+a.business_name+'"? This cannot be undone.'))return;
+    const r=await sb.from("partner_applications").delete().eq("id",a.id);if(r.error){st.textContent="Not deleted: "+r.error.message;st.className="st no";return}
+    toast("Application deleted.","ok");await loadApps()};
+  return d}
 
 /* ---------------- SHOP: products + payment options (saved in site_theme, keys "shop" and "payment") ---------------- */
 const lkr=n=>"LKR "+(+n||0).toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2});
