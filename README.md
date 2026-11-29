@@ -134,3 +134,11 @@ hiriketiyo/
 - Banner photos (Admin > Photos): `stay-hero`, `trip-hero`, `transport-hero`, `shop-hero`, `services-hero`, `sp-hero` (plus `disc-hero`, `exp-hero`, `do-hero`). Until a photo is uploaded the Bay photo (`hero-1920.webp`) is used.
 - Stay & Eat and Surf Partners cards use the Discover place-card look (18px corners, 4:3 photo, script title, lift on hover). The Stay search card floats under the hero.
 - Upload together: `index.html`, `style.css`, `admin.html`, `sw.js` (VERSION `hiriketiyo-v50`).
+
+## Balanced grids + sharp images (v56)
+- `style.css` (end of file): card grids use fixed columns so rows fill the width: 4 across on desktop, 2 on tablet, 1 on phone (6-card groups: 3 across). 8 Nearby cards = 4 x 2. Odd groups (5, 7) are centred.
+- Hero zoom no longer uses `will-change` (it blurred the photo); zoom is 1.04.
+- Experiences hero uses `assets/hero-2560.webp`.
+- Admin Studio keeps every uploaded photo as the original file (no resize, no re-compression). Only unsupported formats or files over 25 MB are re-encoded at full size. Check the `site-images` bucket file-size limit in Supabase.
+- To get true full resolution for the files in `assets/`, replace them with exports from the original photos using the same names.
+- Upload together: `index.html`, `style.css`, `app.js`, `admin.html`, `sw.js`, `manifest.webmanifest`, `README.md`.
