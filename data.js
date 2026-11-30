@@ -137,7 +137,9 @@ if(PREVIEW){
       const el=document.querySelector(f.s);if(!el)return;
       const pg=el.closest(".page"),off=pg&&!pg.classList.contains("on");if(off)location.hash="#"+pg.id;
       setTimeout(()=>{el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.remove("hk-flash");void el.offsetWidth;el.classList.add("hk-flash")},off?80:0)}});
-  post({type:"ready"});
+  /* send the ORIGINAL texts too (nothing is applied yet), so admin works even when it cannot fetch index.html (e.g. opened from a file) */
+  let defs=null;try{defs=window.HK?window.HK.extract(document):null}catch(e){}
+  post({type:"ready",defaults:defs});
 }
 
 sb.from("platform_settings").select("customer_fee_bps").single().then(({data})=>{if(data)feeBps=data.customer_fee_bps});

@@ -248,9 +248,10 @@ function wire(x){
       const stayB=x.kind==='stay',bk={kind:stayB?'stay':'table',listing_id:x.id,listing_name:x.name,name:who.name,email:who.email,whatsapp:who.whatsapp,country:who.country,notes:who.notes,guests:pay.guests,
         ...(stayB?{room_id:pay.room_id,room_name:pay.room,check_in:pay.check_in,check_out:pay.check_out,nights:pay.nights,rooms:pay.rooms,currency:x.cur,subtotal:pay.pricing.subtotal,service_fee:pay.pricing.customer_fee,total:pay.pricing.total}:{date:pay.date,time:pay.time})};
       const r=await sb.rpc('submit_booking',{p:bk});
-      if(!r.error&&typeof r.data==='string'){ref=r.data;error=null;
+      const rd=r.data,rf=typeof rd==='string'?rd:(rd&&!r.error?(Array.isArray(rd)?(rd[0]&&(rd[0].ref||Object.values(rd[0])[0])):rd.ref):'');
+      if(!r.error&&typeof rf==='string'&&rf){ref=rf;error=null;
         try{sb.functions.invoke('booking-notify',{body:{ref,event:'received'}}).catch(()=>{})}catch(e){}}   /* customer + admin emails; never blocks the booking */
-      else({error}=await sb.rpc('submit_enquiry',{p_kind:'booking_request',p_email:pay.email,p_payload:pay}))}      /* old path if bookings.sql is not installed yet */
+      else{console.warn('submit_booking did not save the booking (is supabase-bookings.sql installed?):',r.error||r.data);({error}=await sb.rpc('submit_enquiry',{p_kind:'booking_request',p_email:pay.email,p_payload:pay}))}}      /* old path if bookings.sql is not installed yet */
     b.disabled=false;
     if(error){bad('We could not send your request online. Use the WhatsApp button to send the same details.');return}
     const stay=x.kind==='stay';

@@ -267,6 +267,7 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
 
         <div class="panel" id="p-book">
           <div class="help"><b>Bookings.</b> Stay and table requests from the Stay &amp; Eat page arrive here. Open one, check availability with the host, then press <b>Confirm and email customer</b> or <b>Decline and email customer</b>. The customer gets an email each time. Nothing is charged online.</div>
+          <div class="row" style="margin:0 0 8px"><button type="button" class="ghost" id="bkref">Refresh bookings</button></div>
           <div class="ap-top" id="bkfilters" role="group" aria-label="Filter by status"></div>
           <div id="bklist"></div>
         </div>
@@ -377,7 +378,7 @@ const PRESETS={
  "Black & white":mk({accent:"#111111",gold:"#8A8A8A",bg:"#F5F5F5",bg2:"#E4E4E4",text:"#111111",hink:"#000000"},{accent:"#6B6B6B",gold:"#9A9A9A",bg:"#0A0A0A",bg2:"#1B1B1B",card:"#161616",text:"#F2F2F2"},{pattern:"lines",pSize:24,pOpacity:6,radius:"0",shadow:"none",hFont:"DM Serif Display",bFont:"Inter"})};
 
 /* ---------------- state ---------------- */
-let rows={},theme=ALL(),content={t:{},h:{},css:""},DEF={};
+let rows={},theme=ALL(),content={t:{},h:{},css:""},DEF={},PVDEF=null,DEFFAIL=false;
 let imgDraft={},pvMode="auto",device="desktop",editMode=false,booted=false;
 let savedSnap="",hist=[],hi=-1,restoring=false,ctimer=0,raf=0;
 const openG=new Set(["Top bar & menus"]),openP=new Set(["Hero (top of the home page)"]);
@@ -411,8 +412,12 @@ async function show(s){
   await boot();
 }
 async function loadDefaults(){
+  /* 1) read index.html directly. 2) if that is blocked (file://, host rules), use the texts the preview frame sends. */
   try{const r=await fetch("index.html",{cache:"no-store"});if(!r.ok)throw 0;
-    DEF=HK.extract(new DOMParser().parseFromString(await r.text(),"text/html"))}catch(e){DEF={};toast("Could not read index.html, so original texts are not shown. Is admin.html in the same folder as index.html?","no")}}
+    DEF=HK.extract(new DOMParser().parseFromString(await r.text(),"text/html"));DEFFAIL=false;return}catch(e){}
+  if(PVDEF){DEF=PVDEF;DEFFAIL=false;return}
+  DEF={};DEFFAIL=true;
+  setTimeout(()=>{if(DEFFAIL&&!PVDEF)toast("Could not read the original texts. Open admin.html through your website address (https://...) or a local server instead of double-clicking the file, and keep it in the same folder as index.html.","no")},5000)}
 async function boot(){
   pv.src="index.html?hkpreview=1#"+$("#pgsel").value;
   await loadDefaults();
@@ -446,7 +451,7 @@ const focusPv=k=>post({type:"focus",k});
 pv.addEventListener("load",()=>{sendState();post({type:"goto",hash:$("#pgsel").value})});
 addEventListener("message",e=>{if(e.source!==pv.contentWindow||(ORIGIN!=="*"&&e.origin!==location.origin))return;
   const m=e.data;if(!m||m.hk!==1)return;
-  if(m.type==="ready")sendState();
+  if(m.type==="ready"){if(m.defaults&&typeof m.defaults==="object"){PVDEF=m.defaults;if(DEFFAIL||!Object.keys(DEF).length){DEF=PVDEF;DEFFAIL=false;try{buildContent()}catch(x){}}}sendState()}
   else if(m.type==="page"){const sel=$("#pgsel");if([...sel.options].some(o=>o.value===m.id))sel.value=m.id}
   else if(m.type==="pick")pick(m)});
 $("#pgsel").onchange=e=>post({type:"goto",hash:e.target.value});
@@ -753,12 +758,16 @@ function appCard(a){
 
 
 /* ---------------- BOOKINGS (table bookings, see supabase-bookings.sql; emails by Edge Function booking-notify) ---------------- */
-const BK_ST={requested:"New",confirmed:"Confirmed",declined:"Declined",cancelled:"Cancelled",completed:"Completed"};
+const BK_ST={requested:"New",confirmed:"Confirmed",declined:"Declined",cancelled:"Cancelled",completed:"Completed",availability_confirmed:"Availability confirmed",payment_pending:"Payment pending",paid:"Paid",expired:"Expired"};
 let BKS=[],bkF="requested";const openB=new Set();
+let ENQS=[],BKERR="";
+async function loadEnq(){   /* requests the website saved as plain enquiries because the booking function failed */
+  try{const r=await sb.from("enquiries").select("*").eq("kind","booking_request").order("created_at",{ascending:false}).limit(200);ENQS=r.error?[]:(r.data||[])}catch(e){ENQS=[]}}
 async function loadBookings(){
   const r=await sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500);
-  if(r.error){BKS=[];$("#bkfilters").replaceChildren();$("#bklist").innerHTML=`<p class="st no">Could not load bookings: ${esc(r.error.message)}. Run supabase-bookings.sql in Supabase and put your admin email in it.</p>`;return}
-  BKS=r.data||[];buildBookings()}
+  await loadEnq();
+  if(r.error){BKS=[];BKERR=r.error.message}else{BKS=r.data||[];BKERR=""}
+  buildBookings()}
 function buildBookings(){
   const n=s=>BKS.filter(a=>a.status===s).length,nw=n("requested");
   $("#booktab").textContent=nw?`Bookings (${nw})`:"Bookings";
@@ -768,7 +777,18 @@ function buildBookings(){
     b.textContent=k==="all"?`${l} (${BKS.length})`:`${l} (${n(k)})`;b.onclick=()=>{bkF=k;buildBookings()};F.append(b)});
   const L=$("#bklist");L.replaceChildren();const rows=BKS.filter(a=>bkF==="all"||a.status===bkF);
   if(!rows.length)L.innerHTML='<p class="mut">No bookings here yet.</p>';
-  rows.forEach(a=>L.append(bookCard(a)))}
+  rows.forEach(a=>L.append(bookCard(a)));
+  if(BKERR){const p=document.createElement("p");p.className="st no";p.textContent="Could not load bookings: "+BKERR+". Run supabase-bookings.sql in Supabase and put your admin email in it.";L.prepend(p)}
+  if(ENQS.length){const h=document.createElement("h4");h.style.margin="18px 0 6px";h.textContent="Requests saved as enquiries ("+ENQS.length+")";
+    const n=document.createElement("p");n.className="mut";n.textContent="These came from the website but were NOT saved in the bookings table (the booking function failed). Contact these customers directly. Run supabase-bookings.sql so new ones arrive above.";
+    L.append(h,n);ENQS.forEach(e=>L.append(enqCard(e)))}}
+function enqCard(e){
+  const p=(e.payload&&typeof e.payload==="object")?e.payload:{},d=document.createElement("details");d.className="grp";
+  const when=e.created_at?new Date(e.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+  const wn=String(p.whatsapp||"").replace(/\D/g,"");
+  const rowsH=Object.entries(p).filter(([k,v])=>v!==""&&v!=null&&typeof v!=="object"&&k!=="status").map(([k,v])=>`<dt>${esc(k.replace(/_/g," "))}</dt><dd>${esc(v)}</dd>`).join("");
+  d.innerHTML=`<summary><span>${esc(p.partner||p.venue||p.kind||"Booking request")}</span><small>${esc(p.name||e.email||"")} · ${esc(when)}</small></summary><div class="ap-b"><dl><dt>Email</dt><dd>${e.email?`<a href="mailto:${esc(e.email)}">${esc(e.email)}</a>`:""}</dd>${rowsH}${wn?`<dt>WhatsApp</dt><dd><a href="https://wa.me/${wn}" target="_blank" rel="noopener">Message ${esc(p.whatsapp)}</a></dd>`:""}</dl></div>`;
+  return d}
 function bookCard(a){
   const d=document.createElement("details");d.className="grp";d.open=openB.has(a.id);d.ontoggle=()=>d.open?openB.add(a.id):openB.delete(a.id);
   const dt=s=>s?new Date(s+"T00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"";
@@ -799,6 +819,11 @@ function bookCard(a){
     const r=await sb.from("bookings").delete().eq("id",a.id);if(r.error){st.textContent="Not deleted: "+r.error.message;st.className="st no";return}
     toast("Booking deleted.","ok");await loadBookings()};
   return d}
+
+$("#bkref").onclick=async()=>{await loadBookings();toast("Bookings refreshed.","ok")};
+/* new bookings appear on their own: every minute and when you return to this tab (never while you are typing a note) */
+function bkAuto(){if(document.hidden||$("#app").style.display==="none")return;const L=$("#bklist");if(L&&L.contains(document.activeElement))return;loadBookings()}
+setInterval(bkAuto,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)bkAuto()});
 
 /* ---------------- SHOP: products + payment options (saved in site_theme, keys "shop" and "payment") ---------------- */
 const lkr=n=>"LKR "+(+n||0).toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2});
