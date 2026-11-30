@@ -243,12 +243,19 @@ function wire(x){
         pricing:{currency:x.cur,subtotal:c.sub,customer_fee_bps:FEE,customer_fee:c.fee,total:c.total},status:'requested',payment_status:PAYMENT.enabled?'pending':'not_required_yet'},who)
       :Object.assign({kind:'table_reservation',listing_id:x.id,venue:x.name,date:f.date.value,time:f.time.value,guests:Math.max(1,parseInt(f.guests.value,10)||1),status:'requested',payment_status:'not_required'},who);
     const b=f.querySelector('[type=submit]');b.disabled=true;const sb=window.hkSb;let error=sb?null:{message:'not connected'};
-    if(sb)({error}=await sb.rpc('submit_enquiry',{p_kind:'booking_request',p_email:pay.email,p_payload:pay}));
+    let ref='';
+    if(sb){
+      const stayB=x.kind==='stay',bk={kind:stayB?'stay':'table',listing_id:x.id,listing_name:x.name,name:who.name,email:who.email,whatsapp:who.whatsapp,country:who.country,notes:who.notes,guests:pay.guests,
+        ...(stayB?{room_id:pay.room_id,room_name:pay.room,check_in:pay.check_in,check_out:pay.check_out,nights:pay.nights,rooms:pay.rooms,currency:x.cur,subtotal:pay.pricing.subtotal,service_fee:pay.pricing.customer_fee,total:pay.pricing.total}:{date:pay.date,time:pay.time})};
+      const r=await sb.rpc('submit_booking',{p:bk});
+      if(!r.error&&typeof r.data==='string'){ref=r.data;error=null;
+        try{sb.functions.invoke('booking-notify',{body:{ref,event:'received'}}).catch(()=>{})}catch(e){}}   /* customer + admin emails; never blocks the booking */
+      else({error}=await sb.rpc('submit_enquiry',{p_kind:'booking_request',p_email:pay.email,p_payload:pay}))}      /* old path if bookings.sql is not installed yet */
     b.disabled=false;
     if(error){bad('We could not send your request online. Use the WhatsApp button to send the same details.');return}
     const stay=x.kind==='stay';
     bd.innerHTML=`${closeBtn}<div class="se-done"><h3>Request sent</h3><p class="se-status"><b>Status:</b> ${stay?'Waiting for the partner to confirm availability':'Waiting for the venue to confirm your table'}</p>`+
-      `<p>Thank you, ${esc(who.name.split(' ')[0])}. ${stay?`Your request for <b>${esc(x.name)}</b>, ${esc(fmt(pay.check_in))} to ${esc(fmt(pay.check_out))}, ${pay.guests} guest${pay.guests>1?'s':''}`:`Your table request at <b>${esc(x.name)}</b> on ${esc(fmt(pay.date))} at ${esc(pay.time)} for ${pay.guests} guest${pay.guests>1?'s':''}`} was received. It is <b>not confirmed yet</b>.</p>`+
+      `<p>Thank you, ${esc(who.name.split(' ')[0])}. ${stay?`Your request for <b>${esc(x.name)}</b>, ${esc(fmt(pay.check_in))} to ${esc(fmt(pay.check_out))}, ${pay.guests} guest${pay.guests>1?'s':''}`:`Your table request at <b>${esc(x.name)}</b> on ${esc(fmt(pay.date))} at ${esc(pay.time)} for ${pay.guests} guest${pay.guests>1?'s':''}`} was received. It is <b>not confirmed yet</b>.</p>`+(ref?`<p class="se-ref">Your reference: <b>${esc(ref)}</b><br><small>We emailed a copy to ${esc(who.email)}. Check your spam folder if you do not see it.</small></p>`:'')+
       `<ol class="se-flow"><li class="done">Request received by HIRIKETIYO</li><li>${stay?'The partner checks availability':'The venue checks the table'}</li>${stay?'<li>You get the confirmed price and how to pay</li><li>Booking confirmed once paid</li>':'<li>You get a confirmation by email or WhatsApp</li>'}</ol>`+
       `<div class="se-act"><a class="btn fill" target="_blank" rel="noopener" href="${wa+encodeURIComponent(text())}">Also send on WhatsApp</a><button type="button" class="btn" data-close>Close</button></div></div>`;
   });

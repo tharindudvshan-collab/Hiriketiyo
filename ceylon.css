@@ -92,3 +92,5 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .se-nt{display:flex;align-items:center;gap:.4rem;margin:.1rem 0 0;font-size:.74rem;color:var(--green)}
 .se-nt svg{width:14px;height:14px;flex:none}
 @media (max-width:560px){.se-card .se-ft{flex-direction:column;align-items:stretch}.se-card .se-ft>span{width:100%}.se-card .se-ft .btn{flex:1;justify-content:center;text-align:center}}
+
+.se-ref{margin:.8rem 0;padding:.8rem 1rem;border:1px solid var(--gold);background:var(--sand);color:var(--ink)}.se-ref b{font:600 1.15rem var(--sans);letter-spacing:.14em}.se-ref small{color:var(--mut)}

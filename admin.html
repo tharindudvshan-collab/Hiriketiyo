@@ -202,6 +202,7 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
         <button type="button" role="tab" data-t="content" aria-selected="true">Text &amp; links</button>
         <button type="button" role="tab" data-t="photos" aria-selected="false">Photos</button>
         <button type="button" role="tab" data-t="apps" aria-selected="false" id="apptab">Applications</button>
+        <button type="button" role="tab" data-t="book" aria-selected="false" id="booktab">Bookings</button>
         <button type="button" role="tab" data-t="surfp" aria-selected="false">Surf partners</button>
         <button type="button" role="tab" data-t="stay" aria-selected="false">Stay &amp; Eat</button>
         <button type="button" role="tab" data-t="shop" aria-selected="false">Products</button>
@@ -262,6 +263,12 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
           <div class="help"><b>Partner applications.</b> Everything sent from the website form "Become a local experience partner" arrives here. Open one, contact the business, then set its status and add a private note. Notes and statuses are never shown on the website.</div>
           <div class="ap-top" id="apfilters" role="group" aria-label="Filter by status"></div>
           <div id="aplist"></div>
+        </div>
+
+        <div class="panel" id="p-book">
+          <div class="help"><b>Bookings.</b> Stay and table requests from the Stay &amp; Eat page arrive here. Open one, check availability with the host, then press <b>Confirm and email customer</b> or <b>Decline and email customer</b>. The customer gets an email each time. Nothing is charged online.</div>
+          <div class="ap-top" id="bkfilters" role="group" aria-label="Filter by status"></div>
+          <div id="bklist"></div>
         </div>
 
         <div class="panel" id="p-pay">
@@ -409,7 +416,7 @@ async function loadDefaults(){
 async function boot(){
   pv.src="index.html?hkpreview=1#"+$("#pgsel").value;
   await loadDefaults();
-  build();buildTheme();buildContent();fit();loadShop();loadSP();loadSTY();loadApps();
+  build();buildTheme();buildContent();fit();loadShop();loadSP();loadSTY();loadApps();loadBookings();
   const [im,tr]=await Promise.all([sb.from("site_images").select("*"),sb.from("site_theme").select("key,value").in("key",["theme","content"])]);
   if(im.error)toast("Could not load images: "+im.error.message+". Run the Supabase SQL (site_images table) first.","no");
   rows=Object.fromEntries((im.data||[]).map(r=>[r.slot,r]));build();
@@ -742,6 +749,55 @@ function appCard(a){
   $(".f-del",d).onclick=async()=>{if(!confirm('Delete the application from "'+a.business_name+'"? This cannot be undone.'))return;
     const r=await sb.from("partner_applications").delete().eq("id",a.id);if(r.error){st.textContent="Not deleted: "+r.error.message;st.className="st no";return}
     toast("Application deleted.","ok");await loadApps()};
+  return d}
+
+
+/* ---------------- BOOKINGS (table bookings, see supabase-bookings.sql; emails by Edge Function booking-notify) ---------------- */
+const BK_ST={requested:"New",confirmed:"Confirmed",declined:"Declined",cancelled:"Cancelled",completed:"Completed"};
+let BKS=[],bkF="requested";const openB=new Set();
+async function loadBookings(){
+  const r=await sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500);
+  if(r.error){BKS=[];$("#bkfilters").replaceChildren();$("#bklist").innerHTML=`<p class="st no">Could not load bookings: ${esc(r.error.message)}. Run supabase-bookings.sql in Supabase and put your admin email in it.</p>`;return}
+  BKS=r.data||[];buildBookings()}
+function buildBookings(){
+  const n=s=>BKS.filter(a=>a.status===s).length,nw=n("requested");
+  $("#booktab").textContent=nw?`Bookings (${nw})`:"Bookings";
+  const F=$("#bkfilters");F.replaceChildren();
+  [["requested","New"],["confirmed","Confirmed"],["declined","Declined"],["all","All"]].forEach(([k,l])=>{
+    const b=document.createElement("button");b.type="button";b.className="ghost";b.setAttribute("aria-pressed",String(bkF===k));
+    b.textContent=k==="all"?`${l} (${BKS.length})`:`${l} (${n(k)})`;b.onclick=()=>{bkF=k;buildBookings()};F.append(b)});
+  const L=$("#bklist");L.replaceChildren();const rows=BKS.filter(a=>bkF==="all"||a.status===bkF);
+  if(!rows.length)L.innerHTML='<p class="mut">No bookings here yet.</p>';
+  rows.forEach(a=>L.append(bookCard(a)))}
+function bookCard(a){
+  const d=document.createElement("details");d.className="grp";d.open=openB.has(a.id);d.ontoggle=()=>d.open?openB.add(a.id):openB.delete(a.id);
+  const dt=s=>s?new Date(s+"T00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"";
+  const when=new Date(a.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  let wn=String(a.customer_whatsapp||"").replace(/\D/g,"");if(wn.startsWith("0"))wn="94"+wn.slice(1);
+  const stay=a.kind==="stay",plan=stay?`${dt(a.check_in)} to ${dt(a.check_out)} · ${a.nights} night${a.nights>1?"s":""} · ${a.rooms} room${a.rooms>1?"s":""}`:`${dt(a.visit_date)} at ${a.visit_time||""}`;
+  const tot=+a.total>0?`${a.currency} ${(+a.total).toLocaleString("en-LK")}`:"Not priced";
+  d.innerHTML=`<summary><span><span class="ap-st ${esc(a.status==="requested"?"pending":a.status==="confirmed"?"approved":"rejected")}">${esc(BK_ST[a.status]||a.status)}</span>${esc(a.ref)} · ${esc(a.listing_name)}</span><small>${esc(a.customer_name)} · ${esc(when)}</small></summary><div class="ap-b">
+    <dl><dt>Reference</dt><dd><b>${esc(a.ref)}</b></dd><dt>Type</dt><dd>${stay?"Stay":"Table reservation"}</dd><dt>Where</dt><dd>${esc(a.listing_name)}${a.room_name?" · "+esc(a.room_name):""}</dd>
+    <dt>When</dt><dd>${esc(plan)}</dd><dt>Guests</dt><dd>${a.guests}</dd><dt>Estimated total</dt><dd>${esc(tot)}</dd>
+    <dt>Customer</dt><dd>${esc(a.customer_name)}${a.customer_country?" · "+esc(a.customer_country):""}</dd>
+    <dt>Email</dt><dd><a href="mailto:${esc(a.customer_email)}">${esc(a.customer_email)}</a></dd>
+    <dt>WhatsApp</dt><dd>${a.customer_whatsapp?`${esc(a.customer_whatsapp)}${wn?` · <a href="https://wa.me/${wn}?text=${encodeURIComponent("Hello "+a.customer_name.split(" ")[0]+", this is HIRIKETIYO about your booking "+a.ref+" at "+a.listing_name+".")}" target="_blank" rel="noopener">Message</a>`:""}`:"Not given"}</dd>
+    ${a.notes?`<dt>Customer notes</dt><dd>${esc(a.notes)}</dd>`:""}</dl>
+    <label>Message to the customer (included in the email, optional)<textarea class="f-n" maxlength="1000" placeholder="Arrival time, how to pay, or the reason for declining...">${esc(a.admin_note||"")}</textarea></label>
+    <div class="row"><button type="button" class="f-ok">Confirm and email customer</button><button type="button" class="ghost f-no">Decline and email customer</button><button type="button" class="ghost f-del">Delete</button><span class="st"></span></div></div>`;
+  const st=$(".st",d);
+  const act=async(status,event)=>{st.textContent="Saving...";st.className="st";
+    const r=await sb.from("bookings").update({status,admin_note:$(".f-n",d).value.trim()||null,confirmed_at:status==="confirmed"?new Date().toISOString():null}).eq("id",a.id);
+    if(r.error){st.textContent="Not saved: "+r.error.message;st.className="st no";return}
+    const m=await sb.functions.invoke("booking-notify",{body:{ref:a.ref,event}});
+    if(m.error||(m.data&&m.data.error)){toast("Saved, but the email was NOT sent. Message the customer on WhatsApp instead, and check the booking-notify function.","no")}
+    else toast("Saved and email sent to "+a.customer_email,"ok");
+    await loadBookings()};
+  $(".f-ok",d).onclick=()=>act("confirmed","confirmed");
+  $(".f-no",d).onclick=()=>{if(confirm("Decline this booking and email the customer?"))act("declined","declined")};
+  $(".f-del",d).onclick=async()=>{if(!confirm("Delete booking "+a.ref+"? This cannot be undone."))return;
+    const r=await sb.from("bookings").delete().eq("id",a.id);if(r.error){st.textContent="Not deleted: "+r.error.message;st.className="st no";return}
+    toast("Booking deleted.","ok");await loadBookings()};
   return d}
 
 /* ---------------- SHOP: products + payment options (saved in site_theme, keys "shop" and "payment") ---------------- */
