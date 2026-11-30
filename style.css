@@ -1233,3 +1233,21 @@ dialog#sed .se-x{position:sticky;top:0;grid-column:2;grid-row:1;justify-self:end
 .lite .fkites,.lite .bird{display:none}
 .lite .hero-bg img,.lite .dhero>img,.lite .flagbar .ft{animation:none}
 .lite header{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ===== Listings + booking: no overlap, always fully visible ===== */
+#trip .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+#trip .split>div{position:relative;min-width:0;width:100%}
+#trip .split .grid.live{width:100%;max-width:100%;margin:0;grid-template-columns:minmax(0,1fr)}
+#trip .split .card{position:static;inset:auto;transform:none;width:100%;max-width:100%;margin:0;box-sizing:border-box}
+#trip .split .card.empty{grid-column:1/-1;min-height:clamp(220px,28vw,380px);gap:.6rem;justify-items:center}
+#trip .split .card.empty::before{content:"";width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--teal) 14%,transparent) center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23087F83' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2'/%3E%3Cpath d='M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2'/%3E%3Cpath d='M7 12V4l5 4-5 4'/%3E%3C/svg%3E")}
+#trip .split .card.empty p{max-width:40ch;margin:0 auto;line-height:1.65}
+#trip .lst-cta{margin:1rem 0 0;font-size:.92rem;color:var(--mut)}
+#trip .lst-cta a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+/* the heading and the form are never dimmed */
+#trip .split>div,#trip .split h3,#trip .split form{opacity:1!important;filter:none!important}
+#trip .split h3{color:var(--ink)}
+#trip .split form>.btn:disabled{opacity:.6;cursor:not-allowed}
+/* floating mandala never blocks a click */
+[class*="mandala"],[id*="mandala"]{pointer-events:none}
+@media(max-width:900px){#trip .split{grid-template-columns:minmax(0,1fr)}#trip .split .card.empty{min-height:180px}}
