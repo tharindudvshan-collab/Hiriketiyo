@@ -8,10 +8,21 @@ h1,h2,h3,h4{font-family:var(--script);font-weight:500;letter-spacing:.005em}
 h2{font-size:clamp(2rem,4.2vw,3.1rem)}h3{font-size:clamp(1.35rem,2.2vw,1.7rem)}
 /* mandala ornament */
 .hero,.dhero,footer,.pline{position:relative;overflow:clip}
-.mdl{position:absolute;pointer-events:none;z-index:1;width:min(120vw,820px);aspect-ratio:1;left:50%;top:50%;margin:calc(min(120vw,820px)/-2) 0 0 calc(min(120vw,820px)/-2);background:var(--mdl) center/contain no-repeat;opacity:.42;animation:mdlSpin 360s linear infinite}
+.mdl{position:absolute;pointer-events:none;z-index:0;width:min(120vw,820px);aspect-ratio:1;left:50%;top:50%;margin:calc(min(120vw,820px)/-2) 0 0 calc(min(120vw,820px)/-2);opacity:.42}
 footer .mdl{top:100%;left:88%;width:min(90vw,560px);margin:calc(min(90vw,560px)/-2) 0 0 calc(min(90vw,560px)/-2);opacity:.28}
-@keyframes mdlSpin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.mdl{animation:none}}
+/* LIVE MANDALAS: every mandala = 3 stacked rings (outer / petals / core) that turn at different speeds and directions.
+   Rings are separate GPU layers, so the motion is smooth and cheap. */
+.mdl .ly,.mdr .ly{position:absolute;inset:0;background:center/contain no-repeat;pointer-events:none;will-change:transform}
+.mdl .ly.a{background-image:var(--mdl-a);animation:lyA 260s linear infinite}
+.mdl .ly.b{background-image:var(--mdl-b);animation:lyB 150s linear infinite reverse}
+.mdl .ly.c{background-image:var(--mdl-c);animation:lyC 90s linear infinite,lyP 8s ease-in-out infinite alternate}
+@keyframes lyA{to{transform:rotate(360deg)}}
+@keyframes lyB{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.06)}}
+@keyframes lyC{to{transform:rotate(360deg)}}
+@keyframes lyP{from{opacity:.72}to{opacity:1}}
+/* TEXT ALWAYS ON TOP: mandalas sit at z-index 0, text and controls at z-index 1.
+   :where() keeps specificity at zero, so any position/z-index you set yourself still wins. */
+:where(.page,.pline,.dhero,.hero,footer) :where(h1,h2,h3,h4,h5,h6,p,li,a,button,label,input,select,textarea,address,blockquote,figcaption,dt,dd,th,td,.cap,.mut,.msg){position:relative;z-index:1}
 /* header and ornaments */
 .hd{border-bottom:2px solid;border-image:linear-gradient(90deg,#e8a317,#d4325c,#0fa3a8,#3f9a5f,#e8a317) 1;background:linear-gradient(180deg,#0a2e2bf5,#0d3a36eb)}
 .dhero h2,.ph h2{text-shadow:0 2px 24px #0008}
@@ -24,7 +35,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 /* product line: minimalist boxes, endless run, hairlines, one colour accent */
 .pline{background:var(--paper);color:var(--ink);padding:3.4rem 0 3rem;border-block:1px solid transparent;border-image:linear-gradient(90deg,#e8a317,#d4325c,#0fa3a8,#3f9a5f,#e8a317) 1}
 .pline::before,.pline::after{display:none}
-.pline .mdl{background-image:var(--mdl-d);width:min(70vw,420px);margin:calc(min(70vw,420px)/-2) 0 0 calc(min(70vw,420px)/-2);top:0;opacity:.16}
+.pline .mdl{width:min(70vw,420px);margin:calc(min(70vw,420px)/-2) 0 0 calc(min(70vw,420px)/-2);top:0;opacity:.16}
+.pline .mdl .ly.a{background-image:var(--mdl-da)}.pline .mdl .ly.b{background-image:var(--mdl-db)}.pline .mdl .ly.c{background-image:var(--mdl-dc)}
 .pl-hd h2{font-size:clamp(1.7rem,3vw,2.3rem);color:var(--ink)}
 .pl-hd h2::after{display:none}
 .pl-hd p{margin:.2rem 0 0;font:300 .7rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--mut)}
@@ -44,10 +56,13 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .pl-all:hover{color:var(--cin)}
 /* small random mandalas (placed by mandala.js on every page) */
 .page{position:relative;overflow:clip}
-.mdr{position:absolute;z-index:1;pointer-events:none;background-position:center;background-size:contain;background-repeat:no-repeat;opacity:0;transform:rotate(var(--r0));transition:opacity 1.6s ease}
-.mdr.in{opacity:var(--o);animation:mdrSpin var(--d) linear infinite}
-@keyframes mdrSpin{from{transform:rotate(var(--r0))}to{transform:rotate(var(--r1))}}
-@media (prefers-reduced-motion:reduce){.mdr.in{animation:none}}
+.mdr{position:absolute;z-index:0;pointer-events:none;opacity:0;scale:.7;translate:0 var(--py,0px);rotate:var(--rt,0deg);transition:opacity 1.8s ease,scale 2.6s cubic-bezier(.2,.8,.2,1)}
+.mdr.in{opacity:var(--o);scale:1}
+.mdr .ly.a{animation:lyA var(--da,120s) linear infinite}
+.mdr .ly.b{animation:lyB var(--db,70s) linear infinite reverse}
+.mdr .ly.c{animation:lyC var(--dc,40s) linear infinite,lyP 7s ease-in-out infinite alternate}
+.mdr.off .ly{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.mdl .ly,.mdr .ly{animation:none!important}.mdr{transition:opacity .6s ease}}
 /* shop: gender tabs, colour swatches, size chips */
 .shop-gen{display:flex;gap:0;border:1px solid var(--gold)}
 .shop-gen button{flex:1;min-height:40px;padding:0 1.2rem;border:0;background:none;font:400 .68rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);cursor:pointer}
