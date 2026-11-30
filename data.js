@@ -92,7 +92,7 @@ sb.from("site_images").select("slot,url,alt,focal_x,focal_y,updated_at").not("ur
 
 /* ---- preview bridge (only active inside the admin preview frame) ---- */
 if(PREVIEW){
-  const root=document.documentElement,post=m=>parent.postMessage(Object.assign({hk:1},m),location.origin==="null"?"*":location.origin);
+  const root=document.documentElement,post=m=>parent.postMessage(Object.assign({hk:1},m),(location.origin==="null"||location.protocol==="file:")?"*":location.origin);
   const draft={};let edit=false,hl=null;
   root.classList.add("hk-preview");
   const st=document.createElement("style");
@@ -129,7 +129,7 @@ if(PREVIEW){
     if(h)post({type:"pick",k:h.f.k})},true);
   addEventListener("hashchange",()=>post({type:"page",id:location.hash.slice(1)||"home"}));
   addEventListener("message",e=>{
-    if(e.source!==parent||(location.origin!=="null"&&e.origin!==location.origin))return;
+    if(e.source!==parent||(location.origin!=="null"&&location.protocol!=="file:"&&e.origin!==location.origin))return;
     const m=e.data||{};if(m.hk!==1)return;
     if(m.type==="state"){Object.assign(draft,m.state||{});edit=!!draft.edit;root.classList.toggle("hk-edit",edit);if(!edit)clear();paint()}
     else if(m.type==="goto"){const h=String(m.hash||"home").replace(/[^\w-]/g,"");if(location.hash!=="#"+h)location.hash="#"+h}

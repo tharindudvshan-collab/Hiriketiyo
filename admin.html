@@ -340,7 +340,7 @@ const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const BUCKET="site-images",MAXW=3200,ORIGIN=location.origin==="null"?"*":location.origin;
+const BUCKET="site-images",MAXW=3200,ORIGIN=(location.origin==="null"||location.protocol==="file:")?"*":location.origin;
 
 /* ---------------- photo + logo slots (names must match <img data-slot="..."> in index.html) ---------------- */
 const SV=[["svc-surf","Surf lessons"],["svc-stay","Places to stay"],["svc-food","Food and drink"],["svc-ride","Tuk-tuk and transfers"],["svc-exp","Local experiences"],["svc-shop","Shop HIRIKETIYO"]];
