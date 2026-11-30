@@ -8,7 +8,12 @@ const root=document.getElementById('surfpartners');const app=document.getElement
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const WA_DEFAULT='94717505506';
 const num=v=>{v=parseFloat(v);return isFinite(v)?v:0};
-const lines=v=>Array.isArray(v)?v.map(x=>String(x).trim()).filter(Boolean):String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const HEADRE=/^(what (people|guests|visitors) say|highlights?|key highlights|guest (feedback|reviews?)|reviews?|summary|overview|facilities|amenities|features|about)\s*:?$/i;
+const SRCRE=/\s*[-–—|]\s*(google hotels?|google|airbnb|booking\.com|agoda|tripadvisor|expedia)\s*$/i;
+const tidy=a=>{const seen=new Set();return a.map(x=>String(x).replace(/^(?:\s*(?:[-–—•*·▪●]+|\d+[.)])\s*)+/,'').replace(/\s+/g,' ').replace(SRCRE,'').trim())
+  .filter(x=>x&&!HEADRE.test(x)&&!/:$/.test(x)).map(x=>{if(x.length<=130)return x;const s=x.slice(0,130).match(/^(.{30,}?[.!?])(\s|$)/);if(s)return s[1];return x.slice(0,127).replace(/\s+\S*$/,'')+'\u2026'})
+  .filter(x=>{const k=x.toLowerCase();if(seen.has(k))return false;seen.add(k);return true})};
+const lines=v=>tidy(Array.isArray(v)?v.map(x=>String(x).trim()).filter(Boolean):String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean));
 const okUrl=u=>typeof u==='string'&&/^https?:\/\//i.test(u);
 const money=(n,c)=>n>0?(c||'LKR')+' '+n.toLocaleString('en-LK',{maximumFractionDigits:n%1?2:0}):'';
 const UNIT={person:'per person',group:'per group',session:'per session',day:'per day',hour:'per hour'};

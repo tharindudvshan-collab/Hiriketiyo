@@ -13,7 +13,12 @@
 const root=document.getElementById('stay');const app=document.getElementById('se-app');if(!root||!app)return;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{v=parseFloat(v);return isFinite(v)?v:0};
-const lines=v=>Array.isArray(v)?v.map(x=>String(x).trim()).filter(Boolean):String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const HEADRE=/^(what (people|guests|visitors) say|highlights?|key highlights|guest (feedback|reviews?)|reviews?|summary|overview|facilities|amenities|features|about)\s*:?$/i;
+const SRCRE=/\s*[-–—|]\s*(google hotels?|google|airbnb|booking\.com|agoda|tripadvisor|expedia)\s*$/i;
+const tidy=a=>{const seen=new Set();return a.map(x=>String(x).replace(/^(?:\s*(?:[-–—•*·▪●]+|\d+[.)])\s*)+/,'').replace(/\s+/g,' ').replace(SRCRE,'').trim())
+  .filter(x=>x&&!HEADRE.test(x)&&!/:$/.test(x)).map(x=>{if(x.length<=130)return x;const s=x.slice(0,130).match(/^(.{30,}?[.!?])(\s|$)/);if(s)return s[1];return x.slice(0,127).replace(/\s+\S*$/,'')+'\u2026'})
+  .filter(x=>{const k=x.toLowerCase();if(seen.has(k))return false;seen.add(k);return true})};
+const lines=v=>tidy(Array.isArray(v)?v.map(x=>String(x).trim()).filter(Boolean):String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean));
 const okUrl=u=>typeof u==='string'&&/^https?:\/\//i.test(u);
 const money=(n,c)=>n>0?(c||'LKR')+' '+n.toLocaleString('en-LK',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}):'';
 const WA_DEFAULT='94717505506';
@@ -135,26 +140,45 @@ const ul=a=>a.length?`<ul class="se-ul">${a.map(x=>`<li>${esc(x)}</li>`).join(''
 const sec=(t,h)=>h?`<section class="se-sec2"><h4>${t}</h4>${h}</section>`:'';
 const fact=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
 function detail(x){
-  const im=x.imgs.length?x.imgs:[''],st=STATUS[x.status],off=x.status==='full'||x.status==='closed';
-  const gal=`<div class="se-gal"><div class="se-main">${im[0]?`<img src="${esc(im[0])}" alt="${esc(x.name)}" decoding="async">`:ic(x.kind==='stay'?'bed':'cup')}</div>`+
+  const im=x.imgs.length?x.imgs:[''],st=STATUS[x.status],off=x.status==='full'||x.status==='closed',stay=x.kind==='stay';
+  const gal=`<div class="se-gal"><div class="se-main">${im[0]?`<img src="${esc(im[0])}" alt="${esc(x.name)}" decoding="async">`:ic(stay?'bed':'cup')}</div>`+
     (im.length>1?`<div class="se-th">${im.map((u,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"${i?'':' aria-current="true"'}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`:'')+'</div>';
-  let body='';
-  if(x.kind==='stay'){
-    body=(x.desc?`<p class="se-ds">${esc(x.desc)}</p>`:'')+sec('Highlights',ul(x.hl))+sec('Facilities',ul(x.fac))+
-     (x.rooms.length?sec('Rooms',`<div class="se-rooms">${x.rooms.map(r=>`<div class="se-room"><div><b>${esc(r.n)}</b><p>${[r.sleeps?'Sleeps '+r.sleeps:'',r.beds].filter(Boolean).map(esc).join(' \u00b7 ')}</p>${r.d?`<p>${esc(r.d)}</p>`:''}</div><div class="se-rp"><b>${r.price>0?money(r.price,x.cur):'On request'}</b>${r.price>0?'<small>per night</small>':''}<button type="button" class="btn" data-room="${esc(r.id)}"${off?' disabled':''}>Select</button></div></div>`).join('')}</div>`):'')+
-     `<dl class="se-facts">${fact('Check-in',x.cin)}${fact('Check-out',x.cout)}${fact('Cancellation',x.cancel)}${fact('Children',x.children)}${fact('Pets',x.pets)}${fact('House rules',x.rules)}</dl>`;
+  const qf=(k,v)=>v?`<li>${ic(k)}<span>${esc(v)}</span></li>`:'';
+  const quick=stay
+    ?qf('user',x.cap?'Sleeps up to '+x.cap:'')+qf('bed',x.rooms.length>1?x.rooms.length+' room types':'')+qf('clock',x.cin?'Check-in '+x.cin:'')+qf('clock',x.cout?'Check-out '+x.cout:'')
+    :qf('cup',x.cuisine)+qf('clock',x.hours)+qf('user',x.maxparty?'Groups up to '+x.maxparty:'');
+  const chk=a=>a.length?`<ul class="sd-chk">${a.map(t=>`<li>${ic('ok')}<span>${esc(t)}</span></li>`).join('')}</ul>`:'';
+  const S2=(t,h)=>h?`<section class="sd-s"><h4>${t}</h4>${h}</section>`:'';
+  const row=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
+  const long=x.desc.length>340;
+  const about=x.desc?S2('About this '+(stay?'place':'venue'),`<div class="sd-ab${long?' clip':''}"><p class="se-ds">${esc(x.desc)}</p>${long?'<button type="button" class="sd-more" data-more>Read more</button>':''}</div>`):'';
+  let body=about+S2('Highlights',chk(x.hl.slice(0,8)));
+  if(stay){
+    body+=S2('Facilities',chk(x.fac.slice(0,12)))+
+     (x.rooms.length?S2('Rooms',`<div class="sd-rooms">${x.rooms.map(r=>`<div class="sd-room"><div class="sd-ri"><b>${esc(r.n)}</b><p>${[r.sleeps?'Sleeps '+r.sleeps:'',r.beds].filter(Boolean).map(esc).join(' \u00b7 ')}</p>${r.d?`<p>${esc(r.d)}</p>`:''}</div><div class="sd-rp"><b>${r.price>0?money(r.price,x.cur):'On request'}</b>${r.price>0?'<small>per night</small>':''}<button type="button" class="btn" data-room="${esc(r.id)}"${off?' disabled':''}>Select</button></div></div>`).join('')}</div>`):'')+
+     S2('Good to know',`<dl class="sd-know">${row('Check-in',x.cin)}${row('Check-out',x.cout)}${row('Cancellation',x.cancel)}${row('Children',x.children)}${row('Pets',x.pets)}${row('House rules',x.rules)}</dl>`.replace('<dl class="sd-know"></dl>',''));
   }else{
-    body=(x.desc?`<p class="se-ds">${esc(x.desc)}</p>`:'')+sec('Highlights',ul(x.hl))+
-     `<dl class="se-facts">${fact('Cuisine',x.cuisine)}${fact('Opening hours',x.hours)}${fact('Price range',x.range)}${fact('Largest group',x.maxparty?x.maxparty+' guests':'')}${fact('Reserve ahead',x.notice)}</dl>`+
-     (x.slots.length?sec('Reservation times',`<ul class="se-tags">${x.slots.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`):'')+
+    body+=S2('Good to know',`<dl class="sd-know">${row('Cuisine',x.cuisine)}${row('Opening hours',x.hours)}${row('Price range',x.range)}${row('Largest group',x.maxparty?x.maxparty+' guests':'')}${row('Reserve ahead',x.notice)}</dl>`.replace('<dl class="sd-know"></dl>',''))+
+     (x.slots.length?S2('Reservation times',`<ul class="se-tags">${x.slots.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`):'')+
      (x.menu?`<p><a class="btn" href="${esc(x.menu)}" target="_blank" rel="noopener">View menu</a></p>`:'');
   }
-  dd.innerHTML=`<button type="button" class="se-x" aria-label="Close">\u2715</button>${gal}<div class="se-dt"><p class="se-cat">${esc(x.cats.join(' \u00b7 '))}</p><h3 id="sed-t">${esc(x.name)}</h3>`+
-    `<p class="se-lc">${x.loc?ic('pin')+esc(x.loc):''}<span class="se-s ${st[1]}">${st[0]}</span>${x.verified?ver:''}</p>${body}`+
-    (x.phone||x.email?`<p class="note">${[x.phone,x.email].filter(Boolean).map(esc).join(' \u00b7 ')}</p>`:'')+
-    `<div class="se-act"><button type="button" class="btn fill" data-bk="${esc(x.id)}"${off?' disabled':''}>${x.kind==='stay'?'BOOK NOW':'BOOK A TABLE'}</button></div></div>`;
+  const wa=(x.wa||WA_DEFAULT),waUrl='https://wa.me/'+wa+'?text='+encodeURIComponent('Hi HIRIKETIYO, I have a question about: '+x.name);
+  const price=stay?(x.from?`<p class="sd-pl">From</p><p class="sd-pv"><b>${money(x.from,x.cur)}</b><small>per night</small></p>`:`<p class="sd-pl">Price</p><p class="sd-pv"><b>Ask for a quote</b></p>`)
+                  :(x.range?`<p class="sd-pl">Price range</p><p class="sd-pv"><b>${esc(x.range)}</b></p>`:`<p class="sd-pl">Price</p><p class="sd-pv"><b>On request</b></p>`);
+  const links=[x.phone,x.email].filter(Boolean);
+  dd.className='sd';
+  dd.innerHTML=`<div class="sd-bar"><span>${stay?'Stay details':'Venue details'}</span><button type="button" class="se-x" aria-label="Close">\u2715</button></div><div class="sd-in">${gal}`+
+    `<header class="sd-hd">${x.cats.length?`<p class="se-cat">${esc(x.cats.join(' \u00b7 '))}</p>`:''}<h3 id="sed-t">${esc(x.name)}</h3>`+
+    `<p class="se-lc">${x.loc?ic('pin')+esc(x.loc):''}${x.map?`<a class="sd-map" href="${esc(x.map)}" target="_blank" rel="noopener">View on map</a>`:''}<span class="se-s ${st[1]}">${st[0]}</span>${x.verified?ver:''}</p></header>`+
+    (quick?`<ul class="sd-qf">${quick}</ul>`:'')+
+    `<div class="sd-cols"><div class="sd-body">${body}</div>`+
+    `<aside class="sd-side"><div class="sd-pc"><div class="sd-pp">${price}</div><div class="sd-pa"><button type="button" class="btn fill" data-bk="${esc(x.id)}"${off?' disabled':''}>${stay?'BOOK NOW':'BOOK A TABLE'}</button><a class="btn" href="${esc(waUrl)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`+
+    `<p class="sd-nt">${ic('ok')}${PAYMENT.enabled?'Confirmed by the partner':(stay?'Send a request \u00b7 no payment now':'Free to request \u00b7 no payment online')}</p>`+
+    (links.length?`<p class="sd-ct">${links.map(esc).join('<br>')}</p>`:'')+`</div></aside></div></div>`;
   dd._x=x;dd.showModal();dd.scrollTop=0;
 }
+dd.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(!m)return;const a=m.closest('.sd-ab');const o=a.classList.toggle('clip');m.textContent=o?'Read more':'Show less'});
+
 dd.addEventListener('click',e=>{
   if(e.target===dd||e.target.closest('.se-x')){dd.close();return}
   const th=e.target.closest('.se-th button');if(th&&dd._x){dd.querySelector('.se-main').innerHTML=`<img src="${esc(dd._x.imgs[+th.dataset.i])}" alt="${esc(dd._x.name)}" decoding="async">`;

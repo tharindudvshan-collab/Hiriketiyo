@@ -36,7 +36,12 @@ const key=s=>String(s||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+
 /* ---------- helpers ---------- */
 const P={pin:'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',users:'M16 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 20v-1a4 4 0 00-3-3.9M16 4.1a3.5 3.5 0 010 6.8',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',img:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9.5h.01'};
 const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[p]||p}"/></svg>`;
-const list=(v,re)=>Array.isArray(v)?v.map(String).map(x=>x.trim()).filter(Boolean):String(v||'').split(re||/\r?\n|;/).map(x=>x.trim()).filter(Boolean);
+const HEADRE=/^(what (people|guests|visitors) say|highlights?|key highlights|guest (feedback|reviews?)|reviews?|summary|overview|facilities|amenities|features|about)\s*:?$/i;
+const SRCRE=/\s*[-–—|]\s*(google hotels?|google|airbnb|booking\.com|agoda|tripadvisor|expedia)\s*$/i;
+const tidy=a=>{const seen=new Set();return a.map(x=>String(x).replace(/^(?:\s*(?:[-–—•*·▪●]+|\d+[.)])\s*)+/,'').replace(/\s+/g,' ').replace(SRCRE,'').trim())
+  .filter(x=>x&&!HEADRE.test(x)&&!/:$/.test(x)).map(x=>{if(x.length<=130)return x;const s=x.slice(0,130).match(/^(.{30,}?[.!?])(\s|$)/);if(s)return s[1];return x.slice(0,127).replace(/\s+\S*$/,'')+'\u2026'})
+  .filter(x=>{const k=x.toLowerCase();if(seen.has(k))return false;seen.add(k);return true})};
+const list=(v,re)=>tidy(Array.isArray(v)?v.map(String).map(x=>x.trim()).filter(Boolean):String(v||'').split(re||/\r?\n|;/).map(x=>x.trim()).filter(Boolean));
 const okUrl=u=>typeof u==='string'&&/^https?:\/\//i.test(u);
 const money=l=>{const c=+l.price_cents;if(!(c>0))return '';const a=c/100;return (l.currency||'LKR')+' '+a.toLocaleString('en-LK',{maximumFractionDigits:a%1?2:0})};
 const dur=l=>{if(l.duration_text)return String(l.duration_text);const m=+l.duration_minutes;if(!(m>0))return '';return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'')};
