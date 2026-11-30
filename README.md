@@ -155,3 +155,8 @@ hiriketiyo/
 - `perf.js`: stops animations while the tab is hidden, pauses kites / ticker / hero zoom when off screen, adds `lite` mode for data-saver or very low-memory devices.
 - `style.css` (end): page-change fade is shorter and never starts invisible; sections below the fold use `content-visibility:auto`. If an in-page jump ever lands slightly off, delete that one rule.
 - Biggest remaining cost is photo file size: check DevTools > Network > Img, sort by Size.
+
+## Automatic photo sizes (v62)
+- Admin Studio: hero photos keep their ORIGINAL file; two smaller copies (1200, 1920 px) are made. Every other photo is resized to 1600 px wide (WebP q85) plus 640 / 1000 px copies. Logos are untouched. Files are named `<name>_r<width><h|p>.<ext>` and `<name>_r<width><h|p>-<size>.webp`.
+- `responsive-img.js` turns those names into a `srcset`, so phones download the small copy. Photos uploaded before v62 have no `_r` in the name and are left as they are: upload them again once to get the copies.
+- Upload together: `admin.html`, `index.html`, `responsive-img.js`, `sw.js` (v62).
