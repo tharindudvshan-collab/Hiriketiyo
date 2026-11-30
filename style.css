@@ -411,8 +411,8 @@ header.hd .mobnav a:not(.cta){color:var(--ink)}
 .nl a.cta:active,.mobnav a.cta:active{animation:fxPop .35s cubic-bezier(.34,1.56,.64,1)}
 @keyframes fxPop{40%{transform:perspective(600px) translateY(3px) scale(.94)}}
 /* the page you open slides in */
-.page.on.fx-in{animation:fxPage .55s cubic-bezier(.22,1,.36,1)}
-@keyframes fxPage{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.page.on.fx-in{animation:fxPage .3s cubic-bezier(.22,1,.36,1)}
+@keyframes fxPage{from{opacity:.6;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.fx-rip{display:none}.page.on.fx-in,.nl a.cta:active,.mobnav a.cta:active{animation:none}.nl a:active,.mobnav a:active{transform:none}}
 
 /* ===== v31: live world-flag line in the top bar ===== */
@@ -1224,3 +1224,12 @@ dialog#sed .se-x{position:sticky;top:0;grid-column:2;grid-row:1;justify-self:end
 #partner .msg a{color:var(--teal);font-weight:600;text-underline-offset:3px}
 #partner form[aria-busy=true]{opacity:.85}
 #partner form>.btn:disabled{cursor:progress;filter:none;transform:none;opacity:.8}
+
+/* ===== Performance ===== */
+.tab-off *,.tab-off *::before,.tab-off *::after,[data-off],[data-off] *{animation-play-state:paused!important}
+/* below-the-fold sections are only laid out when you scroll near them */
+.page>section:nth-of-type(n+3),body>footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* lite mode (data saver / very low memory): keep the design, drop the decorative motion */
+.lite .fkites,.lite .bird{display:none}
+.lite .hero-bg img,.lite .dhero>img,.lite .flagbar .ft{animation:none}
+.lite header{-webkit-backdrop-filter:none;backdrop-filter:none}

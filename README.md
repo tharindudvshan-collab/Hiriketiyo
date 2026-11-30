@@ -150,3 +150,8 @@ hiriketiyo/
 - `partner-apply.js` sends `#partner form` to the Supabase function `submit_partner_application`; rows land in `partner_applications`. Admin Studio > **Applications** lists them (status, private notes, email / WhatsApp links, delete).
 - Setup steps, SQL and the email Edge Function: `PARTNER-SETUP.md`, `supabase-partner-applications.sql`, `supabase/functions/partner-notify/index.ts`.
 - `partner-apply.js` is in the offline `CORE` list. It takes over the form before any other submit handler, so the form is never handled twice.
+
+## Performance (v59)
+- `perf.js`: stops animations while the tab is hidden, pauses kites / ticker / hero zoom when off screen, adds `lite` mode for data-saver or very low-memory devices.
+- `style.css` (end): page-change fade is shorter and never starts invisible; sections below the fold use `content-visibility:auto`. If an in-page jump ever lands slightly off, delete that one rule.
+- Biggest remaining cost is photo file size: check DevTools > Network > Img, sort by Size.

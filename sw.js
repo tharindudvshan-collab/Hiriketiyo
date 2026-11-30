@@ -1,6 +1,6 @@
 // HIRIKETIYO service worker: caches the app shell so the site opens fast and works offline.
 // Change VERSION whenever you update any file, so visitors receive the new version.
-const VERSION='hiriketiyo-v58';
+const VERSION='hiriketiyo-v59';
 const CORE=[
  "./",
  "index.html",
@@ -8,6 +8,7 @@ const CORE=[
  "ceylon.css",
  "mandala.js",
  "app.js",
+ "perf.js",
  "content-map.js",
  "data.js",
  "do.js",
