@@ -1256,3 +1256,13 @@ dialog#sed .se-x{position:sticky;top:0;grid-column:2;grid-row:1;justify-self:end
 /* ===== DO HIRIKETIYO category tiles on phones: always visible, never an empty box ===== */
 .dcat .im img{background:transparent}
 @media(max-width:900px){#do-cats .dcat.rv,#do-cats .rv{opacity:1!important;transform:none!important}}
+
+/* ===== iPhone / Safari fix: the category tiles are <button>s. Inside a button the photo area collapsed to a tiny square.
+   Force it to fill the whole card width at 4:3. ===== */
+.dcat{width:100%;min-width:0;align-items:stretch;justify-content:flex-start}
+.dcat>.im{display:block;position:relative;flex:0 0 auto;align-self:stretch;width:100%;height:auto;aspect-ratio:4/3}
+.dcat>.bd{display:block;flex:1 1 auto;align-self:stretch;width:100%;box-sizing:border-box}
+@supports not (aspect-ratio:4/3){.dcat>.im{height:0;padding-bottom:75%}}
+.dcat>.im .dn{position:absolute;left:10px;top:10px;z-index:1}
+/* the floating mandala should not sit on top of text on a phone */
+@media(max-width:700px){[class*="mandala"],[id*="mandala"]{opacity:.3}}
