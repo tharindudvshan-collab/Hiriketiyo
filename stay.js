@@ -65,9 +65,10 @@ function fromListing(l){      /* an approved partner's row in `listings` */
 
 /* ---------- state ---------- */
 let props=[],venues=[];
-const S={mode:'stay',in:'',out:'',guests:2,date:'',time:'',staycat:'',foodcat:'',q:''};
+const S={mode:'stay',in:'',out:'',guests:2,date:'',time:'',staycat:'',foodcat:'',area:'',farea:'',q:''};
 const $=(s,r=root)=>r.querySelector(s),$$=(s,r=root)=>[...r.querySelectorAll(s)];
 
+const sf=$('#se-search');
 /* ---------- cards (reusable for properties and venues) ---------- */
 const photo=x=>`<div class="se-ph">${x.imgs[0]?`<img src="${esc(x.imgs[0])}" alt="${esc(x.name)}" loading="lazy" decoding="async">`:`<span class="se-pp" aria-hidden="true">${ic(x.kind==='stay'?'bed':'cup')}</span>`}${x.verified?ver:''}</div>`;
 function card(x){
@@ -84,14 +85,21 @@ function card(x){
    (x.kind==='food'&&x.hl.length?`<ul class="se-tags">${x.hl.slice(0,3).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:'')+
    `<footer class="se-ft">${foot}<span><button type="button" class="btn" data-view="${esc(x.id)}">View Details</button> <button type="button" class="btn fill" data-book="${esc(x.id)}"${off?' disabled':''}>${x.kind==='stay'?'BOOK NOW':'BOOK A TABLE'}</button></span></footer></div></article>`;
 }
+/* areas come from the real location text of each listing (nothing invented) */
+const ak=l=>String(l||'').trim().toLowerCase();
+function areaOpts(list,sel,cur,all){const seen=new Map();list.forEach(x=>{const k=ak(x.loc);if(k&&!seen.has(k))seen.set(k,x.loc.trim())});
+  const o=[...seen].sort((a,b)=>a[1].localeCompare(b[1]));
+  sel.innerHTML='<option value="">'+all+'</option>'+o.map(([k,n])=>`<option value="${esc(k)}"${k===cur?' selected':''}>${esc(n)}</option>`).join('');
+  sel.disabled=!o.length;return seen.has(cur)?cur:''}
 function paint(){
+  S.area=areaOpts(props,sf.querySelector('#se-ar'),S.area,'All areas');S.farea=areaOpts(venues,sf.querySelector('#se-dar'),S.farea,'All areas');
   const k=S.q.trim().toLowerCase();
-  const ps=props.filter(p=>(!S.staycat||p.cats.includes(S.staycat))&&(!S.guests||!p.cap||p.cap>=S.guests||S.mode!=='stay'||!S.searched)&&(!k||(p.name+' '+p.loc).toLowerCase().includes(k)));
-  const vs=venues.filter(v=>(!S.foodcat||v.cats.includes(S.foodcat))&&(!k||(v.name+' '+v.loc+' '+v.cuisine).toLowerCase().includes(k)));
+  const ps=props.filter(p=>(!S.staycat||p.cats.includes(S.staycat))&&(!S.area||ak(p.loc)===S.area)&&(!S.guests||!p.cap||p.cap>=S.guests||S.mode!=='stay'||!S.searched)&&(!k||(p.name+' '+p.loc).toLowerCase().includes(k)));
+  const vs=venues.filter(v=>(!S.foodcat||v.cats.includes(S.foodcat))&&(!S.farea||ak(v.loc)===S.farea)&&(!k||(v.name+' '+v.loc+' '+v.cuisine).toLowerCase().includes(k)));
   $('#se-stay-grid').innerHTML=ps.map(card).join('');$('#se-food-grid').innerHTML=vs.map(card).join('');
   $('#se-stay-none').hidden=!!ps.length;$('#se-food-none').hidden=!!vs.length;
-  $('#se-stay-none').textContent=props.length?'No stays match these filters. Try another category or guest number.':'Our first stays are being verified. They appear here as soon as they are approved.';
-  $('#se-food-none').textContent=venues.length?'No venues match these filters. Try another category.':'Our first venues are being verified. They appear here as soon as they are approved.';
+  $('#se-stay-none').textContent=props.length?'No stays match these filters. Try another area, category or guest number.':'Our first stays are being verified. They appear here as soon as they are approved.';
+  $('#se-food-none').textContent=venues.length?'No venues match these filters. Try another area or category.':'Our first venues are being verified. They appear here as soon as they are approved.';
   $$('#se-stay-chips button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.c||'')===S.staycat)));
   $$('#se-food-chips button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.c||'')===S.foodcat)));
 }
@@ -105,7 +113,6 @@ root.addEventListener('click',e=>{const v=e.target.closest('[data-view]'),b=e.ta
   else{const c=e.target.closest('.se-card');if(c&&!e.target.closest('a,button')){const x=find(c.dataset.id);x&&detail(x)}}});
 
 /* ---------- hero search ---------- */
-const sf=$('#se-search');
 const today=()=>new Date().toISOString().slice(0,10);
 const addDay=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 sf.querySelectorAll('[type=date]').forEach(i=>i.min=today());
@@ -113,9 +120,10 @@ function mode(m){S.mode=m;sf.querySelectorAll('[data-tab]').forEach(b=>b.setAttr
 sf.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>mode(b.dataset.tab)));
 sf.querySelector('#se-in').addEventListener('change',e=>{const o=sf.querySelector('#se-out');o.min=e.target.value?addDay(e.target.value,1):today();if(o.value&&o.value<=e.target.value)o.value=''});
 sf.addEventListener('submit',e=>{e.preventDefault();const g=id=>sf.querySelector(id).value;S.searched=true;
-  if(S.mode==='stay'){S.in=g('#se-in');S.out=g('#se-out');S.guests=Math.max(1,parseInt(g('#se-g'),10)||2);S.staycat=g('#se-sc');S.q=g('#se-q')}
-  else{S.date=g('#se-d');S.time=g('#se-t');S.guests=Math.max(1,parseInt(g('#se-dg'),10)||2);S.foodcat=g('#se-dc');S.q=g('#se-q2')}
+  if(S.mode==='stay'){S.in=g('#se-in');S.out=g('#se-out');S.guests=Math.max(1,parseInt(g('#se-g'),10)||2);S.staycat=g('#se-sc');S.area=g('#se-ar');S.q=g('#se-q')}
+  else{S.date=g('#se-d');S.time=g('#se-t');S.guests=Math.max(1,parseInt(g('#se-dg'),10)||2);S.foodcat=g('#se-dc');S.farea=g('#se-dar');S.q=g('#se-q2')}
   paint();(S.mode==='stay'?$('#se-stay'):$('#se-food')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+sf.querySelector('#se-ar').addEventListener('change',e=>{S.area=e.target.value;paint()});sf.querySelector('#se-dar').addEventListener('change',e=>{S.farea=e.target.value;paint()});
 sf.querySelector('#se-sc').innerHTML='<option value="">All stay types</option>'+STAY_CATS.map(c=>`<option>${esc(c)}</option>`).join('');
 sf.querySelector('#se-dc').innerHTML='<option value="">All dining types</option>'+FOOD_CATS.map(c=>`<option>${esc(c)}</option>`).join('');
 
@@ -141,7 +149,6 @@ function detail(x){
   }
   dd.innerHTML=`<button type="button" class="se-x" aria-label="Close">\u2715</button>${gal}<div class="se-dt"><p class="se-cat">${esc(x.cats.join(' \u00b7 '))}</p><h3 id="sed-t">${esc(x.name)}</h3>`+
     `<p class="se-lc">${x.loc?ic('pin')+esc(x.loc):''}<span class="se-s ${st[1]}">${st[0]}</span>${x.verified?ver:''}</p>${body}`+
-    (x.map?`<p><a class="btn" href="${esc(x.map)}" target="_blank" rel="noopener">Open in Google Maps</a></p>`:'')+
     (x.phone||x.email?`<p class="note">${[x.phone,x.email].filter(Boolean).map(esc).join(' \u00b7 ')}</p>`:'')+
     `<div class="se-act"><button type="button" class="btn fill" data-bk="${esc(x.id)}"${off?' disabled':''}>${x.kind==='stay'?'BOOK NOW':'BOOK A TABLE'}</button></div></div>`;
   dd._x=x;dd.showModal();dd.scrollTop=0;

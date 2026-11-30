@@ -1013,7 +1013,7 @@ main{min-height:calc(100vh - var(--hh,120px));min-height:calc(100dvh - var(--hh,
 .se-tabs{display:flex;gap:.3rem;margin:0 0 .5rem;border-bottom:1px solid var(--line)}
 .se-tabs button{font:600 .9rem var(--sans);padding:.8rem 1.1rem;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);cursor:pointer}
 .se-tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--teal)}
-.se-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.4fr) auto;gap:.7rem;align-items:end;padding:.3rem .4rem}
+.se-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.4fr) auto;gap:.7rem;align-items:end;padding:.3rem .4rem}
 .se-row[hidden]{display:none}
 .se-row label{display:block;font-size:.78rem;color:var(--mut)}
 .se-row input,.se-row select{display:block;width:100%;margin-top:.25rem;font:inherit;font-size:.95rem;padding:.65rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);min-height:46px}
