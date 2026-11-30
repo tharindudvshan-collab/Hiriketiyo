@@ -238,3 +238,20 @@ dialog#sfd.sd .sf-form input,dialog#sfd.sd .sf-form select,dialog#sfd.sd .sf-for
  dialog#sfd.sd .sf-pp{align-items:flex-start;text-align:left}
  .sd-cta{padding:.7rem 1rem}
 }
+
+/* ===== Food & drink: minimalist cards (photo, name, cuisine · area, hours, price range, two buttons) ===== */
+.se-card.fd{background:transparent;border:0;border-bottom:1px solid var(--line);outline:0;box-shadow:none;border-radius:0}
+.se-card.fd:hover{border-color:var(--gold);box-shadow:none}
+.se-card.fd .se-ph{aspect-ratio:3/2;height:auto;border-radius:2px;overflow:hidden}
+.se-card.fd .se-ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.se-card.fd:hover .se-ph img{transform:scale(1.03)}
+.se-card.fd .se-bd{padding:1rem .1rem 1.1rem;gap:.3rem}
+.se-card.fd h3{margin:0;font:500 1.55rem/1.15 var(--script);color:var(--ink)}
+.fd-m{margin:0;font-size:.88rem;color:var(--mut)}
+.fd-h{display:flex;align-items:center;gap:.4rem;margin:0;font-size:.82rem;color:var(--mut)}
+.fd-h svg{width:14px;height:14px;flex:none;color:var(--gold)}
+.fd-st{margin:.2rem 0 0}
+.se-card.fd .se-ft{padding-top:.8rem;margin-top:.5rem;border-top:0;align-items:center}
+.se-card.fd .se-pr b{font:500 1.2rem var(--script)}
+.se-card.fd .btn{min-height:38px;padding:.4rem .9rem}
+.se-card.fd .se-vf{border-radius:2px}

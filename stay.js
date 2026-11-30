@@ -78,7 +78,15 @@ const $=(s,r=root)=>r.querySelector(s),$$=(s,r=root)=>[...r.querySelectorAll(s)]
 const sf=$('#se-search');
 /* ---------- cards (reusable for properties and venues) ---------- */
 const photo=x=>`<div class="se-ph">${x.imgs[0]?`<img src="${esc(x.imgs[0])}" alt="${esc(x.name)}" loading="lazy" decoding="async">`:`<span class="se-pp" aria-hidden="true">${ic(x.kind==='stay'?'bed':'cup')}</span>`}${x.verified?ver:''}</div>`;
+function foodCard(x){
+  const st=STATUS[x.status],off=x.status==='full'||x.status==='closed';
+  const meta=[x.cuisine,x.loc].filter(Boolean).map(esc).join(' \u00b7 ');
+  return `<article class="se-card fd" data-id="${esc(x.id)}">${photo(x)}<div class="se-bd"><h3>${esc(x.name)}</h3>${meta?`<p class="fd-m">${meta}</p>`:''}`+
+   (x.hours?`<p class="fd-h">${ic('clock')}${esc(x.hours)}</p>`:'')+(x.status!=='open'?`<p class="fd-st"><span class="se-s ${st[1]}">${st[0]}</span></p>`:'')+
+   `<div class="se-ft"><p class="se-pr">${x.range?`<b>${esc(x.range)}</b>`:'<small>Price on request</small>'}</p><span><button type="button" class="btn" data-view="${esc(x.id)}">Details</button><button type="button" class="btn fill" data-book="${esc(x.id)}"${off?' disabled':''}>Reserve</button></span></div></div></article>`;
+}
 function card(x){
+  if(x.kind==='food')return foodCard(x);
   const st=STATUS[x.status],off=x.status==='full'||x.status==='closed';
   const meta=x.kind==='stay'
     ?`<p class="se-m">${x.cap?ic('user')+'Sleeps up to '+x.cap:''}</p>`
@@ -152,7 +160,7 @@ function detail(x){
   const row=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
   const long=x.desc.length>340;
   const about=x.desc?S2('About this '+(stay?'place':'venue'),`<div class="sd-ab${long?' clip':''}"><p class="se-ds">${esc(x.desc)}</p>${long?'<button type="button" class="sd-more" data-more>Read more</button>':''}</div>`):'';
-  let body=about+S2('Highlights',chk(x.hl.slice(0,8)));
+  let body=about+S2('Highlights',chk(x.hl.slice(0,stay?8:4)));
   if(stay){
     body+=S2('Facilities',chk(x.fac.slice(0,12)))+
      (x.rooms.length?S2('Rooms',`<div class="sd-rooms">${x.rooms.map(r=>`<div class="sd-room"><div class="sd-ri"><b>${esc(r.n)}</b><p>${[r.sleeps?'Sleeps '+r.sleeps:'',r.beds].filter(Boolean).map(esc).join(' \u00b7 ')}</p>${r.d?`<p>${esc(r.d)}</p>`:''}</div><div class="sd-rp"><b>${r.price>0?money(r.price,x.cur):'On request'}</b>${r.price>0?'<small>per night</small>':''}<button type="button" class="btn" data-room="${esc(r.id)}"${off?' disabled':''}>Select</button></div></div>`).join('')}</div>`):'')+
@@ -172,7 +180,7 @@ function detail(x){
     `<p class="se-lc">${x.loc?ic('pin')+esc(x.loc):''}${x.map?`<a class="sd-map" href="${esc(x.map)}" target="_blank" rel="noopener">View on map</a>`:''}<span class="se-s ${st[1]}">${st[0]}</span>${x.verified?ver:''}</p></header>`+
     (quick?`<ul class="sd-qf">${quick}</ul>`:'')+
     `<div class="sd-cols"><div class="sd-body">${body}</div>`+
-    `<aside class="sd-side"><div class="sd-pc"><div class="sd-pp">${price}</div><div class="sd-pa"><button type="button" class="btn fill" data-bk="${esc(x.id)}"${off?' disabled':''}>${stay?'BOOK NOW':'BOOK A TABLE'}</button><a class="btn" href="${esc(waUrl)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`+
+    `<aside class="sd-side"><div class="sd-pc"><div class="sd-pp">${price}</div><div class="sd-pa"><button type="button" class="btn fill" data-bk="${esc(x.id)}"${off?' disabled':''}>${stay?'BOOK NOW':'RESERVE A TABLE'}</button><a class="btn" href="${esc(waUrl)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`+
     `<p class="sd-nt">${ic('ok')}${PAYMENT.enabled?'Confirmed by the partner':(stay?'Send a request \u00b7 no payment now':'Free to request \u00b7 no payment online')}</p>`+
     (links.length?`<p class="sd-ct">${links.map(esc).join('<br>')}</p>`:'')+`</div></aside></div></div>`;
   dd._x=x;dd.showModal();dd.scrollTop=0;
