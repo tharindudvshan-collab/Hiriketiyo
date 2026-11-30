@@ -168,6 +168,125 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
 .ap-b{padding:0 12px 12px}.ap-b dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.ap-b dt{color:var(--mut)}.ap-b dd{margin:0;word-break:break-word}
 .ap-b label{display:block;margin:10px 0 4px;font-size:.88rem}.ap-b .row{margin-top:12px;flex-wrap:wrap}
 .ap-st{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid var(--line);font-size:.74rem;margin-right:6px}.ap-st.pending{border-color:var(--gold);color:var(--gold);font-weight:650}.ap-st.approved{border-color:var(--ok);color:var(--ok)}.ap-st.rejected{border-color:var(--bad);color:var(--bad)}
+
+
+/* ===== HIRIKETIYO Pro theme: one look for every Studio page ===== */
+:root{--bg:#0a0c11;--panel:#0e1117;--card:#11151c;--ink:#e9ebf1;--mut:#8b92a3;--line:#1e2430;--acc:#e2b24c;--on:#1a1204;--gold:#e2b24c;--ok:#2bc29a;--bad:#e5575b;--stage:#06080c;--hl:#4b7df2;--hov:#171c26;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-th=dark]){--bg:#eef0f5;--panel:#fff;--card:#fff;--ink:#171b26;--mut:#667086;--line:#e2e5ee;--acc:#b8861f;--on:#fff;--gold:#b8861f;--stage:#dfe3ec;--hov:#f2f4f9;color-scheme:light}}
+:root[data-th=light]{--bg:#eef0f5;--panel:#fff;--card:#fff;--ink:#171b26;--mut:#667086;--line:#e2e5ee;--acc:#b8861f;--on:#fff;--gold:#b8861f;--stage:#dfe3ec;--hov:#f2f4f9;color-scheme:light}
+:root[data-th=dark]{--bg:#0a0c11;--panel:#0e1117;--card:#11151c;--ink:#e9ebf1;--mut:#8b92a3;--line:#1e2430;--acc:#e2b24c;--on:#1a1204;--gold:#e2b24c;--stage:#06080c;--hov:#171c26;color-scheme:dark}
+body{font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.005em}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px;border:2px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background:var(--mut);background-clip:padding-box;border:2px solid transparent}
+.bar{background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(10px);padding:10px 18px;gap:10px}
+.brand b{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:.2em;background:linear-gradient(135deg,var(--gold),#a8742a);-webkit-background-clip:text;background-clip:text;color:transparent}
+button{border-radius:10px;transition:transform .12s,box-shadow .2s,background .2s,border-color .2s}
+button:not(.ghost):not([role=tab]):hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 35%,transparent)}
+button.ghost{background:var(--card)}button.ghost:hover:not(:disabled){background:var(--hov);border-color:var(--acc)}
+input[type=email],input[type=password],input[type=text],input[type=number],input[type=url],input[type=search],textarea,select{border-radius:10px;background:var(--bg);transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.pill{background:var(--card);border-radius:99px}.pill.dirty{background:color-mix(in srgb,var(--gold) 14%,var(--card))}
+.tabs{gap:4px;padding:10px 12px 0;background:var(--panel)}
+.tabs button{border-radius:10px 10px 0 0;padding:9px 13px;font-weight:600;display:flex;gap:7px;align-items:center}
+.tabs button::before{content:"•";opacity:.8}
+.tabs button[data-t=content]::before{content:"✏"}.tabs button[data-t=photos]::before{content:"🖼"}.tabs button[data-t=apps]::before{content:"🤝"}.tabs button[data-t=book]::before{content:"📅"}.tabs button[data-t=surfp]::before{content:"🏄"}.tabs button[data-t=stay]::before{content:"🏨"}.tabs button[data-t=shop]::before{content:"🏷"}.tabs button[data-t=pay]::before{content:"💳"}.tabs button[data-t=logo]::before{content:"◈"}.tabs button[data-t=colors]::before{content:"🎨"}.tabs button[data-t=adv]::before{content:"⚙"}
+.tabs button[aria-selected=true]{color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+.scroll{padding:18px}
+.help{border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 10%,var(--card)),var(--card));border-left-width:3px}
+details.g,details.grp,.slot,#login{border-radius:14px;transition:border-color .2s,box-shadow .2s}
+details.g:hover,details.grp:hover,.slot:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));box-shadow:0 8px 26px rgba(0,0,0,.18)}
+details[open].grp,details[open].g{border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
+details>summary{padding:13px 15px}
+.split{background:transparent;position:relative}.split::after{content:"";position:absolute;inset:0 2px;background:var(--line);border-radius:4px}.split:hover::after{background:var(--gold)}
+#login{margin-top:14vh;padding:30px;background:radial-gradient(120% 120% at 0 0,color-mix(in srgb,var(--gold) 14%,var(--card)),var(--card) 60%);border-color:color-mix(in srgb,var(--gold) 45%,var(--line));box-shadow:0 24px 70px rgba(0,0,0,.45)}
+#login h1{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:.14em}
+#toast{border-radius:12px!important;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.ap-st{border-radius:99px;font-weight:650}
+.pv{border-radius:12px}
+/* command palette */
+#cmdk{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;padding-top:14vh;background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+#cmdk.on{display:flex}
+#cmdk .bx{width:min(560px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+#cmdk input{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:16px;background:transparent}
+#cmdk input:focus{box-shadow:none}
+#cmdk ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+#cmdk li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--ink)}
+#cmdk li small{margin-left:auto;color:var(--mut)}#cmdk li.on,#cmdk li:hover{background:color-mix(in srgb,var(--gold) 16%,var(--card))}
+#cmdk .ft{padding:8px 14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+#d-ex{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}
+#d-ex ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#d-ex li{display:flex;gap:10px;align-items:center;padding:9px 6px;border-radius:9px;font-size:13px;border-top:1px solid var(--d-line)}
+#d-ex li:first-child{border-top:0}#d-ex li small{margin-left:auto;color:var(--d-mut);white-space:nowrap}
+#d-ex .tp3{height:6px;border-radius:9px;background:var(--d-line);overflow:hidden;width:90px;margin-left:auto}#d-ex .tp3 i{display:block;height:100%;background:linear-gradient(90deg,var(--d-gold),#a8742a);transition:width .6s}
+#d-ex .qa{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+@media(max-width:1100px){#d-ex{grid-template-columns:1fr}}
+
+#apptab,#booktab{display:none}
+#dash .vw{display:none}#dash .vw.on{display:block}#dash .mt{margin-top:14px}
+#dash .fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+#dash .fm label{font-size:12px;color:var(--d-mut);display:block}
+#dash .fm input,#dash .fm select,#dash .rt input{width:100%;margin-top:4px;background:var(--d-bg);color:var(--d-tx);border:1px solid var(--d-line);border-radius:9px;padding:8px 10px}
+#dash td select{background:var(--d-bg);color:var(--d-tx);border:1px solid var(--d-line);border-radius:8px;padding:4px 6px}
+#dash .xb{background:none;border:0;color:var(--d-mut)}#dash .xb:hover{color:var(--d-red)}
+#dash .nt{color:var(--d-mut);font-size:12.5px;margin-top:8px}#dash .er{color:var(--d-red);font-size:13px;margin:0 0 10px}
+#dash .rt{display:flex;gap:10px;align-items:end;flex-wrap:wrap}#dash .rt label{font-size:12px;color:var(--d-mut)}#dash .rt input{width:90px}
+#hk-back{background:var(--gold)!important;color:#1a1204!important;font-weight:700}
+/* ===== Pro Dashboard overlay ===== */
+#dash{display:none;position:fixed;inset:0;z-index:60;background:var(--d-bg);color:var(--d-tx);--d-bg:#0a0c11;--d-side:#0e1117;--d-pan:#11151c;--d-line:#1e2430;--d-tx:#e9ebf1;--d-mut:#8b92a3;--d-gold:#e2b24c;--d-blue:#4b7df2;--d-green:#2bc29a;--d-red:#e5575b;--d-hov:#171c26;padding-top:env(safe-area-inset-top,0px);overflow:hidden}
+#dash.on{display:flex}
+@media(prefers-color-scheme:light){#dash{--d-bg:#eef0f5;--d-side:#fff;--d-pan:#fff;--d-line:#e2e5ee;--d-tx:#171b26;--d-mut:#667086;--d-hov:#f2f4f9}}
+#dash[data-th=dark]{--d-bg:#0a0c11;--d-side:#0e1117;--d-pan:#11151c;--d-line:#1e2430;--d-tx:#e9ebf1;--d-mut:#8b92a3;--d-hov:#171c26}
+#dash[data-th=light]{--d-bg:#eef0f5;--d-side:#fff;--d-pan:#fff;--d-line:#e2e5ee;--d-tx:#171b26;--d-mut:#667086;--d-hov:#f2f4f9}
+#dash aside{width:228px;background:var(--d-side);border-right:1px solid var(--d-line);padding:16px 10px;overflow:auto;flex:none}
+#dash .lg{font-weight:700;letter-spacing:.14em;padding:4px 8px 14px;display:flex;gap:10px;align-items:center}
+#dash .lg i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--d-gold),#a8742a);display:grid;place-items:center;color:#1a1204;font-style:normal}
+#dash .sg{font-size:10.5px;letter-spacing:.12em;color:var(--d-mut);margin:14px 8px 5px;text-transform:uppercase}
+#dash .nv{display:flex;gap:9px;align-items:center;width:100%;background:none;border:0;padding:9px 10px;border-radius:9px;color:var(--d-mut);text-align:left;font-weight:500}
+#dash .nv:hover{background:var(--d-hov);color:var(--d-tx)}#dash .nv.on{background:rgba(226,178,76,.14);color:var(--d-gold);font-weight:650}
+#dash .nv b{margin-left:auto;font-size:11px;background:var(--d-red);color:#fff;border-radius:99px;padding:0 7px}
+#dash main{flex:1;min-width:0;overflow:auto;padding:0 22px 28px}
+#dash .tp{display:flex;align-items:center;gap:10px;padding:14px 0;position:sticky;top:0;background:var(--d-bg);z-index:5;flex-wrap:wrap}
+#dash h1{font-size:22px;margin-right:auto;font-weight:700}
+#dash .lv{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--d-mut);border:1px solid var(--d-line);padding:6px 11px;border-radius:99px;background:var(--d-pan)}
+#dash .dt{width:8px;height:8px;border-radius:50%;background:var(--d-green);animation:dp 1.8s infinite}
+@keyframes dp{0%{box-shadow:0 0 0 0 var(--d-green)}70%,100%{box-shadow:0 0 0 8px transparent}}
+#dash .bt{background:var(--d-pan);color:var(--d-tx);border:1px solid var(--d-line);padding:8px 14px;border-radius:9px;font-weight:550}
+#dash .bt:hover{background:var(--d-hov)}#dash .bt.g{background:var(--d-gold);border-color:var(--d-gold);color:#1a1204;font-weight:700}
+#dash .cds{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#dash .cd{--c:var(--d-gold);position:relative;border-radius:16px;padding:16px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--d-line));background:radial-gradient(120% 120% at 0 0,color-mix(in srgb,var(--c) 14%,var(--d-pan)),var(--d-pan) 65%)}
+#dash .cd small{color:var(--d-mut);display:block}#dash .cd .v{font-size:28px;font-weight:700;margin:6px 0 2px}#dash .cd .d{font-size:12px;color:var(--d-mut)}
+#dash .cd .ic{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+#dash .fl{animation:dfl .9s}@keyframes dfl{0%{color:var(--d-gold);transform:scale(1.06)}100%{transform:none}}
+#dash .rw{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;margin-top:14px}
+#dash .pn{background:var(--d-pan);border:1px solid var(--d-line);border-radius:16px;padding:16px;min-width:0}
+#dash .ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}#dash .ph h3{font-size:14px;margin-right:auto;font-weight:650}
+#dash .sgm{display:flex;border:1px solid var(--d-line);border-radius:9px;overflow:hidden}#dash .sgm button{background:none;border:0;padding:5px 11px;color:var(--d-mut);font-size:12px;border-radius:0}#dash .sgm .on{background:var(--d-hov);color:var(--d-tx)}
+#dash .lgd{display:flex;gap:14px;font-size:12px;color:var(--d-mut);margin:4px 0 12px}#dash .lgd i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+#dash .ch{display:flex;align-items:flex-end;gap:10px;height:190px;border-bottom:1px solid var(--d-line);padding:0 4px;background:repeating-linear-gradient(to top,transparent 0 46px,var(--d-line) 46px 47px)}
+#dash .g{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:5px;height:100%}
+#dash .br{width:min(14px,38%);border-radius:5px 5px 0 0;transition:height .6s;position:relative}
+#dash .br:hover::after{content:attr(data-v);position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--d-hov);border:1px solid var(--d-line);padding:1px 6px;border-radius:6px;font-size:11px}
+#dash .xl{display:flex;gap:10px;padding:6px 4px 0;color:var(--d-mut);font-size:12px}#dash .xl span{flex:1;text-align:center}
+#dash .dn{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
+#dash .dw{position:relative;width:170px;height:170px}#dash .dw svg{transform:rotate(-90deg)}#dash .dw circle{transition:stroke-dasharray .7s}
+#dash .dc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}#dash .dc b{font-size:30px}#dash .dc small{color:var(--d-mut)}
+#dash .dl{flex:1;min-width:140px;display:grid;gap:9px}#dash .dl div{display:flex;align-items:center;gap:8px;font-size:13px}#dash .dl i{width:9px;height:9px;border-radius:50%}#dash .dl span{margin-left:auto;color:var(--d-mut)}
+#dash .tl{display:flex;gap:8px}#dash .tl input,#dash .tl select{width:auto;background:var(--d-bg);color:var(--d-tx);border:1px solid var(--d-line);border-radius:9px;padding:7px 11px}
+#dash .tw{overflow-x:auto}#dash table{width:100%;border-collapse:collapse;min-width:760px}
+#dash th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--d-mut);text-align:left;font-weight:500;padding:9px 10px}
+#dash td{padding:12px 10px;border-top:1px solid var(--d-line);white-space:nowrap}#dash tr.r{cursor:pointer}#dash tr.r:hover td{background:var(--d-hov)}
+#dash .pl{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:650}
+#dash .s1{background:rgba(226,178,76,.16);color:var(--d-gold)}#dash .s2{background:rgba(43,194,154,.15);color:var(--d-green)}#dash .s3{background:rgba(229,87,91,.16);color:var(--d-red)}#dash .s4{background:rgba(75,125,242,.18);color:#7fa2ff}
+#dash .em{padding:26px;text-align:center;color:var(--d-mut)}
+@media(max-width:1100px){#dash .cds{grid-template-columns:repeat(2,1fr)}#dash .rw{grid-template-columns:1fr}}
+@media(max-width:760px){#dash aside{display:none}#dash main{padding:0 12px 24px}}
+
+/* page bar: edit one page at a time */
+.pgbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;position:sticky;top:-16px;z-index:3;background:var(--panel);padding:8px 0}
+.pgbar button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.82rem;font-weight:600}
+.pgbar button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.pgbar button small{opacity:.7;margin-left:4px;font-weight:500}
+.gpg{margin-left:8px;width:auto!important;font-size:.74rem;padding:2px 6px!important}
+.sechd{font:700 .78rem ui-sans-serif,system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px}
 </style>
 </head>
 <body>
@@ -209,6 +328,7 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
         <button type="button" role="tab" data-t="pay" aria-selected="false">Payment</button>
         <button type="button" role="tab" data-t="logo" aria-selected="false">Logo</button>
         <button type="button" role="tab" data-t="colors" aria-selected="false">Design</button>
+        <button type="button" role="tab" data-t="season" aria-selected="false">Seasons</button>
         <button type="button" role="tab" data-t="adv" aria-selected="false">Advanced</button>
       </div>
       <div class="scroll" id="scroll">
@@ -216,6 +336,7 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
         <div class="panel on" id="p-content">
           <div class="help"><b>Edit any words on the site.</b> Type in a box and the preview updates at once. Or press <b>Click to edit</b> above the preview and click any text on the page. Switch sections on or off with the <b>Show</b> boxes. Nothing goes live until you press <b>Publish changes</b>.</div>
           <input type="text" class="search" id="cq" placeholder="Search all text, e.g. “surf”, “footer”, “button”" aria-label="Search text fields">
+          <div class="pgbar" id="pgbar" role="group" aria-label="Choose a page to edit"></div>
           <div id="cgroups"></div>
         </div>
 
@@ -256,6 +377,7 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
         <div class="panel" id="p-shop">
           <div class="help"><b>Products for the Shopping page.</b> Add a product with its name, price (LKR), description and up to 3 photos, then press <b>Save product</b>. It goes live straight away (no need to press Publish). Switch <b>Show on the website</b> off to hide a product without deleting it. Use ↑ ↓ to change the order.</div>
           <div class="sh-top"><button type="button" id="shopadd">+ Add product</button><span class="mut" id="shopcount"></span></div>
+          <div class="box" id="catbox" style="margin:0 0 14px"><h2>Product categories</h2><p class="mut">Make your categories here once, then pick them when you add a product. Use ↑ ↓ to set the order shoppers see.</p><div id="catlist"></div><div class="row"><input type="text" id="catnew" maxlength="40" placeholder="New category, e.g. Batik"><button type="button" id="catadd">Add</button></div><div class="row" style="margin-top:8px"><button type="button" class="ghost" id="catsug">Add suggested categories</button><button type="button" id="catsave">Save categories</button></div><div class="st" id="catst" role="status"></div></div><datalist id="hk-cats"></datalist>
           <div id="shoplist"></div>
         </div>
 
@@ -275,6 +397,11 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
         <div class="panel" id="p-pay">
           <div class="help"><b>Payment options.</b> Choose how customers can pay for the products you add here. They pick one in the product window, and the choice is included in their order message. Only ticked options are shown. Do not type account numbers here unless you are happy for every visitor to see them. Partner products that already use the secure card checkout are not affected.</div>
           <div id="paybox"></div>
+        </div>
+
+        <div class="panel" id="p-season">
+          <div class="help"><b>Holiday themes.</b> Choose <b>Auto</b> and the site changes itself on the dates below (Christmas, New Year, Avurudu, Vesak), or force one season, or switch all off. Each season changes the site colours, shows a greeting ribbon and adds gentle falling snow, confetti or lanterns. Press <b>Save seasons</b>, then <b>Reload</b> the preview. It goes live straight away.</div>
+          <div id="seasonbox"></div>
         </div>
 
         <div class="panel" id="p-adv">
@@ -333,6 +460,8 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>window.HK_NOSEASON=1</script>
+<script src="seasons.js"></script>
 <script src="content-map.js"></script>
 <script>
 const SUPABASE_URL="https://ojitwdejlhbvlnmsbwyy.supabase.co";
@@ -421,7 +550,7 @@ async function loadDefaults(){
 async function boot(){
   pv.src="index.html?hkpreview=1#"+$("#pgsel").value;
   await loadDefaults();
-  build();buildTheme();buildContent();fit();loadShop();loadSP();loadSTY();loadApps();loadBookings();
+  build();buildTheme();buildContent();fit();loadShop();loadSP();loadSTY();loadApps();loadBookings();loadSeason();
   const [im,tr]=await Promise.all([sb.from("site_images").select("*"),sb.from("site_theme").select("key,value").in("key",["theme","content"])]);
   if(im.error)toast("Could not load images: "+im.error.message+". Run the Supabase SQL (site_images table) first.","no");
   rows=Object.fromEntries((im.data||[]).map(r=>[r.slot,r]));build();
@@ -474,7 +603,7 @@ function pick(m){
     const g=card.closest("details");if(g){g.open=true;openP.add(g.dataset.pg)}
     card.scrollIntoView({block:"center"});card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");return}
   const f=HK.fields.find(x=>x.k===m.k);if(!f)return;
-  openTab("content");$("#cq").value="";openG.add(f.g);buildContent();
+  openTab("content");$("#cq").value="";curPg="all";openG.add(f.g);buildContent();
   const w=$(`.fld[data-k="${CSS.escape(f.k)}"]`);if(!w)return;
   w.scrollIntoView({block:"center"});w.classList.remove("flash");void w.offsetWidth;w.classList.add("flash");
   const i=$("input,textarea",w);if(i)i.focus({preventScroll:true})}
@@ -537,7 +666,80 @@ function buildContent(){
     d.ontoggle=()=>{if(q)return;d.open?openG.add(g):openG.delete(g)};
     root.append(d);badge(g)});
   if(!root.children.length)root.innerHTML='<p class="mut">Nothing matches that search.</p>'}
-$("#cq").oninput=buildContent;
+
+
+/* ---------------- PRODUCT CATEGORIES ---------------- */
+const CATSUG=["Clothing","Swimwear","Batik","Surf gear","Handicrafts","Jewellery","Souvenirs","Spices & tea","Beauty & wellness","Home & decor","Accessories","Art & prints"];
+function buildCats(){
+  const L=$("#catlist");if(!L||!SHOP)return;SHOP.cats=SHOP.cats||[];
+  const n=c=>SHOP.items.filter(x=>x.cat===c).length;
+  $("#hk-cats").innerHTML=[...new Set([...SHOP.cats,...SHOP.items.map(x=>x.cat).filter(Boolean)])].map(c=>`<option value="${esc(c)}">`).join("");
+  L.innerHTML=SHOP.cats.length?SHOP.cats.map((c,i)=>`<div class="row" data-i="${i}" style="margin:0 0 6px"><input type="text" class="ct-n" maxlength="40" value="${esc(c)}" aria-label="Category name"><span class="pill">${n(c)} products</span><button type="button" class="ghost" data-a="up" aria-label="Move up"${i?"":" disabled"}>↑</button><button type="button" class="ghost" data-a="dn" aria-label="Move down"${i<SHOP.cats.length-1?"":" disabled"}>↓</button><button type="button" class="ghost" data-a="rm" aria-label="Delete category">✕</button></div>`).join(""):'<p class="mut">No categories yet.</p>'}
+(()=>{const L=$("#catlist");if(!L)return;const st=m=>{const e=$("#catst");e.textContent=m;e.className="st"};
+  L.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const i=+b.closest("[data-i]").dataset.i,a=SHOP.cats;
+    if(b.dataset.a==="rm"){if(n0(a[i])&&!confirm("Products in this category keep their text but lose the group. Delete it?"))return;a.splice(i,1)}
+    else{const j=b.dataset.a==="up"?i-1:i+1;[a[i],a[j]]=[a[j],a[i]]}buildCats();st("Press Save categories.")});
+  const n0=c=>SHOP.items.filter(x=>x.cat===c).length;
+  L.addEventListener("change",e=>{if(!e.target.classList.contains("ct-n"))return;const i=+e.target.closest("[data-i]").dataset.i,o=SHOP.cats[i],v=e.target.value.trim();
+    if(!v||SHOP.cats.some((c,k)=>k!==i&&c.toLowerCase()===v.toLowerCase())){e.target.value=o;return}
+    SHOP.items.forEach(x=>{if(x.cat===o)x.cat=v});SHOP.cats[i]=v;buildCats();st("Renamed. Press Save categories so products follow.")});
+  const add=v=>{v=v.trim();if(v&&!SHOP.cats.some(c=>c.toLowerCase()===v.toLowerCase()))SHOP.cats.push(v)};
+  $("#catadd").onclick=()=>{add($("#catnew").value);$("#catnew").value="";buildCats();st("Press Save categories.")};
+  $("#catnew").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#catadd").click()}};
+  $("#catsug").onclick=()=>{CATSUG.forEach(add);buildCats();st("Delete the ones you do not need, then Save.")};
+  $("#catsave").onclick=async e=>{e.target.disabled=true;st("Saving...");const r=await saveShop();e.target.disabled=false;
+    if(r.error){$("#catst").textContent="Save failed: "+r.error.message;$("#catst").className="st no";return}$("#catst").textContent="Categories saved. They are live now.";$("#catst").className="st ok"}})();
+
+/* ---------------- SEASONS ---------------- */
+let SEA={mode:"auto",s:{}};
+async function loadSeason(){const r=await sb.from("site_theme").select("value").eq("key","season").maybeSingle();
+  const v=r&&r.data&&r.data.value;if(v&&typeof v==="object")SEA={mode:String(v.mode||"auto"),s:v.s||{}};buildSeason()}
+function buildSeason(){
+  const D=window.hkSeasonDefs||[],box=$("#seasonbox");if(!box)return;
+  if(!D.length){box.innerHTML='<p class="mut">seasons.js was not found next to admin.html. Upload it to the same folder as index.html.</p>';return}
+  const g=(d,k)=>(SEA.s[d.id]&&SEA.s[d.id][k]!==undefined)?SEA.s[d.id][k]:d[k];
+  box.innerHTML=`<div class="box sh-pm"><label>Mode<select id="se-m"><option value="auto">Auto (by the dates below)</option><option value="off">Off (normal design)</option>${D.map(d=>`<option value="${d.id}">Always on: ${esc(d.name)}</option>`).join("")}</select></label></div>`+
+  D.map(d=>`<details class="g" data-id="${d.id}"><summary><span>${d.emoji} ${esc(d.name)}</span><small>${g(d,"from")} to ${g(d,"to")}</small></summary><div class="in">
+   <label class="chk2"><input type="checkbox" class="se-on"${SEA.s[d.id]&&SEA.s[d.id].on===false?"":" checked"}> <span>Use this season in Auto mode</span></label>
+   <div class="sh-two"><label>From (MM-DD)<input type="text" class="se-f" maxlength="5" value="${g(d,"from")}"></label><label>To (MM-DD)<input type="text" class="se-t" maxlength="5" value="${g(d,"to")}"></label></div>
+   <label>Greeting ribbon (empty = none)<textarea class="se-b" maxlength="140" rows="2">${esc(g(d,"banner"))}</textarea></label>
+   <label>Decoration<select class="se-d">${[["snow","Falling snow"],["confetti","Confetti"],["lanterns","Rising lanterns"],["none","None"]].map(([k,l])=>`<option value="${k}"${g(d,"deco")===k?" selected":""}>${l}</option>`).join("")}</select></label>
+   <div class="sh-two"><label>Main colour<input type="color" class="se-c1" value="${g(d,"c1")}"></label><label>Gold / accent<input type="color" class="se-c2" value="${g(d,"c2")}"></label><label>Highlight<input type="color" class="se-c3" value="${g(d,"c3")}"></label></div>
+   <button type="button" class="ghost se-r">Back to default look of this season</button></div></details>`).join("")+
+  `<div class="row"><button type="button" id="se-save">Save seasons</button><button type="button" class="ghost" id="se-prev">Save and reload preview</button></div><div class="st" id="se-st" role="status"></div>`;
+  $("#se-m").value=SEA.mode;
+  $$("#seasonbox .se-r").forEach(b=>b.onclick=()=>{delete SEA.s[b.closest("details").dataset.id];buildSeason()});
+  const save=async()=>{SEA.mode=$("#se-m").value;const re=/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+    for(const d of $$("#seasonbox details")){const o={on:$(".se-on",d).checked,from:$(".se-f",d).value.trim(),to:$(".se-t",d).value.trim(),banner:$(".se-b",d).value.trim(),deco:$(".se-d",d).value,c1:$(".se-c1",d).value,c2:$(".se-c2",d).value,c3:$(".se-c3",d).value};
+      if(!re.test(o.from)||!re.test(o.to)){$("#se-st").textContent="Dates must look like 12-25 (month-day).";$("#se-st").className="st no";return false}SEA.s[d.dataset.id]=o}
+    $("#se-st").textContent="Saving...";$("#se-st").className="st";const r=await saveKey("season",SEA);
+    if(r.error){$("#se-st").textContent="Save failed: "+r.error.message;$("#se-st").className="st no";return false}
+    $("#se-st").textContent="Saved. Visitors see it now.";$("#se-st").className="st ok";return true};
+  $("#se-save").onclick=save;$("#se-prev").onclick=async()=>{if(await save())$("#reload").click()}}
+
+/* ---------------- PAGE BAR (page-by-page editing) ---------------- */
+const PGS=[["all","All pages",""],["home","Home","home"],["discover","Discover","discover"],["surf","Experiences","surf"],["trip","Plan your trip","trip"],["stay","Stay & Eat","stay"],["transport","Transport","transport"],["shop","Shop","shop"],["services","Services","services"],["surfpartners","Surf partners","surfpartners"],["site","Header, footer & menu","home"]];
+const PGKEY=[["site",/header|footer|menu|nav|logo|contact|cookie|social/i],["surfpartners",/surf partner|sp-|surf school/i],["services",/service/i],["transport",/transport|tuk|ride|taxi/i],["shop",/shop|product/i],["stay",/stay|eat|room|venue|food|booking/i],["trip",/trip|plan|partner form|become a/i],["surf",/experience|surf|do /i],["discover",/discover|place|beach|guide/i],["home",/hero|about|bay|home|catalog/i]];
+let curPg=localStorage.getItem("hkpg")||"all";
+let GMAP={};try{GMAP=JSON.parse(localStorage.getItem("hkgmap")||"{}")}catch(e){}
+const pgOf=g=>GMAP[g]||(PGKEY.find(([,r])=>r.test(g))||["home"])[0];
+function buildPgBar(){
+  const bar=$("#pgbar");if(!bar)return;const cnt={};
+  [...new Set(HK.fields.map(f=>f.g))].forEach(g=>{const p=pgOf(g);cnt[p]=(cnt[p]||0)+1});
+  bar.innerHTML=PGS.map(([k,l])=>`<button type="button" data-p="${k}" aria-pressed="${k===curPg}">${esc(l)}<small>${k==="all"?Object.values(cnt).reduce((a,b)=>a+b,0):(cnt[k]||0)}</small></button>`).join("");
+  bar.onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;curPg=b.dataset.p;localStorage.setItem("hkpg",curPg);
+    const t=PGS.find(x=>x[0]===curPg)[2];if(t){$("#pgsel").value=t;post({type:"goto",hash:t})}buildPgBar();buildContent()}}
+const _bc=buildContent;
+buildContent=function(){buildPgBar();_bc();
+  $$("#cgroups details.g").forEach(d=>{const g=d.dataset.g,p=pgOf(g);
+    if(curPg!=="all"&&p!==curPg){d.hidden=true;return}
+    const sel=document.createElement("select");sel.className="gpg";sel.title="Move this block to another page";sel.setAttribute("aria-label","Page for "+g);
+    sel.innerHTML=PGS.filter(x=>x[0]!=="all").map(([k,l])=>`<option value="${k}"${k===p?" selected":""}>${esc(l)}</option>`).join("");
+    sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{GMAP[g]=sel.value;localStorage.setItem("hkgmap",JSON.stringify(GMAP));buildPgBar();buildContent()};
+    $("summary",d).append(sel)});
+  if(curPg!=="all"&&!$$("#cgroups details.g:not([hidden])").length&&!$("#cq").value)$("#cgroups").insertAdjacentHTML("beforeend",'<p class="mut">No text blocks on this page yet. Use the small page menu on any block to move it here.</p>')};
+$("#cq").oninput=()=>buildContent();
+
 $("#css").oninput=e=>{content.css=e.target.value;changed()};
 $("#clrtxt").onclick=()=>{if(!confirm("Put every edited word, link and Show switch back to the original?"))return;content.t={};content.h={};buildContent();changed();toast("Text changes cleared. Press Publish to make it live.","ok")};
 $("#exp").onclick=()=>{const b=new Blob([JSON.stringify({v:1,theme,content:cleanC()},null,2)],{type:"application/json"}),a=document.createElement("a");
@@ -857,15 +1059,15 @@ const PMS=[["whatsapp","Order on WhatsApp","Send your order on WhatsApp. We conf
 let SHOP={items:[]},PAY=null;const openS=new Set();
 const payDef=()=>({wa:"94717505506",info:"",methods:Object.fromEntries(PMS.map(([k,l,n])=>[k,{on:k==="whatsapp",label:k==="other"?"":l,note:n||""}]))});
 const saveKey=(key,value)=>sb.from("site_theme").upsert([{key,value,updated_at:new Date().toISOString()}],{onConflict:"key"});
-const saveShop=()=>saveKey("shop",{items:SHOP.items.filter(x=>!x._new).map(x=>{const{_new,...r}=x;return r})});
+const saveShop=()=>saveKey("shop",{cats:SHOP.cats||[],items:SHOP.items.filter(x=>!x._new).map(x=>{const{_new,...r}=x;return r})});
 async function loadShop(){
   const r=await sb.from("site_theme").select("key,value").in("key",["shop","payment"]);
   if(r.error)toast("Could not load products: "+r.error.message,"no");
   const g=k=>((r.data||[]).find(x=>x.key===k)||{}).value;
-  const s=g("shop");SHOP={items:Array.isArray(s&&s.items)?s.items.filter(x=>x&&x.id):[]};
+  const s=g("shop");SHOP={cats:Array.isArray(s&&s.cats)?s.cats.map(String).filter(Boolean):[],items:Array.isArray(s&&s.items)?s.items.filter(x=>x&&x.id):[]};
   const d=payDef(),p=g("payment")||{};PAY={wa:String(p.wa||d.wa),info:String(p.info||""),methods:{}};
   PMS.forEach(([k])=>{const m=(p.methods||{})[k];PAY.methods[k]=m?{on:!!m.on,label:String(m.label||""),note:String(m.note||"")}:d.methods[k]});
-  buildShop();buildPay()}
+  buildShop();buildPay();buildCats()}
 function buildShop(){
   const L=$("#shoplist");L.replaceChildren();
   $("#shopcount").textContent=SHOP.items.filter(x=>!x._new).length+" saved";
@@ -880,7 +1082,7 @@ function prodCard(p){
     <label>Product name<input type="text" class="f-t" maxlength="80" value="${esc(p.title)}"></label>
     <div class="sh-two"><label>Price (LKR)<input type="number" class="f-p" min="0" step="0.01" value="${p.price||""}" placeholder="e.g. 2500"></label>
     <label>Availability<select class="f-s">${opt(p.status||"in",[["in","In stock"],["order","Made to order"],["out","Sold out"]])}</select></label></div>
-    <label>Category (optional, e.g. Fashion, Batik)<input type="text" class="f-c" maxlength="40" value="${esc(p.cat||"")}"></label>
+    <label>Category (optional, e.g. Fashion, Batik)<input type="text" class="f-c" list="hk-cats" maxlength="40" value="${esc(p.cat||"")}"></label>
     <label>Fashion collection<select class="f-g">${opt(p.gender||"",[["","Not fashion"],["women","Women"],["men","Men"],["unisex","Unisex (shows under both)"]])}</select></label>
     <div class="sh-two"><label>Sizes (comma separated)<input type="text" class="f-sz" maxlength="120" value="${esc(p.sizes||"")}" placeholder="S, M, L, XL"></label>
     <label>Colours (comma separated)<input type="text" class="f-cl" maxlength="200" value="${esc(p.colors||"")}" placeholder="Indigo, Cream:#f1e8d4, Black"></label></div>
@@ -906,7 +1108,7 @@ function prodCard(p){
       for(let k=0;k<3;k++){let u=urls[k];
         if(stage[k]){u=await putBlob(`shop-${p.id}-${Date.now()}-${k}`,stage[k].blob)}
         if(u)out.push(u)}
-      Object.assign(p,{title,price:Math.round(pr*100)/100,status:$(".f-s",d).value,cat:$(".f-c",d).value.trim(),gender:$(".f-g",d).value,sizes:$(".f-sz",d).value.trim(),colors:$(".f-cl",d).value.trim(),desc:$(".f-d",d).value.trim(),show:$(".f-v",d).checked,imgs:out});delete p._new;
+      Object.assign(p,{title,price:Math.round(pr*100)/100,status:$(".f-s",d).value,cat:(c=>{if(c&&!(SHOP.cats=SHOP.cats||[]).includes(c))SHOP.cats.push(c);return c})($(".f-c",d).value.trim()),gender:$(".f-g",d).value,sizes:$(".f-sz",d).value.trim(),colors:$(".f-cl",d).value.trim(),desc:$(".f-d",d).value.trim(),show:$(".f-v",d).checked,imgs:out});delete p._new;
       const r=await saveShop();if(r.error)throw r.error;
       openS.add(p.id);buildShop();toast("Product saved. The live Shopping page now shows it.","ok");$("#reload").click()
     }catch(x){msg("Save failed: "+(x.message||"unknown error")+". Make sure you are signed in as the admin email.","no");b.disabled=false}};
@@ -1106,6 +1308,210 @@ function stCard(kind,p){
     if(!p._new){const r=await saveSTY();if(r.error){toast("Delete failed: "+r.error.message,"no");await loadSTY();return}toast("Deleted.","ok");$("#reload").click()}buildSTY()};
   return d}
 
+</script>
+
+<div id="dash" role="dialog" aria-label="Dashboard">
+<aside><div class="lg"><i>H</i>HIRIKETIYO</div>
+<div class="sg">Overview</div>
+<button class="nv on" data-v="dash">▦ Dashboard</button>
+<div class="sg">Customers</div>
+<button class="nv" data-v="orders">📅 Orders &amp; bookings <b id="d-nb" hidden>0</b></button><button class="nv" data-v="partners">🤝 Become a partner <b id="d-na" hidden>0</b></button>
+<div class="sg">Money</div>
+<button class="nv" data-v="income">💰 Service income</button><button class="nv" data-v="shop">🛍 Shop sales</button>
+<div class="sg">Website editor</div>
+<button class="nv" data-go="content">✏ Text &amp; links</button><button class="nv" data-go="photos">🖼 Photos</button><button class="nv" data-go="logo">◈ Logo</button><button class="nv" data-go="colors">🎨 Colours &amp; design</button><button class="nv" data-go="shop">🏷 Products</button><button class="nv" data-go="surfp">🏄 Surf partners</button><button class="nv" data-go="stay">🏨 Stay &amp; Eat</button><button class="nv" data-go="pay">💳 Payment options</button><button class="nv" data-go="adv">⚙ Advanced</button>
+<div class="sg">Site</div>
+<a class="nv" href="index.html" target="_blank" rel="noopener" style="text-decoration:none">↗ Open website</a><button class="nv" id="d-th">◐ Light / dark</button></aside>
+<main><div class="tp"><h1 id="d-h">Dashboard</h1><button class="bt" id="d-k" title="Search everything">⌘K Search</button><span class="lv"><i class="dt"></i><span id="d-lt">Live</span></span>
+<button class="bt" id="d-rf">Refresh</button><button class="bt g" data-go="content">✏ Edit website</button></div>
+<div class="vw on" id="v-dash"><div class="cds">
+<div class="cd" style="--c:var(--d-gold)"><span class="ic">📅</span><small>Bookings today</small><div class="v" id="k1">0</div><div class="d" id="k1d"></div></div>
+<div class="cd" style="--c:var(--d-green)"><span class="ic">✔</span><small>Confirmation rate</small><div class="v" id="k2">0%</div><div class="d" id="k2d"></div></div>
+<div class="cd" style="--c:var(--d-blue)"><span class="ic">₨</span><small>Confirmed value</small><div class="v" id="k3">0</div><div class="d" id="k3d"></div></div>
+<div class="cd" style="--c:var(--d-red)"><span class="ic">⏱</span><small>Needs your action</small><div class="v" id="k4">0</div><div class="d" id="k4d"></div></div></div>
+<div class="rw"><div class="pn"><div class="ph"><h3>Bookings overview</h3><div class="sgm" id="d-rg"><button class="on" data-r="7">7 days</button><button data-r="14">14 days</button><button data-r="30">30 days</button></div></div>
+<div style="font-size:26px;font-weight:700" id="d-tot">0</div>
+<div class="lgd"><span><i style="background:var(--d-gold)"></i>Bookings</span><span><i style="background:var(--d-blue)"></i>Partner applications</span></div>
+<div class="ch" id="d-ch"></div><div class="xl" id="d-xl"></div></div>
+<div class="pn"><div class="ph"><h3>Booking status</h3></div><div class="dn"><div class="dw"><svg viewBox="0 0 120 120" width="170" height="170" id="d-dn"></svg><div class="dc"><div><b id="d-dt">0</b><br><small>Total</small></div></div></div><div class="dl" id="d-dl"></div></div></div></div>
+<div id="d-ex"><div class="pn"><div class="ph"><h3>Live activity</h3></div><ul id="d-feed"></ul></div>
+<div class="pn"><div class="ph"><h3>Top places</h3></div><ul id="d-top"></ul><div class="ph" style="margin-top:14px"><h3>Quick actions</h3></div><div class="qa"><button class="bt g" data-go="shop">+ Add product</button><button class="bt" data-go="photos">Change photos</button><button class="bt" data-go="colors">Change design</button><button class="bt" data-go="pay">Payments</button></div></div></div>
+<div class="pn" style="margin-top:14px"><div class="ph"><h3>Latest bookings</h3><div class="tl"><input id="d-q" type="search" placeholder="Search…"><select id="d-f"><option value="">All status</option><option value="1">New</option><option value="2">Confirmed</option><option value="3">Declined / cancelled</option><option value="4">Other</option></select></div></div>
+<div class="tw"><table><thead><tr><th>Ref</th><th>Customer</th><th>Where</th><th>When</th><th>Guests</th><th>Total</th><th>Status</th></tr></thead><tbody id="d-tb"></tbody></table></div><div class="em" id="d-em" hidden>No bookings to show yet.</div></div>
+</div><section class="vw" id="v-orders"></section><section class="vw" id="v-partners"></section><section class="vw" id="v-income"></section><section class="vw" id="v-shop"></section></main></div>
+
+<script>
+/* ===== Pro Dashboard: live data from Supabase (bookings, partner_applications). Re-renders whenever the Studio reloads them. ===== */
+(()=>{
+const g=id=>document.getElementById(id),D=g("dash"),LK=n=>"LKR "+Math.round(n).toLocaleString("en-LK");
+let range=7,tick=Date.now(),first=true;
+const cls=s=>s==="requested"?1:["confirmed","paid","completed","availability_confirmed"].includes(s)?2:["declined","cancelled","expired"].includes(s)?3:4;
+const day=d=>{const x=new Date(d);return x.getFullYear()+"-"+x.getMonth()+"-"+x.getDate()};
+const pop=(id,v)=>{const e=g(id);if(e.textContent!==String(v)){e.textContent=v;e.classList.remove("fl");void e.offsetWidth;e.classList.add("fl")}};
+function render(){
+  const B=(typeof BKS!=="undefined"&&BKS)||[],A=(typeof APPS!=="undefined"&&APPS)||[],T=day(Date.now());
+  const today=B.filter(b=>day(b.created_at)===T).length,ok=B.filter(b=>cls(b.status)===2),nw=B.filter(b=>b.status==="requested").length,ap=A.filter(a=>a.status==="pending").length;
+  pop("k1",today);pop("k2",B.length?Math.round(ok.length/B.length*100)+"%":"0%");
+  pop("k3",LK(ok.reduce((s,b)=>s+(+b.total||0),0)));pop("k4",nw+ap);
+  g("k1d").textContent=B.length+" bookings in total";g("k2d").textContent=ok.length+" of "+B.length+" confirmed";
+  g("k3d").textContent="Estimated, from confirmed bookings";g("k4d").textContent=nw+" new booking"+(nw===1?"":"s")+" · "+ap+" application"+(ap===1?"":"s");
+  [["d-nb",nw],["d-na",ap]].forEach(([i,n])=>{const e=g(i);e.textContent=n;e.hidden=!n});
+  const days=[];for(let i=range-1;i>=0;i--)days.push(new Date(Date.now()-i*864e5));
+  const bc=days.map(d=>B.filter(b=>day(b.created_at)===day(d)).length),ac=days.map(d=>A.filter(a=>day(a.created_at)===day(d)).length),mx=Math.max(1,...bc,...ac);
+  g("d-ch").innerHTML=days.map((d,i)=>`<div class="g"><div class="br" style="height:${bc[i]/mx*92}%;background:var(--d-gold)" data-v="${bc[i]}"></div><div class="br" style="height:${ac[i]/mx*92}%;background:var(--d-blue)" data-v="${ac[i]}"></div></div>`).join("");
+  g("d-xl").innerHTML=days.map(d=>`<span>${range>14?d.getDate():d.toLocaleDateString("en-GB",{weekday:"short"}).slice(0,range>7?1:3)}</span>`).join("");
+  g("d-tot").textContent=bc.reduce((a,b)=>a+b,0)+" bookings";
+  const L=[["New",1,"var(--d-gold)"],["Confirmed",2,"var(--d-green)"],["Declined / cancelled",3,"var(--d-red)"],["Other",4,"var(--d-blue)"]],c=L.map(l=>B.filter(b=>cls(b.status)===l[1]).length),n=B.length||1;
+  let off=0,h="";c.forEach((v,i)=>{const l=v/n*314;h+=`<circle cx="60" cy="60" r="50" fill="none" stroke="${L[i][2]}" stroke-width="14" stroke-dasharray="${Math.max(l-2,0)} 314" stroke-dashoffset="${-off}"/>`;off+=l});
+  g("d-dn").innerHTML='<circle cx="60" cy="60" r="50" fill="none" stroke="var(--d-line)" stroke-width="14"/>'+h;g("d-dt").textContent=B.length;
+  g("d-dl").innerHTML=L.map((l,i)=>`<div><i style="background:${l[2]}"></i>${l[0]}<span>${c[i]} · ${Math.round(c[i]/n*100)}%</span></div>`).join("");
+  const q=g("d-q").value.trim().toLowerCase(),f=g("d-f").value;
+  const R=B.filter(b=>(!f||cls(b.status)==f)&&(!q||[b.ref,b.customer_name,b.listing_name].join(" ").toLowerCase().includes(q))).slice(0,40);
+  const dt=s=>s?new Date(s+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+  g("d-tb").innerHTML=R.map(b=>`<tr class="r" data-id="${esc(b.id)}"><td style="color:var(--d-mut)">${esc(b.ref||"")}</td><td>${esc(b.customer_name||"")}</td><td>${esc(b.listing_name||"")}</td><td>${esc(b.kind==="stay"?dt(b.check_in):dt(b.visit_date))}</td><td>${esc(b.guests||"")}</td><td>${+b.total>0?esc((b.currency||"LKR")+" "+(+b.total).toLocaleString("en-LK")):"Not priced"}</td><td><span class="pl s${cls(b.status)}">${esc((typeof BK_ST!=="undefined"&&BK_ST[b.status])||b.status)}</span></td></tr>`).join("");
+  g("d-em").hidden=!!R.length;tick=Date.now();
+  const hr=new Date().getHours();window.hkGreet=(hr<12?"Good morning":hr<18?"Good afternoon":"Good evening")+" 👋  "+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+  const ev=[...B.map(b=>({t:b.created_at,i:"📅",x:(b.customer_name||"Guest")+" booked "+(b.listing_name||""),k:"book"})),...A.map(a=>({t:a.created_at,i:"🤝",x:(a.business_name||a.name||a.contact_name||"A business")+" applied as a partner",k:"apps"}))].filter(e=>e.t).sort((a,b)=>new Date(b.t)-new Date(a.t)).slice(0,7);
+  const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?"now":m<60?m+"m":m<1440?Math.round(m/60)+"h":Math.round(m/1440)+"d"};
+  g("d-feed").innerHTML=ev.length?ev.map(e=>`<li>${e.i} <span>${esc(e.x)}</span><small>${ago(e.t)}</small></li>`).join(""):'<li style="color:var(--d-mut)">Nothing yet. New bookings will appear here live.</li>';
+  const pc={};B.forEach(b=>{if(b.listing_name)pc[b.listing_name]=(pc[b.listing_name]||0)+1});const tp=Object.entries(pc).sort((a,b)=>b[1]-a[1]).slice(0,5),tm=tp.length?tp[0][1]:1;
+  g("d-top").innerHTML=tp.length?tp.map(([k,v])=>`<li><span>${esc(k)}</span><div class="tp3"><i style="width:${v/tm*100}%"></i></div><small>${v}</small></li>`).join(""):'<li style="color:var(--d-mut)">No bookings yet.</li>';
+}
+function open(){D.classList.add("on");render()}
+function go(t){D.classList.remove("on");if(t)openTab(t)}
+D.addEventListener("click",e=>{
+  const n=e.target.closest("[data-go]");if(n){n.dataset.go?go(n.dataset.go):0;return}
+  const r=e.target.closest("tr.r");if(r){openB.add(r.dataset.id);buildBookings();go("book")}
+  const s=e.target.closest("#d-rg button");if(s){range=+s.dataset.r;[...g("d-rg").children].forEach(x=>x.classList.toggle("on",x===s));render()}});
+g("d-q").oninput=g("d-f").onchange=render;
+g("d-rf").onclick=async()=>{await Promise.all([loadBookings(),loadApps()]);render()};
+g("d-th").onclick=()=>themeToggle();g("d-k").onclick=()=>window.hkCmd&&window.hkCmd();
+const btn=document.createElement("button");btn.type="button";btn.className="ghost";btn.id="dashbtn";btn.textContent="▦ Dashboard";btn.onclick=open;
+document.querySelector("#app .tools").prepend(btn);
+/* keep it live: re-draw whenever the Studio (re)builds bookings or applications, plus a timer */
+const wrap=n=>{const o=window[n];if(typeof o==="function")window[n]=function(){const r=o.apply(this,arguments);try{render()}catch(e){}return r}};
+wrap("buildBookings");
+setInterval(()=>{if(D.classList.contains("on")){g("d-lt").textContent="Live · updated "+Math.max(0,Math.round((Date.now()-tick)/1000))+"s ago";if(Date.now()-tick>25000){loadApps().then(render).catch(()=>{})}}},1000);
+/* open the dashboard first, right after sign-in */
+const w=setInterval(()=>{if(getComputedStyle(document.getElementById("app")).display!=="none"){clearInterval(w);if(first){first=false;open()}}},400);
+})();
+</script>
+
+<script>
+/* ===== Theme toggle (whole Studio) + command palette (Ctrl/Cmd+K) ===== */
+function themeToggle(){const r=document.documentElement,d=getComputedStyle(r).colorScheme.startsWith("dark"),n=d?"light":"dark";r.dataset.th=n;const D=document.getElementById("dash");if(D)D.dataset.th=n;try{localStorage.setItem("hk_th",n)}catch(e){}}
+(()=>{try{const t=localStorage.getItem("hk_th");if(t){document.documentElement.dataset.th=t;const D=document.getElementById("dash");if(D)D.dataset.th=t}}catch(e){}
+const C=document.createElement("div");C.id="cmdk";C.innerHTML='<div class="bx"><input type="text" id="ck-i" placeholder="Jump to… (bookings, products, design, publish)" autocomplete="off"><ul id="ck-l"></ul><div class="ft">↑↓ move · Enter open · Esc close</div></div>';document.body.append(C);
+const T=[["Dashboard","▦","dash"],["Bookings","📅","book"],["Partner applications","🤝","apps"],["Products","🏷","shop"],["Surf partners","🏄","surfp"],["Stay & Eat","🏨","stay"],["Payment","💳","pay"],["Text & links","✏","content"],["Photos","🖼","photos"],["Logo","◈","logo"],["Colours & design","🎨","colors"],["Advanced","⚙","adv"]];
+const A=[...T.map(([n,i,t])=>({n:(t==="dash"?"Open ":"Go to ")+n,i,f:()=>{const D=document.getElementById("dash");if(t==="dash"){D.classList.add("on");document.getElementById("dashbtn").click()}else{D.classList.remove("on");openTab(t)}}})),
+{n:"Publish changes",i:"🚀",f:()=>{const b=document.getElementById("publish");if(b&&!b.disabled)b.click();else toast("Nothing to publish yet.")}},
+{n:"Open the website",i:"↗",f:()=>window.open("index.html","_blank")},
+{n:"Switch light / dark",i:"◐",f:themeToggle},
+{n:"Refresh bookings",i:"⟳",f:async()=>{await loadBookings();toast("Bookings refreshed.","ok")}}];
+let sel=0,L=A;const li=document.getElementById("ck-l"),inp=document.getElementById("ck-i");
+const draw=()=>{li.innerHTML=L.map((a,i)=>`<li class="${i===sel?"on":""}" data-i="${i}"><span>${a.i}</span>${a.n}</li>`).join("")||'<li>No match</li>'};
+const open=()=>{C.classList.add("on");inp.value="";L=A;sel=0;draw();inp.focus()},close=()=>C.classList.remove("on"),run=i=>{const a=L[i];close();if(a)a.f()};
+window.hkCmd=open;
+inp.oninput=()=>{const q=inp.value.toLowerCase().trim();L=A.filter(a=>a.n.toLowerCase().includes(q));sel=0;draw()};
+li.onclick=e=>{const x=e.target.closest("li[data-i]");if(x)run(+x.dataset.i)};
+C.onclick=e=>{if(e.target===C)close()};
+addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();C.classList.contains("on")?close():open();return}
+  if(!C.classList.contains("on"))return;
+  if(e.key==="Escape")close();else if(e.key==="ArrowDown"){e.preventDefault();sel=Math.min(L.length-1,sel+1);draw()}else if(e.key==="ArrowUp"){e.preventDefault();sel=Math.max(0,sel-1);draw()}else if(e.key==="Enter"){e.preventDefault();run(sel)}});
+const hb=document.createElement("button");hb.type="button";hb.className="ghost";hb.textContent="⌘K";hb.title="Search / jump anywhere (Ctrl+K)";hb.onclick=open;document.querySelector("#app .tools").prepend(hb);
+})();
+</script>
+
+<script>
+/* ===== Separate business areas: Orders & bookings, Become a partner, Service income (commission), Shop sales ===== */
+(()=>{
+const D=document.getElementById("dash"),$$=id=>document.getElementById(id),M=n=>"LKR "+Math.round(+n||0).toLocaleString("en-LK");
+let view="dash",rate=+(()=>{try{return localStorage.getItem("hk_comm")}catch(e){}})()||8,SALES=[],SERR="",back="";
+const cls=s=>s==="requested"?1:["confirmed","paid","completed","availability_confirmed"].includes(s)?2:["declined","cancelled","expired"].includes(s)?3:4;
+const pcls=s=>s==="paid"?2:["pending","payment_pending","not_required_yet"].includes(s)?1:["refunded","failed","cancelled"].includes(s)?3:4;
+const pill=(c,t)=>`<span class="pl s${c}">${esc(t)}</span>`;
+const kp=(c,ic,l,v,d)=>`<div class="cd" style="--c:var(--d-${c})"><span class="ic">${ic}</span><small>${l}</small><div class="v">${v}</div><div class="d">${d||""}</div></div>`;
+const live=b=>!["cancelled","declined","expired"].includes(b.status);
+const sub=b=>+b.subtotal||Math.max(0,(+b.total||0)-(+b.service_fee||0));
+const mk=d=>{d=new Date(d);return d.getFullYear()+"-"+d.getMonth()};
+const months=n=>{const o=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);o.push([mk(d),d.toLocaleDateString("en-GB",{month:"short"})])}return o};
+const bars=(list,col)=>{const mx=Math.max(1,...list.map(x=>x[1]));return `<div class="ch">${list.map(x=>`<div class="g"><div class="br" style="height:${x[1]/mx*92}%;background:${col};width:min(26px,60%)" data-v="${M(x[1])}"></div></div>`).join("")}</div><div class="xl">${list.map(x=>`<span>${x[0]}</span>`).join("")}</div>`};
+const rows=h=>`<div class="tw"><table>${h}</table></div>`;
+const B=()=>(typeof BKS!=="undefined"&&BKS)||[],A=()=>(typeof APPS!=="undefined"&&APPS)||[];
+
+/* skeletons (built once so search boxes keep focus) */
+$$("v-orders").innerHTML='<div class="cds" id="o-k"></div><div class="pn mt"><div class="ph"><h3>Customer orders &amp; service bookings</h3><div class="tl"><input id="o-q" type="search" placeholder="Search ref, name, service"><select id="o-f"><option value="">All status</option><option value="1">New</option><option value="2">Confirmed</option><option value="3">Declined / cancelled</option><option value="4">Other</option></select><select id="o-p"><option value="">Any payment</option><option value="2">Paid</option><option value="1">Awaiting payment</option><option value="3">Refunded / failed</option></select></div></div>'+rows('<thead><tr><th>Ref</th><th>Customer</th><th>Service</th><th>When</th><th>Price</th><th>Service fee</th><th>Total</th><th>Payment</th><th>Booking</th></tr></thead><tbody id="o-tb"></tbody>')+'<div class="em" id="o-em" hidden>No bookings match.</div><p class="nt">Click a row to open it: confirm or decline, message the customer, and see every detail. Nothing is charged by this page.</p></div>';
+$$("v-partners").innerHTML='<div class="cds" id="p-k"></div><div class="rw"><div class="pn"><div class="ph"><h3>Applications by type</h3></div><div id="p-ty"></div></div><div class="pn"><div class="ph"><h3>Pipeline</h3></div><div class="dl" id="p-pl"></div></div></div><div class="pn mt"><div class="ph"><h3>“Become a partner” applications</h3><div class="tl"><input id="p-q" type="search" placeholder="Search business, contact"><select id="p-f"><option value="">All status</option><option value="pending">New</option><option value="contacted">Contacted</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div></div>'+rows('<thead><tr><th>Business</th><th>Type</th><th>Phone</th><th>Email</th><th>Applied</th><th>Status</th></tr></thead><tbody id="p-tb"></tbody>')+'<div class="em" id="p-em" hidden>No applications match.</div><p class="nt">Click a row to contact the business and set approved / rejected with a private note.</p></div>';
+$$("v-income").innerHTML='<div class="cds" id="i-k"></div><div class="rw"><div class="pn"><div class="ph"><h3>Platform income by month</h3></div><div id="i-ch"></div><p class="nt">Commission + customer service fees from <b>paid</b> bookings that were not cancelled.</p></div><div class="pn"><div class="ph"><h3>Commission rate</h3></div><div class="rt"><label>Partner commission %<input id="i-r" type="number" min="0" max="50" step="0.5"></label></div><p class="nt">Your partner agreement rate is 8%. It is applied to the listed price (without the customer service fee), only for paid bookings. Change it here to preview other rates. This only affects these reports.</p></div></div><div class="pn mt"><div class="ph"><h3>Income by partner / service</h3></div>'+rows('<thead><tr><th>Partner / service</th><th>Paid bookings</th><th>Partner sales</th><th>Your commission</th><th>Partner payout</th><th>Expected (unpaid)</th></tr></thead><tbody id="i-tb"></tbody>')+'<div class="em" id="i-em" hidden>No paid bookings yet. Income appears here once customers pay.</div></div>';
+$$("v-shop").innerHTML='<div class="cds" id="s-k"></div><div class="rw"><div class="pn"><div class="ph"><h3>Direct sales by month</h3></div><div id="s-ch"></div></div><div class="pn"><div class="ph"><h3>Top products</h3></div><ul id="s-top" style="list-style:none;padding:0;margin:0"></ul></div></div><div class="pn mt"><div class="ph"><h3>Record a sale</h3></div><div id="s-er"></div><div class="fm"><label>Product<select id="sa-p"></select></label><label>Name<input id="sa-t" maxlength="80"></label><label>Qty<input id="sa-q" type="number" min="1" max="999" value="1"></label><label>Unit price (LKR)<input id="sa-u" type="number" min="0" step="1" value="0"></label><label>Customer<input id="sa-c" maxlength="60"></label><label>Phone / email<input id="sa-k" maxlength="80"></label><label>Paid by<select id="sa-m"><option>Cash</option><option>Bank transfer</option><option>WhatsApp order</option><option>Card</option><option>Other</option></select></label><label>Status<select id="sa-s"><option value="paid">Paid</option><option value="pending">Pending</option></select></label><button class="bt g" id="sa-add" type="button">+ Add sale</button></div></div><div class="pn mt"><div class="ph"><h3>Sales ledger</h3><div class="tl"><input id="s-q" type="search" placeholder="Search"><select id="s-f"><option value="">All</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="cancelled">Cancelled</option><option value="refunded">Refunded</option></select></div></div>'+rows('<thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Total</th><th>Customer</th><th>Paid by</th><th>Status</th><th></th></tr></thead><tbody id="s-tb"></tbody>')+'<div class="em" id="s-em" hidden>No sales yet.</div></div>';
+$$("i-r").value=rate;
+
+function rOrders(){const L=B(),q=$$("o-q").value.trim().toLowerCase(),f=$$("o-f").value,pf=$$("o-p").value;
+  const paid=L.filter(b=>b.payment_status==="paid"&&live(b)),wait=L.filter(b=>live(b)&&b.payment_status!=="paid"&&b.status!=="requested");
+  $$("o-k").innerHTML=kp("gold","📅","Total bookings",L.length,L.filter(b=>b.status==="requested").length+" waiting for you")+kp("green","✔","Paid value",M(paid.reduce((a,b)=>a+(+b.total||0),0)),paid.length+" paid bookings")+kp("blue","⏳","Awaiting payment",M(wait.reduce((a,b)=>a+(+b.total||0),0)),wait.length+" bookings")+kp("red","✕","Declined / cancelled",L.filter(b=>cls(b.status)===3).length,"Not counted in income");
+  const R=L.filter(b=>(!f||cls(b.status)==f)&&(!pf||pcls(b.payment_status)==pf)&&(!q||[b.ref,b.customer_name,b.listing_name].join(" ").toLowerCase().includes(q))).slice(0,100);
+  const dt=x=>x?new Date(x+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+  $$("o-tb").innerHTML=R.map(b=>`<tr class="r" data-bk="${esc(b.id)}"><td style="color:var(--d-mut)">${esc(b.ref||"")}</td><td>${esc(b.customer_name||"")}</td><td>${esc(b.listing_name||"")}</td><td>${esc(b.kind==="stay"?dt(b.check_in):dt(b.visit_date))}</td><td>${+b.total>0?M(sub(b)):"Not priced"}</td><td>${+b.service_fee>0?M(b.service_fee):"-"}</td><td>${+b.total>0?M(b.total):"-"}</td><td>${pill(pcls(b.payment_status),(b.payment_status||"none").replace(/_/g," "))}</td><td>${pill(cls(b.status),(typeof BK_ST!=="undefined"&&BK_ST[b.status])||b.status)}</td></tr>`).join("");$$("o-em").hidden=!!R.length}
+function rPartners(){const L=A(),q=$$("p-q").value.trim().toLowerCase(),f=$$("p-f").value,n=s=>L.filter(a=>a.status===s).length;
+  $$("p-k").innerHTML=kp("gold","🆕","New applications",n("pending"),"Need your reply")+kp("blue","📞","Contacted",n("contacted"))+kp("green","✔","Approved",n("approved"),"Partners ready to list")+kp("red","✕","Rejected",n("rejected"));
+  const ty={};L.forEach(a=>{const k=(typeof AP_TYPE!=="undefined"&&AP_TYPE[a.service_type])||a.service_type||"Other";ty[k]=(ty[k]||0)+1});const tm=Math.max(1,...Object.values(ty));
+  $$("p-ty").innerHTML=Object.entries(ty).map(([k,v])=>`<div class="dl" style="margin-bottom:8px"><div>${esc(k)}<span>${v}</span></div><div class="tp3" style="width:100%;height:6px;border-radius:9px;background:var(--d-line);overflow:hidden"><i style="display:block;height:100%;width:${v/tm*100}%;background:linear-gradient(90deg,var(--d-gold),#a8742a)"></i></div></div>`).join("")||'<p class="nt">No applications yet.</p>';
+  $$("p-pl").innerHTML=[["New","pending","var(--d-gold)"],["Contacted","contacted","var(--d-blue)"],["Approved","approved","var(--d-green)"],["Rejected","rejected","var(--d-red)"]].map(x=>`<div><i style="background:${x[2]}"></i>${x[0]}<span>${n(x[1])}</span></div>`).join("");
+  const R=L.filter(a=>(!f||a.status===f)&&(!q||[a.business_name,a.contact_name,a.email,a.phone].join(" ").toLowerCase().includes(q))).slice(0,100);
+  const st={pending:1,contacted:4,approved:2,rejected:3};
+  $$("p-tb").innerHTML=R.map(a=>`<tr class="r" data-ap="${esc(a.id)}"><td>${esc(a.business_name||"")}</td><td>${esc((typeof AP_TYPE!=="undefined"&&AP_TYPE[a.service_type])||a.service_type||"")}</td><td>${esc(a.phone||"")}</td><td>${esc(a.email||"")}</td><td>${a.created_at?new Date(a.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):""}</td><td>${pill(st[a.status]||4,(typeof AP_ST!=="undefined"&&AP_ST[a.status])||a.status)}</td></tr>`).join("");$$("p-em").hidden=!!R.length}
+function rIncome(){const r=rate/100,L=B().filter(live),P=L.filter(b=>b.payment_status==="paid"),U=L.filter(b=>b.payment_status!=="paid"&&b.status!=="requested");
+  const com=P.reduce((a,b)=>a+sub(b)*r,0),fee=P.reduce((a,b)=>a+(+b.service_fee||0),0),exp=U.reduce((a,b)=>a+sub(b)*r,0);
+  $$("i-k").innerHTML=kp("green","💰","Commission earned",M(com),rate+"% of partner sales")+kp("gold","🧾","Customer service fees",M(fee),"Paid bookings")+kp("blue","📈","Total service income",M(com+fee),P.length+" paid bookings")+kp("red","⏳","Expected commission",M(exp),U.length+" unpaid bookings");
+  $$("i-ch").innerHTML=bars(months(6).map(([k,l])=>[l,P.filter(b=>mk(b.created_at)===k).reduce((a,b)=>a+sub(b)*r+(+b.service_fee||0),0)]),"var(--d-green)");
+  const g={};L.forEach(b=>{const k=b.listing_name||"Unknown";const o=g[k]||(g[k]={n:0,s:0,e:0});if(b.payment_status==="paid"){o.n++;o.s+=sub(b)}else if(b.status!=="requested")o.e+=sub(b)*r});
+  const E=Object.entries(g).filter(([k,o])=>o.n||o.e).sort((a,b)=>b[1].s-a[1].s);
+  $$("i-tb").innerHTML=E.map(([k,o])=>`<tr><td>${esc(k)}</td><td>${o.n}</td><td>${M(o.s)}</td><td><b style="color:var(--d-green)">${M(o.s*r)}</b></td><td>${M(o.s-o.s*r)}</td><td>${M(o.e)}</td></tr>`).join("");$$("i-em").hidden=!!E.length}
+function rShop(){const q=$$("s-q").value.trim().toLowerCase(),f=$$("s-f").value,P=SALES.filter(x=>x.status==="paid"),pe=SALES.filter(x=>x.status==="pending");
+  $$("s-er").innerHTML=SERR?`<p class="er">Sales table not ready: ${esc(SERR)}. Run <b>supabase-product-sales.sql</b> in Supabase (put your admin email in it), then press Refresh.</p>`:"";
+  const rev=P.reduce((a,x)=>a+(+x.total||0),0);
+  $$("s-k").innerHTML=kp("green","🛍","Shop revenue",M(rev),P.length+" paid orders")+kp("gold","📦","Units sold",P.reduce((a,x)=>a+x.qty,0),"Paid orders")+kp("blue","🧮","Average order",M(P.length?rev/P.length:0))+kp("red","⏳","Pending payment",M(pe.reduce((a,x)=>a+(+x.total||0),0)),pe.length+" orders");
+  $$("s-ch").innerHTML=bars(months(6).map(([k,l])=>[l,P.filter(x=>mk(x.created_at)===k).reduce((a,x)=>a+(+x.total||0),0)]),"var(--d-gold)");
+  const t={};P.forEach(x=>t[x.product_title]=(t[x.product_title]||0)+(+x.total||0));const T=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,6),tm=T.length?T[0][1]:1;
+  $$("s-top").innerHTML=T.map(([k,v])=>`<li style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--d-line)"><span>${esc(k)}</span><div class="tp3" style="margin-left:auto;width:90px;height:6px;border-radius:9px;background:var(--d-line);overflow:hidden"><i style="display:block;height:100%;width:${v/tm*100}%;background:linear-gradient(90deg,var(--d-gold),#a8742a)"></i></div><small style="color:var(--d-mut)">${M(v)}</small></li>`).join("")||'<li class="nt">No paid sales yet.</li>';
+  const R=SALES.filter(x=>(!f||x.status===f)&&(!q||[x.product_title,x.customer_name,x.customer_contact].join(" ").toLowerCase().includes(q))).slice(0,150);
+  const so=v=>["paid","pending","cancelled","refunded"].map(k=>`<option value="${k}"${k===v?" selected":""}>${k}</option>`).join("");
+  $$("s-tb").innerHTML=R.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</td><td>${esc(x.product_title)}</td><td>${x.qty}</td><td>${M(x.total)}</td><td>${esc(x.customer_name||"")}</td><td>${esc(x.payment_method||"")}</td><td><select data-ss="${esc(x.id)}">${so(x.status)}</select></td><td><button class="xb" data-sd="${esc(x.id)}" aria-label="Delete">✕</button></td></tr>`).join("");$$("s-em").hidden=!!R.length}
+function fillProducts(){const it=(typeof SHOP!=="undefined"&&SHOP.items||[]).filter(x=>x.title&&!x._new),sel=$$("sa-p");if(sel.dataset.n===String(it.length))return;sel.dataset.n=it.length;
+  sel.innerHTML='<option value="">Other / custom</option>'+it.map((x,i)=>`<option value="${i}">${esc(x.title)}</option>`).join("");sel._it=it}
+async function loadSales(){const r=await sb.from("product_sales").select("*").order("created_at",{ascending:false}).limit(1000);SALES=r.error?[]:(r.data||[]);SERR=r.error?r.error.message:"";if(view==="shop")rShop()}
+const draw={dash:()=>{},orders:rOrders,partners:rPartners,income:rIncome,shop:()=>{fillProducts();rShop()}};
+const T={dash:null,orders:"Orders & bookings",partners:"Become a partner",income:"Service income",shop:"Shop sales"};
+function setView(v){view=v;D.classList.add("on");back="";$$("hk-back").hidden=true;
+  D.querySelectorAll(".vw").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));D.querySelectorAll(".nv[data-v]").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
+  D.querySelector(".tp h1").textContent=T[v]||window.hkGreet||"Dashboard";(draw[v]||(()=>{}))();D.querySelector("main").scrollTop=0}
+function detail(tab,id,set){set.add(id);if(tab==="book")buildBookings();else buildApps();back=view;D.classList.remove("on");openTab(tab);const b=$$("hk-back");b.textContent="← Back to "+(T[back]||"Dashboard");b.hidden=false}
+const bk=document.createElement("button");bk.id="hk-back";bk.type="button";bk.hidden=true;bk.onclick=()=>setView(back||"dash");document.querySelector("#app .tools").prepend(bk);
+D.addEventListener("click",e=>{
+  const n=e.target.closest(".nv[data-v]");if(n){setView(n.dataset.v);return}
+  const o=e.target.closest("tr[data-bk]");if(o){detail("book",o.dataset.bk,openB);return}
+  const a=e.target.closest("tr[data-ap]");if(a){detail("apps",a.dataset.ap,openA);return}
+  const d=e.target.closest("[data-sd]");if(d){if(confirm("Delete this sale?"))sb.from("product_sales").delete().eq("id",d.dataset.sd).then(r=>{if(r.error)toast("Not deleted: "+r.error.message,"no");else loadSales()});return}
+  if(e.target.id==="sa-add")addSale()});
+D.addEventListener("change",e=>{
+  if(e.target.dataset.ss)sb.from("product_sales").update({status:e.target.value}).eq("id",e.target.dataset.ss).then(r=>{if(r.error)toast("Not saved: "+r.error.message,"no");else{toast("Sale updated.","ok");loadSales()}});
+  if(e.target.id==="sa-p"){const x=(e.target._it||[])[e.target.value];if(x){$$("sa-t").value=x.title;$$("sa-u").value=+x.price||0}}
+  if(["o-f","o-p","p-f","s-f"].includes(e.target.id))draw[view]()});
+D.addEventListener("input",e=>{if(["o-q","p-q","s-q"].includes(e.target.id))draw[view]();if(e.target.id==="i-r"){rate=Math.min(50,Math.max(0,+e.target.value||0));try{localStorage.setItem("hk_comm",rate)}catch(x){}rIncome()}});
+async function addSale(){const t=$$("sa-t").value.trim(),q=Math.max(1,parseInt($$("sa-q").value)||1),u=Math.max(0,+$$("sa-u").value||0);
+  if(!t){toast("Choose a product or type its name.","no");return}
+  const it=($$("sa-p")._it||[])[$$("sa-p").value];
+  const r=await sb.from("product_sales").insert({product_id:it?String(it.id):null,product_title:t,qty:q,unit_price:u,customer_name:$$("sa-c").value.trim()||null,customer_contact:$$("sa-k").value.trim()||null,payment_method:$$("sa-m").value,status:$$("sa-s").value});
+  if(r.error){toast("Not saved: "+r.error.message,"no");return}toast("Sale recorded.","ok");["sa-t","sa-c","sa-k"].forEach(i=>$$(i).value="");$$("sa-q").value=1;$$("sa-u").value=0;$$("sa-p").value="";loadSales()}
+$$("d-rf").onclick=async()=>{await Promise.all([loadBookings(),loadApps(),loadSales()]);draw[view]();toast("Refreshed.","ok")};
+const wrap=n=>{const o=window[n];if(typeof o==="function")window[n]=function(){const r=o.apply(this,arguments);try{draw[view]()}catch(e){}return r}};
+["buildBookings","buildApps","buildShop"].forEach(wrap);
+try{sb.channel("ps-live").on("postgres_changes",{event:"*",schema:"public",table:"product_sales"},()=>loadSales()).subscribe()}catch(e){}
+const w=setInterval(()=>{if(getComputedStyle($$("app")).display!=="none"){clearInterval(w);loadSales()}},600);
+setInterval(()=>{if(view!=="dash"&&D.classList.contains("on"))draw[view]()},30000);
+document.getElementById("dashbtn").addEventListener("click",()=>setView("dash"),true);
+})();
 </script>
 </body>
 </html>

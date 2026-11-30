@@ -33,6 +33,7 @@ window.hkProducts=new Promise(res=>{
   Promise.all([a,b]).then(([t,l])=>{
     const rows=(t&&t.data)||[],get=k=>(rows.find(r=>r.key===k)||{}).value;
     const sh=get('shop'),pay=get('payment')||{},M=pay.methods||{};
+    window.hkCats=Array.isArray(sh&&sh.cats)?sh.cats.map(String):[];
     const own=((sh&&sh.items)||[]).filter(x=>x&&x.show!==false&&x.title).map(fromAdmin);
     const part=((l&&l.data)||[]).map(fromListing);
     const wa=String(pay.wa||'').replace(/\D/g,'');
@@ -136,7 +137,7 @@ window.hkShop={open};
 window.hkProducts.then(list=>{
   items=list;if(!items.length)return;
   if(empty)empty.hidden=true;bar.hidden=false;
-  const cs=[...new Set(items.map(p=>p.cat).filter(Boolean))];
+  const oc=window.hkCats||[],cs=[...new Set(items.map(p=>p.cat).filter(Boolean))].sort((a,b)=>{const x=oc.indexOf(a),y=oc.indexOf(b);return (x<0?999:x)-(y<0?999:y)});
   if(cs.length){const k=document.getElementById('shop-k');k.hidden=false;cs.forEach(c=>k.append(new Option(c,c)))}
   if(items.some(p=>p.gender))document.getElementById('shop-g').hidden=false;
   const pay=window.hkPay;
