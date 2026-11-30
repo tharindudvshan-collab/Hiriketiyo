@@ -328,30 +328,24 @@ add("Discover: Map, season, responsible, closing",{k:"d.cta.p",l:"Closing: text"
 add("Discover: Map, season, responsible, closing",{k:"d.cta.tag",l:"Closing: tagline",s:"#d-cta .dtagl"});
 add("Discover: Map, season, responsible, closing",{k:"show.d.cta",l:"Show closing section",s:"#d-cta",t:"show"});
 
-/* ---------- Footer ---------- */
+/* ---------- Footer (slim one-layer footer, class "hf") ---------- */
 const G13='Footer';
-add(G13,{k:'ft.tag',l:'Tagline under the logo',s:'.ftag',t:'long'});
-add(G13,{k:'ft.h1',l:'Column 1 heading',s:'footer nav h4'});
-add(G13,{k:'ft.h2',l:'Column 2 heading',s:'footer address h4'});
-add(G13,{k:'ft.addr',l:'Business name + address (one line each)',s:'footer address p',t:'addr'});
-[['em','Email'],['ph','Phone'],['web','Website'],['fb','Facebook']].forEach(([id,l],i)=>{
-  const q=`footer address a:nth-of-type(${i+1})`;
-  add(G13,{k:'ft.'+id,l:l+': text shown',s:q});
-  add(G13,{k:'ft.'+id+'h',l:l+': link',s:q,t:'attr',a:'href'});
+add(G13,{k:'hf.loc',l:'Small line under the logo',s:'footer .hf-bt small'});
+[['discover','Discover'],['surf','Experiences'],['stay','Stay & Eat'],['transport','Transport'],['shop','Shopping'],['plan','Plan Your Trip']].forEach(([h,l],i)=>{
+  const q=`footer .hf-nav a:nth-child(${i+1})`;
+  add(G13,{k:'hf.n'+(i+1),l:'Footer link: '+l,s:q});
+  add(G13,{k:'hf.n'+(i+1)+'h',l:'Footer link: '+l+' (where it goes)',s:q,t:'attr',a:'href'});
 });
-add(G13,{k:'ft.h3',l:'Column 3 heading',s:'footer .ft>div:last-child h4'});
-add(G13,{k:'ft.pl',l:'Partner link',s:'footer .ft>div:last-child a:not(.fcta)'});
-add(G13,{k:'ft.cta',l:'Footer button',s:'footer .fcta'});
-add(G13,{k:'ft.ctah',l:'Footer button: link',s:'footer .fcta',t:'attr',a:'href'});
-add(G13,{k:'ft.c',l:'Copyright line',s:'.fbar span'});
-add(G13,{k:'ft.top',l:'Back to top link',s:'.fbar a'});
-add(G13,{k:'ft.cr.l',l:'Website creator: label',s:'.fcredit .cl'});
-add(G13,{k:'ft.cr.n',l:'Website creator: name',s:'.fcredit b'});
-add(G13,{k:'ft.cr.p',l:'Website creator: phone shown',s:'.fcredit a:nth-of-type(1)'});
-add(G13,{k:'ft.cr.ph',l:'Website creator: phone link',s:'.fcredit a:nth-of-type(1)',t:'attr',a:'href'});
-add(G13,{k:'ft.cr.w',l:'Website creator: WhatsApp text',s:'.fcredit a:nth-of-type(2)'});
-add(G13,{k:'ft.cr.wh',l:'Website creator: WhatsApp link',s:'.fcredit a:nth-of-type(2)',t:'attr',a:'href'});
-add(G13,{k:'show.ft.work',l:'Show the "Work with us" column',s:'footer .ft>div:last-child',t:'show'});
+[['em','Email icon'],['fb','Facebook icon'],['ig','Instagram icon'],['yt','YouTube icon'],['tt','TikTok icon']].forEach(([id,l],i)=>
+  add(G13,{k:'hf.'+id+'h',l:l+': link',s:`footer .hf-soc li:nth-child(${i+1}) a`,t:'attr',a:'href'}));
+add(G13,{k:'hf.c',l:'Copyright line',s:'footer .hf-c span'});
+[['Privacy',1],['Terms',2],['Refunds',3]].forEach(([l,i])=>add(G13,{k:'hf.l'+i,l:'Legal link: '+l,s:`footer .hf-l a:nth-child(${i})`}));
+add(G13,{k:'hf.ph',l:'Phone shown',s:'footer .hf-l a:nth-child(4)'});
+add(G13,{k:'hf.phh',l:'Phone link',s:'footer .hf-l a:nth-child(4)',t:'attr',a:'href'});
+add(G13,{k:'hf.cr.l',l:'Website creator: label',s:'footer .hf-w'});
+add(G13,{k:'hf.cr.n',l:'Website creator: name',s:'footer .hf-w b'});
+add(G13,{k:'hf.cr.w',l:'Website creator: WhatsApp text',s:'footer .hf-w a'});
+add(G13,{k:'hf.cr.wh',l:'Website creator: WhatsApp link',s:'footer .hf-w a',t:'attr',a:'href'});
 
 /* ---------- helpers ---------- */
 const safeHref=v=>{v=String(v).trim();if(/[\u0000-\u001f\u007f]/.test(v))return false;
@@ -359,7 +353,12 @@ const safeHref=v=>{v=String(v).trim();if(/[\u0000-\u001f\u007f]/.test(v))return 
 /* the text node that holds the visible words (so child icons / inputs / arrows survive) */
 const tnode=el=>{if(!el.children.length)return el;
   for(const n of el.childNodes)if(n.nodeType===3&&n.nodeValue.trim())return n;return null};
-const getText=el=>{const n=tnode(el);return n?(n===el?el.textContent:n.nodeValue).trim():''};
+/* brand.js turns the name HIRIKETIYO into <span class="bw">. Put it back to plain text before we read or
+   write an element's words; otherwise the original text gets written NEXT TO the wordmark and the name shows twice.
+   (brand.js wraps it again right after.) */
+const unbw=el=>{const b=el.querySelectorAll('.bw');if(!b.length)return;
+  b.forEach(x=>x.replaceWith(el.ownerDocument.createTextNode(x.textContent)));el.normalize()};
+const getText=el=>{unbw(el);const n=tnode(el);return n?(n===el?el.textContent:n.nodeValue).trim():''};
 const addrLines=el=>{const out=[];el.childNodes.forEach(n=>{const t=n.textContent.trim();if(t&&n.nodeName!=='BR')out.push(t)});return out};
 
 function extract(doc){const o={};
@@ -377,11 +376,13 @@ function put(el,f,v){           /* v === undefined -> put the original back */
     if(nv==null)return;if(f.a==='href'&&!safeHref(nv))return;
     el.setAttribute(f.a,nv);return}
   if(f.t==='addr'){
+    unbw(el);
     if(el.__oh===undefined)el.__oh=el.innerHTML;
     if(v===undefined){el.innerHTML=el.__oh;return}
     const L=String(v).split('\n').map(s=>s.trim()).filter(Boolean);if(!L.length)return;
     el.textContent='';const b=document.createElement('b');b.textContent=L[0];el.append(b);
     L.slice(1).forEach(s=>{el.append(document.createElement('br'),document.createTextNode(s))});return}
+  unbw(el);
   const n=tnode(el);if(!n)return;
   if(el.__o===undefined)el.__o=n===el?el.textContent:n.nodeValue;
   const o=el.__o,nv=v===undefined?o:String(v);
