@@ -278,6 +278,9 @@ dialog#sfd.sd .sf-form input,dialog#sfd.sd .sf-form select,dialog#sfd.sd .sf-for
  color:transparent;font-size:inherit;letter-spacing:0;text-indent:-9999px;overflow:hidden;white-space:nowrap;
  filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff)}
 .bw::selection{background:transparent}
+/* safety net: two wordmarks side by side can never show (name appears exactly once) */
+.bw+.bw{display:none!important}
+.bw .bw{display:none!important}
 @media print{.bw{filter:none}}
 /* 2) the logo wordmark images: always the real colour wordmark (no black/white filter) */
 header.hd .wmk,:root[data-theme=dark] header.hd .wmk,:root:not([data-theme=light]) header.hd .wmk{filter:none!important}
