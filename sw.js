@@ -2,7 +2,7 @@
 // Change VERSION whenever you update any file, so visitors receive the new version.
 // Only the small shell is pre-cached. Photos are cached the first time they are viewed, so a first visit on a phone
 // is never slowed down by a big background download.
-const VERSION='hiriketiyo-v65';
+const VERSION='hiriketiyo-v66';
 const CORE=[
  "./",
  "index.html",

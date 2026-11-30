@@ -83,7 +83,7 @@ function card(x){
    `<p class="se-lc">${x.loc?ic('pin')+esc(x.loc):''}<span class="se-s ${st[1]}">${st[0]}</span></p>${meta}`+
    (x.kind==='stay'&&x.fac.length?`<ul class="se-tags">${x.fac.slice(0,4).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:'')+
    (x.kind==='food'&&x.hl.length?`<ul class="se-tags">${x.hl.slice(0,3).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:'')+
-   `<footer class="se-ft">${foot}<span><button type="button" class="btn" data-view="${esc(x.id)}">View Details</button> <button type="button" class="btn fill" data-book="${esc(x.id)}"${off?' disabled':''}>${x.kind==='stay'?'BOOK NOW':'BOOK A TABLE'}</button></span></footer></div></article>`;
+   `<div class="se-ft">${foot}<span><button type="button" class="btn" data-view="${esc(x.id)}">View Details</button> <button type="button" class="btn fill" data-book="${esc(x.id)}"${off?' disabled':''}>${x.kind==='stay'?'BOOK NOW':'BOOK A TABLE'}</button></span></div>${PAYMENT.enabled?'':`<p class="se-nt">${ic('ok')}${x.kind==='stay'?'Send a request \u00b7 no payment now':'Free to request \u00b7 no payment online'}</p>`}</div></article>`;
 }
 /* areas come from the real location text of each listing (nothing invented) */
 const ak=l=>String(l||'').trim().toLowerCase();

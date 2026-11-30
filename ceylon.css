@@ -67,3 +67,28 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .pd-sz input:checked+span{background:var(--ink);color:#f3e7c4;border-color:var(--ink)}
 .pd-var input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
 .pd-err{margin:0 0 .8rem;font:400 .85rem var(--sans);color:var(--mar)}
+
+/* ===== Stay & Eat cards: professional, readable, on-brand =====
+   Cause of the dark box: the card footer was a <footer> element, which picked up the site footer style (dark teal). Now a <div>. */
+.se-card{border-radius:4px;background:var(--card);border:1px solid var(--line);outline:1px solid #b8964c33;outline-offset:-7px;box-shadow:0 1px 0 #0000000a;color:var(--txt)}
+.se-card:hover{border-color:var(--gold);box-shadow:0 22px 40px -26px #0a2e2b88}
+.se-bd{padding:1.25rem 1.3rem 1.2rem;gap:.5rem}
+.se-card .se-cat{margin:0;font:500 .66rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--cin)}
+.se-bd h3{font:500 1.6rem/1.15 var(--script);color:var(--ink)}
+.se-lc,.se-m{color:var(--mut);font-size:.88rem}
+.se-lc svg,.se-m svg{color:var(--gold)}
+.se-tags{gap:.35rem;margin-top:.3rem}
+.se-tags li{background:var(--sand);color:var(--ink);border:1px solid var(--line);border-radius:3px;font-size:.76rem;line-height:1.4;padding:.25rem .6rem;max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.se-card .se-ft{display:flex;align-items:flex-end;justify-content:space-between;gap:.8rem 1rem;flex-wrap:wrap;margin-top:auto;padding:.95rem 0 0;border-top:1px solid var(--line);background:none;color:var(--txt);font-size:inherit;position:static}
+.se-card .se-ft>span{display:flex;gap:.5rem;flex-wrap:wrap}
+.se-card .se-pr{margin:0;color:var(--mut);font-size:.8rem;line-height:1.2}
+.se-card .se-pr b{display:block;font:500 1.55rem/1.1 var(--script);color:var(--ink)}
+.se-card .se-pr small{font-size:.72rem;letter-spacing:.04em;color:var(--mut)}
+.se-card .btn{min-height:42px;padding:.55rem 1.1rem;background:transparent;color:var(--ink);border:1px solid var(--gold)}
+.se-card .btn:hover,.se-card .btn:focus-visible{background:var(--ink);color:#f3e7c4;border-color:var(--ink)}
+.se-card .btn.fill{background:var(--ink);color:#f3e7c4;border-color:var(--ink)}
+.se-card .btn.fill:hover,.se-card .btn.fill:focus-visible{background:var(--gold);color:var(--ink);border-color:var(--gold);filter:none}
+.se-card .btn[disabled]{background:var(--sand);color:var(--mut);border-color:var(--line)}
+.se-nt{display:flex;align-items:center;gap:.4rem;margin:.1rem 0 0;font-size:.74rem;color:var(--green)}
+.se-nt svg{width:14px;height:14px;flex:none}
+@media (max-width:560px){.se-card .se-ft{flex-direction:column;align-items:stretch}.se-card .se-ft>span{width:100%}.se-card .se-ft .btn{flex:1;justify-content:center;text-align:center}}
