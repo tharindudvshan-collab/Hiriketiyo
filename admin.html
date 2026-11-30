@@ -267,7 +267,7 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
 
         <div class="panel" id="p-book">
           <div class="help"><b>Bookings.</b> Stay and table requests from the Stay &amp; Eat page arrive here. Open one, check availability with the host, then press <b>Confirm and email customer</b> or <b>Decline and email customer</b>. The customer gets an email each time. Nothing is charged online.</div>
-          <div class="row" style="margin:0 0 8px"><button type="button" class="ghost" id="bkref">Refresh bookings</button></div>
+          <div class="row" style="margin:0 0 8px"><button type="button" class="ghost" id="bkref">Refresh bookings</button> <button type="button" class="ghost" id="bkalert">Turn on desktop alerts</button></div>
           <div class="ap-top" id="bkfilters" role="group" aria-label="Filter by status"></div>
           <div id="bklist"></div>
         </div>
@@ -760,14 +760,26 @@ function appCard(a){
 /* ---------------- BOOKINGS (table bookings, see supabase-bookings.sql; emails by Edge Function booking-notify) ---------------- */
 const BK_ST={requested:"New",confirmed:"Confirmed",declined:"Declined",cancelled:"Cancelled",completed:"Completed",availability_confirmed:"Availability confirmed",payment_pending:"Payment pending",paid:"Paid",expired:"Expired"};
 let BKS=[],bkF="requested";const openB=new Set();
-let ENQS=[],BKERR="";
+let ENQS=[],BKERR="",ENQERR="";
 async function loadEnq(){   /* requests the website saved as plain enquiries because the booking function failed */
-  try{const r=await sb.from("enquiries").select("*").eq("kind","booking_request").order("created_at",{ascending:false}).limit(200);ENQS=r.error?[]:(r.data||[])}catch(e){ENQS=[]}}
+  try{const r=await sb.from("enquiries").select("*").eq("kind","booking_request").order("created_at",{ascending:false}).limit(200);ENQS=r.error?[]:(r.data||[]);ENQERR=r.error?r.error.message:""}catch(e){ENQS=[];ENQERR=String(e.message||e)}}
 async function loadBookings(){
   const r=await sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500);
   await loadEnq();
   if(r.error){BKS=[];BKERR=r.error.message}else{BKS=r.data||[];BKERR=""}
+  const ids=new Set([...BKS.map(b=>"b"+b.id),...ENQS.map(e=>"e"+e.id)]);
+  if(bkSeen){const fresh=[...BKS.filter(b=>!bkSeen.has("b"+b.id)),...ENQS.filter(e=>!bkSeen.has("e"+e.id))];bkNotify(fresh)}
+  bkSeen=ids;
   buildBookings()}
+/* alert when a NEW booking arrives: message, tab title, sound, and a desktop notification if allowed */
+let bkSeen=null;const BASE_TITLE=document.title;
+function bkNotify(fresh){const n=fresh.length;if(!n)return;
+  const a=fresh[0],p=a.payload||{},lab=a.ref?a.ref+" · "+(a.listing_name||""):(p.partner||p.venue||"booking request"),who=a.customer_name||p.name||"";
+  toast(n===1?"New booking: "+lab+(who?" ("+who+")":""):n+" new bookings received","ok");
+  document.title="("+n+") New booking · "+BASE_TITLE;
+  try{if("Notification"in window&&Notification.permission==="granted")new Notification("New HIRIKETIYO booking",{body:n===1?lab+(who?" - "+who:""):n+" new bookings"})}catch(e){}
+  try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(c.currentTime+.25)}catch(e){}}
+addEventListener("focus",()=>{document.title=BASE_TITLE});
 function buildBookings(){
   const n=s=>BKS.filter(a=>a.status===s).length,nw=n("requested");
   $("#booktab").textContent=nw?`Bookings (${nw})`:"Bookings";
@@ -779,6 +791,7 @@ function buildBookings(){
   if(!rows.length)L.innerHTML='<p class="mut">No bookings here yet.</p>';
   rows.forEach(a=>L.append(bookCard(a)));
   if(BKERR){const p=document.createElement("p");p.className="st no";p.textContent="Could not load bookings: "+BKERR+". Run supabase-bookings.sql in Supabase and put your admin email in it.";L.prepend(p)}
+  if(ENQERR){const p=document.createElement("p");p.className="st no";p.textContent="Could not read website requests (enquiries): "+ENQERR;L.append(p)}
   if(ENQS.length){const h=document.createElement("h4");h.style.margin="18px 0 6px";h.textContent="Requests saved as enquiries ("+ENQS.length+")";
     const n=document.createElement("p");n.className="mut";n.textContent="These came from the website but were NOT saved in the bookings table (the booking function failed). Contact these customers directly. Run supabase-bookings.sql so new ones arrive above.";
     L.append(h,n);ENQS.forEach(e=>L.append(enqCard(e)))}}
@@ -787,7 +800,14 @@ function enqCard(e){
   const when=e.created_at?new Date(e.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
   const wn=String(p.whatsapp||"").replace(/\D/g,"");
   const rowsH=Object.entries(p).filter(([k,v])=>v!==""&&v!=null&&typeof v!=="object"&&k!=="status").map(([k,v])=>`<dt>${esc(k.replace(/_/g," "))}</dt><dd>${esc(v)}</dd>`).join("");
-  d.innerHTML=`<summary><span>${esc(p.partner||p.venue||p.kind||"Booking request")}</span><small>${esc(p.name||e.email||"")} · ${esc(when)}</small></summary><div class="ap-b"><dl><dt>Email</dt><dd>${e.email?`<a href="mailto:${esc(e.email)}">${esc(e.email)}</a>`:""}</dd>${rowsH}${wn?`<dt>WhatsApp</dt><dd><a href="https://wa.me/${wn}" target="_blank" rel="noopener">Message ${esc(p.whatsapp)}</a></dd>`:""}</dl></div>`;
+  d.innerHTML=`<summary><span>${esc(p.partner||p.venue||p.kind||"Booking request")}</span><small>${esc(p.name||e.email||"")} · ${esc(when)}</small></summary><div class="ap-b"><dl><dt>Email</dt><dd>${e.email?`<a href="mailto:${esc(e.email)}">${esc(e.email)}</a>`:""}</dd>${rowsH}${wn?`<dt>WhatsApp</dt><dd><a href="https://wa.me/${wn}" target="_blank" rel="noopener">Message ${esc(p.whatsapp)}</a></dd>`:""}</dl>
+    <div class="row"><button type="button" class="f-ok">Approve: email customer</button><button type="button" class="ghost f-no">Decline: email customer</button></div></div>`;
+  const first=String(p.name||"").split(" ")[0]||"there",place=p.partner||p.venue||"your request",
+    dates=p.check_in?p.check_in+" to "+p.check_out:(p.date?p.date+(p.time?" at "+p.time:""):"");
+  const mail=ok=>{if(!e.email)return;
+    const body=`Hello ${first},\n\n`+(ok?`Good news! Your booking request for ${place}${dates?" ("+dates+")":""} is approved. We will send the payment details and arrival information shortly.`:`Thank you for your request for ${place}${dates?" ("+dates+")":""}. Unfortunately it is not available. Please contact us and we will help you find another option.`)+`\n\nHIRIKETIYO`;
+    location.href="mailto:"+encodeURIComponent(e.email)+"?subject="+encodeURIComponent((ok?"Your booking is approved: ":"About your request: ")+place)+"&body="+encodeURIComponent(body)};
+  $(".f-ok",d).onclick=()=>mail(true);$(".f-no",d).onclick=()=>mail(false);
   return d}
 function bookCard(a){
   const d=document.createElement("details");d.className="grp";d.open=openB.has(a.id);d.ontoggle=()=>d.open?openB.add(a.id):openB.delete(a.id);
@@ -810,7 +830,9 @@ function bookCard(a){
     const r=await sb.from("bookings").update({status,admin_note:$(".f-n",d).value.trim()||null,confirmed_at:status==="confirmed"?new Date().toISOString():null}).eq("id",a.id);
     if(r.error){st.textContent="Not saved: "+r.error.message;st.className="st no";return}
     const m=await sb.functions.invoke("booking-notify",{body:{ref:a.ref,event}});
-    if(m.error||(m.data&&m.data.error)){toast("Saved, but the email was NOT sent. Message the customer on WhatsApp instead, and check the booking-notify function.","no")}
+    if(m.error||(m.data&&m.data.error)){toast("Saved, but the automatic email was NOT sent. Your mail app opens with the message instead.","no");
+      const nt=$(".f-n",d).value.trim(),fn=String(a.customer_name||"").split(" ")[0]||"there";
+      setTimeout(()=>{location.href="mailto:"+encodeURIComponent(a.customer_email)+"?subject="+encodeURIComponent((status==="confirmed"?"Your booking is confirmed: ":"About your booking: ")+a.ref)+"&body="+encodeURIComponent(`Hello ${fn},\n\n`+(status==="confirmed"?`Your booking ${a.ref} at ${a.listing_name} (${plan}) is confirmed.`:`Unfortunately booking ${a.ref} at ${a.listing_name} (${plan}) is not available.`)+(nt?`\n\n${nt}`:"")+`\n\nHIRIKETIYO`)},600)}
     else toast("Saved and email sent to "+a.customer_email,"ok");
     await loadBookings()};
   $(".f-ok",d).onclick=()=>act("confirmed","confirmed");
@@ -820,10 +842,13 @@ function bookCard(a){
     toast("Booking deleted.","ok");await loadBookings()};
   return d}
 
+$("#bkalert").onclick=async()=>{try{const r=await Notification.requestPermission();toast(r==="granted"?"Desktop alerts are on.":"Alerts were not allowed in the browser.",r==="granted"?"ok":"no")}catch(e){toast("This browser does not support alerts.","no")}};
+try{sb.channel("bk-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"bookings"},()=>loadBookings()).subscribe()}catch(e){}
+try{sb.channel("enq-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"enquiries"},()=>loadBookings()).subscribe()}catch(e){}   /* instant when Realtime is on for the table; the 20 s check covers the rest */
 $("#bkref").onclick=async()=>{await loadBookings();toast("Bookings refreshed.","ok")};
 /* new bookings appear on their own: every minute and when you return to this tab (never while you are typing a note) */
 function bkAuto(){if(document.hidden||$("#app").style.display==="none")return;const L=$("#bklist");if(L&&L.contains(document.activeElement))return;loadBookings()}
-setInterval(bkAuto,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)bkAuto()});
+setInterval(bkAuto,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)bkAuto()});
 
 /* ---------------- SHOP: products + payment options (saved in site_theme, keys "shop" and "payment") ---------------- */
 const lkr=n=>"LKR "+(+n||0).toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2});

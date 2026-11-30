@@ -247,7 +247,9 @@ function wire(x){
     if(sb){
       const stayB=x.kind==='stay',bk={kind:stayB?'stay':'table',listing_id:x.id,listing_name:x.name,name:who.name,email:who.email,whatsapp:who.whatsapp,country:who.country,notes:who.notes,guests:pay.guests,
         ...(stayB?{room_id:pay.room_id,room_name:pay.room,check_in:pay.check_in,check_out:pay.check_out,nights:pay.nights,rooms:pay.rooms,currency:x.cur,subtotal:pay.pricing.subtotal,service_fee:pay.pricing.customer_fee,total:pay.pricing.total}:{date:pay.date,time:pay.time})};
-      const r=await sb.rpc('submit_booking',{p:bk});
+      let r=await sb.rpc('submit_booking',{p:bk});
+      if(r.error){console.warn('submit_booking failed:',r.error.message||r.error,'| retrying without listing_id');
+        r=await sb.rpc('submit_booking',{p:Object.assign({},bk,{listing_id:null})})}
       const rd=r.data,rf=typeof rd==='string'?rd:(rd&&!r.error?(Array.isArray(rd)?(rd[0]&&(rd[0].ref||Object.values(rd[0])[0])):rd.ref):'');
       if(!r.error&&typeof rf==='string'&&rf){ref=rf;error=null;
         try{sb.functions.invoke('booking-notify',{body:{ref,event:'received'}}).catch(()=>{})}catch(e){}}   /* customer + admin emails; never blocks the booking */
