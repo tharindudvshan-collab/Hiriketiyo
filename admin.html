@@ -961,6 +961,7 @@ function stCard(kind,p){
   <label class="sh-cb"><input type="checkbox" class="f-v"${p.show===false?"":" checked"}> Show on the website</label>
   ${spTx("f-d","Description",p.desc,"A few honest, specific sentences",3000)}${spTx("f-h","Highlights (one per line)",spl(p.highlights),stay?"Steps from the surf break\nBreakfast on the terrace":"Fresh catch daily\nSunset tables")}
   ${stay?`<h2 class="sec">Stay details</h2>${spTx("f-fa","Facilities (one per line)",spl(p.facilities),"Wi-Fi\nAir conditioning\nPool\nBreakfast included")}
+  <div class="sh-two">${spIn("f-pn","Price per night (whole place, or a \"from\" price)",p.price,"e.g. 45000")}<span></span></div>
   <div class="sh-two">${spIn("f-cap","Maximum guests",p.cap,"e.g. 8")}${spIn("f-ci","Check-in time",p.cin,"e.g. From 2 pm")}</div>${spIn("f-co","Check-out time",p.cout,"e.g. By 11 am")}
   <h2 class="sec">Rooms and nightly prices</h2><div class="st-rooms"></div><div class="row"><button type="button" class="ghost st-addroom">+ Add room</button></div>
   <h2 class="sec">Policies</h2>${spTx("p-ca","Cancellation policy",pl.cancel,"e.g. Free up to 7 days before arrival",500)}<div class="sh-two">${spIn("p-ch","Children",pl.children,"")}${spIn("p-pe","Pets",pl.pets,"")}</div>${spTx("p-ru","House rules",pl.rules,"",500)}`
@@ -984,7 +985,7 @@ function stCard(kind,p){
     const mp=val(".f-m");if(mp&&!/^https?:\/\//i.test(mp)){msg("The map link must start with https://","no");return}
     let extra;
     if(stay){const rooms=$$(".st-rooms .sp-sub",d).map(x=>({id:x.dataset.id,name:$(".m-n",x).value.trim(),beds:$(".m-b",x).value.trim(),price:Math.max(0,parseFloat($(".m-p",x).value)||0),sleeps:Math.max(1,parseInt($(".m-s",x).value,10)||2),desc:$(".m-d",x).value.trim()})).filter(r=>r.name);
-      extra={facilities:ln(".f-fa"),cap:val(".f-cap"),cin:val(".f-ci"),cout:val(".f-co"),rooms,policy:{cancel:val(".p-ca"),children:val(".p-ch"),pets:val(".p-pe"),rules:val(".p-ru")}}}
+      extra={price:Math.max(0,parseFloat(val(".f-pn"))||0),facilities:ln(".f-fa"),cap:val(".f-cap"),cin:val(".f-ci"),cout:val(".f-co"),rooms,policy:{cancel:val(".p-ca"),children:val(".p-ch"),pets:val(".p-pe"),rules:val(".p-ru")}}}
     else{const mu=val(".v-me");if(mu&&!/^https?:\/\//i.test(mu)){msg("The menu link must start with https://","no");return}
       extra={cuisine:val(".v-cu"),range:val(".v-pr"),hours:val(".v-ho"),menu:mu,slots:ln(".v-sl"),maxparty:val(".v-mp"),notice:val(".v-no")}}
     bt.disabled=true;msg("Saving...");

@@ -46,6 +46,8 @@ const common=x=>({id:String(x.id),name:String(x.title||''),loc:String(x.loc||'')
   cats:Array.isArray(x.cats)?x.cats:[],wa:String((x.contact&&x.contact.wa)||'').replace(/\D/g,''),phone:String((x.contact&&x.contact.phone)||''),email:String((x.contact&&x.contact.email)||'')});
 function normProp(x){
   const rooms=(Array.isArray(x.rooms)?x.rooms:[]).filter(r=>r&&r.name).map(r=>({id:String(r.id||r.name),n:String(r.name),price:num(r.price),sleeps:Math.max(1,parseInt(r.sleeps,10)||2),beds:String(r.beds||''),d:String(r.desc||'')}));
+  const base=num(x.price);                                  /* one price for the whole place (set in Admin Studio) */
+  if(!rooms.length&&base>0)rooms.push({id:'whole-'+x.id,n:String(x.title||'Entire place'),price:base,sleeps:parseInt(x.cap,10)||2,beds:'',d:''});
   const prices=rooms.map(r=>r.price).filter(p=>p>0),pl=x.policy||{};
   return Object.assign(common(x),{kind:'stay',rooms,from:prices.length?Math.min(...prices):0,cap:parseInt(x.cap,10)||(rooms.length?Math.max(...rooms.map(r=>r.sleeps)):0),
     fac:lines(x.facilities),cin:String(x.cin||''),cout:String(x.cout||''),cancel:String(pl.cancel||''),children:String(pl.children||''),pets:String(pl.pets||''),rules:String(pl.rules||'')});
@@ -77,7 +79,7 @@ function card(x){
     ?`<p class="se-m">${x.cap?ic('user')+'Sleeps up to '+x.cap:''}</p>`
     :`<p class="se-m">${x.cuisine?ic('cup')+esc(x.cuisine):''}</p>${x.hours?`<p class="se-m">${ic('clock')}${esc(x.hours)}</p>`:''}`;
   const foot=x.kind==='stay'
-    ?`<p class="se-pr">${x.from?`<small>From</small> <b>${money(x.from,x.cur)}</b> <small>per night</small>`:'<small>Rates on request</small>'}</p>`
+    ?`<p class="se-pr">${x.from?`<small>From</small> <b>${money(x.from,x.cur)}</b> <small>per night</small>`:'<small>Price not added yet</small><b>Ask for a quote</b>'}</p>`
     :`<p class="se-pr">${x.range?`<b>${esc(x.range)}</b>`:'<small>Price range on request</small>'}</p>`;
   return `<article class="se-card" data-id="${esc(x.id)}">${photo(x)}<div class="se-bd"><p class="se-cat">${esc(x.cats.slice(0,2).join(' \u00b7 '))}</p><h3>${esc(x.name)}</h3>`+
    `<p class="se-lc">${x.loc?ic('pin')+esc(x.loc):''}<span class="se-s ${st[1]}">${st[0]}</span></p>${meta}`+
