@@ -94,12 +94,13 @@ function paint(){
   const p=cur,st=STATUS[p.status],im=p.imgs.length?p.imgs:[''];
   const gal=`<div class="sf-gal"><div class="sf-main">${im[0]?`<img src="${esc(im[0])}" alt="${esc(p.name)}" decoding="async">`:WAVE}</div>`+
     (im.length>1?`<div class="sf-th">${im.map((u,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"${i?'':' aria-current="true"'}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`:'')+'</div>';
-  const head=`<div class="sf-dh"><button type="button" class="sf-x" aria-label="Close">\u2715</button>${gal}<div class="sf-dt">${p.logo?`<img class="sf-lg" src="${esc(p.logo)}" alt="">`:''}<h3 id="sfd-t">${esc(p.name)}</h3>`+
+  const head=`<div class="sd-bar"><span>Surf partner</span><button type="button" class="sf-x" aria-label="Close">\u2715</button></div><div class="sf-dh">${gal}<div class="sf-dt">${p.logo?`<img class="sf-lg" src="${esc(p.logo)}" alt="">`:''}<h3 id="sfd-t">${esc(p.name)}</h3>`+
     `<p class="sf-lc">${p.loc?PIN+esc(p.loc):''}<span class="sf-s ${st[1]}">${st[0]}</span>${p.badge?`<span class="sf-s">${esc(p.badge)}</span>`:''}</p>`+
     (p.rating?`<p class="sf-rt">${stars(p.rating)}<b>${p.rating.toFixed(1)}</b>${p.rcount?`<span>(${p.rcount} review${p.rcount>1?'s':''})</span>`:''}</p>`:'')+
     (p.tag?`<p class="sf-tg">${esc(p.tag)}</p>`:'')+'</div></div>';
   const tabs=`<div class="sf-tabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${k===tab}">${l}${k==='packages'&&p.pk.length?` <small>${p.pk.length}</small>`:''}${k==='reviews'&&p.revs.length?` <small>${p.revs.length}</small>`:''}</button>`).join('')}</div>`;
-  dlg.innerHTML=head+tabs+`<div class="sf-pn">${panel(p)}</div>`;dlg.dataset.id=p.id;
+  const cta=tab==="book"?"":`<div class="sd-cta"><p>${p.from?`<small>From</small> <b>${money(p.from,p.cur)}</b>`:"<small>Price</small> <b>Ask for a quote</b>"}</p><button type="button" class="btn fill" data-tab="book"${p.status==="closed"||p.status==="full"?" disabled":""}>Request a booking</button></div>`;
+  dlg.className="sd";dlg.innerHTML=head+tabs+`<div class="sf-pn">${panel(p)}</div>`+cta;dlg.dataset.id=p.id;
   if(tab==='book')wireBook();
 }
 function panel(p){

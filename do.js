@@ -107,29 +107,36 @@ const det=dlg('dodet'),bk=dlg('dobk','dobk');
 
 function openDetail(id){
   const i=byId(id);if(!i)return;
-  const facts=[i.dur&&['clock','Duration',i.dur],i.grp&&['users','Group size',i.grp],i.loc&&['pin','Location',i.loc]].filter(Boolean)
-    .map(([p,k,v])=>`<li>${ic(p)}<span><small>${k}</small>${esc(v)}</span></li>`).join('');
-  const lst=(h,a)=>a.length?`<div><h4>${h}</h4><ul class="dd-l">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+  const qf=(p,t)=>t?`<li>${ic(p)}<span>${esc(t)}</span></li>`:'';
+  const quick=qf('clock',i.dur)+qf('users',i.grp)+qf('cal',i.dates)+qf('pin',i.loc);
+  const OK='M5 12.5l4.5 4.5L19 7.5';
+  const chk=a=>a.length?`<ul class="sd-chk">${a.map(x=>`<li>${ic(OK)}<span>${esc(x)}</span></li>`).join('')}</ul>`:'';
+  const S2=(t,h)=>h?`<section class="sd-s"><h4>${t}</h4>${h}</section>`:'';
   const q=encodeURIComponent((i.loc||i.title)+' Sri Lanka');
   const mapUrl=i.map||`https://www.google.com/maps/search/?api=1&query=${q}`;
-  det.innerHTML=`<div class="dod-in"><button type="button" class="dod-x" data-x aria-label="Close">✕</button>`+
-   `<div class="dd-g">${i.gal.length?`<img class="dd-main" src="${esc(i.gal[0])}" alt="${esc(i.title)}">`+(i.gal.length>1?`<div class="dd-th">${i.gal.map((u,k)=>`<button type="button" data-th="${esc(u)}" aria-label="Photo ${k+1}"${k?'':' aria-current="true"'}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`:''):`<div class="dxph big">${ic('img')}</div>`}</div>`+
-   `<div class="dd-b"><span class="cap" style="color:var(--teal)">${esc(i.cat)}${i.s?' · '+esc(i.s):''}</span><h2>${esc(i.title)}</h2>`+
-   (i.rating?`<p class="dx-rate"><b>${i.rating.toFixed(1)}</b> <span>(${i.rcount} verified review${i.rcount>1?'s':''})</span></p>`:'')+
-   (facts?`<ul class="dd-facts">${facts}</ul>`:'')+
-   ((i.summary||i.desc)?`<h4>Overview</h4><p>${esc(i.summary||i.desc)}</p>`:'')+
-   (i.long?`<h4>About this experience</h4><p>${esc(i.long).replace(/\n/g,'<br>')}</p>`:'')+
-   ((i.prov||i.pdesc)?`<h4>Your local provider</h4><div class="dd-prov">${i.pimg?`<img src="${esc(i.pimg)}" alt="" loading="lazy">`:''}<div><b>${esc(i.prov)}</b>${i.pdesc?`<p>${esc(i.pdesc)}</p>`:''}${i.phone?`<p><a href="tel:${esc(i.phone.replace(/[^+0-9]/g,''))}">${esc(i.phone)}</a></p>`:''}</div></div>`:'')+
-   `<div class="dd-2">${lst('What’s included',i.inc)}${lst('What’s not included',i.exc)}</div>`+
-   `<h4>Pricing</h4><p>${i.price?`<b>From ${esc(i.price)}</b>${i.unit?' '+esc(i.unit):''}. `:''}Final price and availability are confirmed by the provider after you send a request.</p>`+
-   ((i.dates||i.slots.length)?`<h4>Available dates and times</h4>${i.dates?`<p>${esc(i.dates)}</p>`:''}${i.slots.length?`<ul class="dochips">${i.slots.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}`:'')+
-   (i.cancel?`<h4>Cancellation policy</h4><p>${esc(i.cancel)}</p>`:'')+
-   (i.loc?`<h4>Location</h4><p>${esc(i.loc)} · <a href="${esc(mapUrl)}" target="_blank" rel="noopener">Open in Google Maps</a></p><iframe class="dd-map" title="Map: ${esc(i.loc)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${q}&output=embed"></iframe>`:'')+
-   (i.revs.length?`<h4>Customer reviews</h4>${i.revs.map(r=>`<blockquote class="dd-rev">${esc(r.text)}<cite>${esc(r.name||'Guest')}${+r.rating>0?' · '+(+r.rating).toFixed(1)+'/5':''}</cite></blockquote>`).join('')}`:'')+
-   `<div class="dd-bar"><button type="button" class="btn fill" data-book="${esc(i.id)}">Book Now</button><a class="btn" target="_blank" rel="noopener" href="${esc(wa(`Hello DO HIRIKETIYO, I have a question about “${i.title}”${i.prov?' by '+i.prov:''}.`))}">WhatsApp enquiry</a></div></div></div>`;
+  const lead=i.summary||i.desc,aboutTxt=[lead,i.long].filter(Boolean).join('\n\n'),long=aboutTxt.length>340;
+  const about=aboutTxt?S2('About this experience',`<div class="sd-ab${long?' clip':''}"><p class="se-ds">${esc(aboutTxt)}</p>${long?'<button type="button" class="sd-more" data-more>Read more</button>':''}</div>`):'';
+  const incl=(i.inc.length||i.exc.length)?`<div class="sd-2">${i.inc.length?`<div><h5>What’s included</h5>${chk(i.inc)}</div>`:''}${i.exc.length?`<div><h5>Not included</h5><ul class="sd-chk sd-no">${i.exc.map(x=>`<li>${ic('M6 6l12 12M18 6L6 18')}<span>${esc(x)}</span></li>`).join('')}</ul></div>`:''}</div>`:'';
+  const when=(i.dates||i.slots.length)?S2('Dates and times',(i.dates?`<p class="se-ds">${esc(i.dates)}</p>`:'')+(i.slots.length?`<ul class="dochips">${i.slots.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:'')):'';
+  const prov=(i.prov||i.pdesc)?S2('Your local provider',`<div class="dd-prov">${i.pimg?`<img src="${esc(i.pimg)}" alt="" loading="lazy">`:''}<div><b>${esc(i.prov)}</b>${i.pdesc?`<p>${esc(i.pdesc)}</p>`:''}${i.phone?`<p><a href="tel:${esc(i.phone.replace(/[^+0-9]/g,''))}">${esc(i.phone)}</a></p>`:''}</div></div>`):'';
+  const cancel=i.cancel?S2('Cancellation policy',`<p class="se-ds">${esc(i.cancel)}</p>`):'';
+  const where=i.loc?S2('Location',`<p class="se-ds">${esc(i.loc)} · <a href="${esc(mapUrl)}" target="_blank" rel="noopener">Open in Google Maps</a></p><iframe class="dd-map" title="Map: ${esc(i.loc)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${q}&output=embed"></iframe>`):'';
+  const revs=i.revs.length?S2('Customer reviews',i.revs.map(r=>`<blockquote class="dd-rev">${esc(r.text)}<cite>${esc(r.name||'Guest')}${+r.rating>0?' · '+(+r.rating).toFixed(1)+'/5':''}</cite></blockquote>`).join('')):'';
+  const gal=i.gal.length?`<div class="dd-g"><img class="dd-main" src="${esc(i.gal[0])}" alt="${esc(i.title)}">`+(i.gal.length>1?`<div class="dd-th">${i.gal.map((u,k)=>`<button type="button" data-th="${esc(u)}" aria-label="Photo ${k+1}"${k?'':' aria-current="true"'}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`:'')+'</div>':`<div class="dxph big">${ic('img')}</div>`;
+  const price=i.price?`<p class="sd-pl">From</p><p class="sd-pv"><b>${esc(i.price)}</b>${i.unit?`<small>${esc(i.unit)}</small>`:''}</p>`:`<p class="sd-pl">Price</p><p class="sd-pv"><b>On request</b></p>`;
+  det.className='dod sd';
+  det.innerHTML=`<div class="sd-bar"><span>Experience details</span><button type="button" class="dod-x" data-x aria-label="Close">✕</button></div><div class="sd-in">${gal}`+
+   `<header class="sd-hd"><p class="se-cat">${esc(i.cat)}${i.s?' · '+esc(i.s):''}</p><h3>${esc(i.title)}</h3>`+
+   (i.rating?`<p class="dx-rate"><b>${i.rating.toFixed(1)}</b> <span>(${i.rcount} verified review${i.rcount>1?'s':''})</span></p>`:'')+`</header>`+
+   (quick?`<ul class="sd-qf">${quick}</ul>`:'')+
+   `<div class="sd-cols"><div class="sd-body">${about}${incl?`<section class="sd-s">${incl}</section>`:''}${when}${prov}${cancel}${where}${revs}</div>`+
+   `<aside class="sd-side"><div class="sd-pc"><div class="sd-pp">${price}</div><div class="sd-pa"><button type="button" class="btn fill" data-book="${esc(i.id)}">Book Now</button><a class="btn" target="_blank" rel="noopener" href="${esc(wa(`Hello DO HIRIKETIYO, I have a question about “${i.title}”${i.prov?' by '+i.prov:''}.`))}">WhatsApp enquiry</a></div>`+
+   `<p class="sd-nt">${ic('M5 12.5l4.5 4.5L19 7.5')}${PAYMENT.enabled?'Confirmed by the provider':'Send a request · no payment now'}</p></div></aside></div></div>`;
   det.showModal();det.scrollTop=0;
 }
+
 det.addEventListener('click',e=>{
+  const mo=e.target.closest('[data-more]');if(mo){const a=mo.closest('.sd-ab'),o=a.classList.toggle('clip');mo.textContent=o?'Read more':'Show less';return}
   const t=e.target.closest('[data-th]');if(t){const m=$('.dd-main',det);m.src=t.dataset.th;$$('.dd-th button',det).forEach(b=>b.removeAttribute('aria-current'));t.setAttribute('aria-current','true');return}
   const b=e.target.closest('[data-book]');if(b){det.close();openBook(b.dataset.book)}});
 
