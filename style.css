@@ -1227,8 +1227,6 @@ dialog#sed .se-x{position:sticky;top:0;grid-column:2;grid-row:1;justify-self:end
 
 /* ===== Performance ===== */
 .tab-off *,.tab-off *::before,.tab-off *::after,[data-off],[data-off] *{animation-play-state:paused!important}
-/* below-the-fold sections are only laid out when you scroll near them */
-.page>section:nth-of-type(n+3),body>footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
 /* lite mode (data saver / very low memory): keep the design, drop the decorative motion */
 .lite .fkites,.lite .bird{display:none}
 .lite .hero-bg img,.lite .dhero>img,.lite .flagbar .ft{animation:none}
@@ -1251,3 +1249,10 @@ dialog#sed .se-x{position:sticky;top:0;grid-column:2;grid-row:1;justify-self:end
 /* floating mandala never blocks a click */
 [class*="mandala"],[id*="mandala"]{pointer-events:none}
 @media(max-width:900px){#trip .split{grid-template-columns:minmax(0,1fr)}#trip .split .card.empty{min-height:180px}}
+
+/* ===== Mobile: photos never leave a blank hole while they load ===== */
+.dpl .ph,.dpl>img,.svc img,.dx img,.se img,.sf img{background:color-mix(in srgb,var(--teal,#087F83) 10%,#e9e4d8)}
+
+/* ===== DO HIRIKETIYO category tiles on phones: always visible, never an empty box ===== */
+.dcat .im img{background:transparent}
+@media(max-width:900px){#do-cats .dcat.rv,#do-cats .rv{opacity:1!important;transform:none!important}}

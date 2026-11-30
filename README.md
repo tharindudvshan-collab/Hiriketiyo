@@ -160,3 +160,7 @@ hiriketiyo/
 - Admin Studio: hero photos keep their ORIGINAL file; two smaller copies (1200, 1920 px) are made. Every other photo is resized to 1600 px wide (WebP q85) plus 640 / 1000 px copies. Logos are untouched. Files are named `<name>_r<width><h|p>.<ext>` and `<name>_r<width><h|p>-<size>.webp`.
 - `responsive-img.js` turns those names into a `srcset`, so phones download the small copy. Photos uploaded before v62 have no `_r` in the name and are left as they are: upload them again once to get the copies.
 - Upload together: `admin.html`, `index.html`, `responsive-img.js`, `sw.js` (v62).
+
+## DO HIRIKETIYO tiles (v63)
+- The 8 category tiles now start with a default photo from `assets/` (svc-surf, bay-600, svc-food, svc-exp, bay-1000, svc-ride, svc-shop, hero-1200). Replace each in Admin > Photos with a real photo: `do-surf`, `do-wellness`, `do-food`, `do-tours`, `do-spa`, `do-rentals`, `do-creative`, `do-events`.
+- If a tile photo cannot load, the tinted placeholder shows (`perf.js`), never a broken image.

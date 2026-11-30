@@ -9,6 +9,8 @@ if('IntersectionObserver'in window){
   const seen=new WeakSet(),watch=()=>document.querySelectorAll('.fkites,.pl-t,.hero-bg,.dhero,.logo3d').forEach(el=>{if(!seen.has(el)){seen.add(el);io.observe(el)}});
   watch();addEventListener('hashchange',()=>setTimeout(watch,0));addEventListener('load',watch);
 }
+/* a photo that fails to load never leaves an empty box: the tinted placeholder shows instead (a missing smaller copy is retried once by responsive-img.js) */
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.hasAttribute('src')&&i.closest('.dcat .im, .dpl .ph'))i.removeAttribute('src')},true);
 const c=navigator.connection||{};
 if(c.saveData||(navigator.deviceMemory&&navigator.deviceMemory<=2))d.classList.add('lite');
 })();
