@@ -270,3 +270,46 @@ dialog#sfd.sd .sf-form input,dialog#sfd.sd .sf-form select,dialog#sfd.sd .sf-for
 .se-card.fd .se-pr b{font:500 1.2rem var(--script)}
 .se-card.fd .btn{min-height:38px;padding:.4rem .9rem}
 .se-card.fd .se-vf{border-radius:2px}
+
+/* ===== v76: HIRIKETIYO brand name = the logo wordmark everywhere ===== */
+/* 1) the name written in text (brand.js wraps it in .bw): logo lettering + logo colours */
+.bw{display:inline-block;height:.8em;width:calc(.8em*6.53);vertical-align:-.1em;margin:0 .04em;
+ background:url(assets/brand-wordmark-color-692.png) center/contain no-repeat;
+ color:transparent;font-size:inherit;letter-spacing:0;text-indent:-9999px;overflow:hidden;white-space:nowrap;
+ filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff)}
+.bw::selection{background:transparent}
+@media print{.bw{filter:none}}
+/* 2) the logo wordmark images: always the real colour wordmark (no black/white filter) */
+header.hd .wmk,:root[data-theme=dark] header.hd .wmk,:root:not([data-theme=light]) header.hd .wmk{filter:none!important}
+:root[data-theme=dark] header.hd .wmk{filter:drop-shadow(0 0 1.5px #fff)!important}
+.hero-lk .wmk,.hero .wmk{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 3px 10px #0008)!important}
+footer .wmk{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)!important}
+.lightbox .wmk{filter:none!important}
+
+/* 3) footer: compact and professional (one tidy block, one bottom line) */
+footer{padding:clamp(1.8rem,4vw,2.6rem) clamp(1rem,4vw,2rem) 1rem!important}
+footer .ft{grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:clamp(1.2rem,3vw,2.4rem)}
+footer .fb1 .lk{display:flex;align-items:center;gap:.9rem;width:auto;padding:0;background:none}
+footer .l3d{--lh:78px;margin:0}
+footer .nlogo{height:78px;width:auto}
+footer .wmk{width:clamp(150px,16vw,190px);margin:0}
+footer .ftag{margin:.8rem 0 0;max-width:34ch;font-size:.85rem;line-height:1.55}
+footer .ft h4{margin:0 0 .55rem;font-size:.7rem}
+footer .ft a{padding:.2rem 0;font-size:.88rem}
+footer .ft address{font-size:.88rem;line-height:1.55}
+footer .ft address p{margin:0 0 .45rem}
+footer address a[href^="https://www.hiriketiyo.com"]{display:none}
+footer .ft .fcta{margin-top:.5rem;padding:.55rem 1.1rem;font-size:.68rem;display:inline-block;align-self:start}
+footer .fbar{max-width:1180px;margin:1.6rem auto 0;padding-top:.9rem;border-top:1px solid #ffffff1f;
+ display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.4rem;font-size:.76rem;color:#9bb9b6}
+footer .fbar>span:first-child{order:1;margin-right:auto}
+footer .fbar .fpol{order:2}
+footer .fbar .fcredit{order:3;opacity:.85}
+footer .fbar>a[href="#home"]{order:4;padding:.2rem .75rem;border:1px solid #ffffff33;border-radius:999px;color:#cfe4e1;font-size:.72rem}
+footer .fbar>a[href="#home"]:hover{background:#ffffff14;color:#fff}
+footer .fcredit a:nth-of-type(1){display:none}
+footer .fcredit b{color:#d3e6e3;font-weight:600}
+footer .fcredit a{color:#7fd6d8}
+footer .fpol a{color:#b9d2cf}
+@media(max-width:900px){footer .ft{grid-template-columns:1fr 1fr}footer .fb1{grid-column:1/-1}}
+@media(max-width:560px){footer .ft{grid-template-columns:1fr 1fr;gap:1.2rem 1rem}footer .fbar{flex-direction:column;align-items:flex-start}footer .fbar>span:first-child{margin-right:0}footer .nlogo{height:64px}footer .l3d{--lh:64px}}
