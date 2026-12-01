@@ -87,7 +87,7 @@ if(!PREVIEW){
 }
 try{const c=JSON.parse(localStorage.getItem("hk_img")||"[]");applyImages(c);applyLogos(c)}catch(e){}
 sb.from("site_images").select("slot,url,alt,focal_x,focal_y,updated_at").not("url","is",null).then(({data})=>{
-  if(data){applyImages(data);applyLogos(data);window.__hkPaintImgs&&window.__hkPaintImgs();try{localStorage.setItem("hk_img",JSON.stringify(data))}catch(e){}}});
+  if(data){applyImages(data);applyLogos(data);dispatchEvent(new CustomEvent("hk-images",{detail:data}));window.__hkPaintImgs&&window.__hkPaintImgs();try{localStorage.setItem("hk_img",JSON.stringify(data))}catch(e){}}});
 
 
 /* ---- preview bridge (only active inside the admin preview frame) ---- */

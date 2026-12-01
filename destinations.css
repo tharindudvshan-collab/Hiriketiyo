@@ -162,3 +162,13 @@
 @media(min-width:900px){.dx-scroll{display:block}}
 @media(max-width:560px){.dx-stats .dx-w{grid-template-columns:1fr 1fr}.dx-stats div:nth-child(3){border-left:0;padding-left:0}.dx-hero-in{padding-bottom:11rem}.dx-stats div{padding-block:.7rem}}
 @media(prefers-reduced-motion:reduce){#destinations *,#destinations *::before,#destinations *::after{animation:none!important;transition:none!important}.dx-rv{opacity:1;transform:none}}
+
+/* photos managed in Admin Studio: an optional picture stays hidden until one is uploaded */
+#destinations .dx-opt:not([src]){display:none}
+#destinations .dx-gem .dx-gimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;transition:opacity .6s var(--ease),transform 1.4s var(--ease)}
+#destinations .dx-gem:hover .dx-gimg{transform:scale(1.05)}
+#destinations .dx-gem.open .dx-gimg{opacity:.78}
+#destinations .dx-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1.1rem 0 0}
+#destinations .dx-gal:not(:has(img[src])){display:none}
+#destinations .dx-gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;cursor:zoom-in;transition:transform .4s var(--ease),opacity .3s}
+#destinations .dx-gal img:hover{transform:translateY(-2px)}

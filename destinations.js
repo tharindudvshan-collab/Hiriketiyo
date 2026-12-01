@@ -29,7 +29,21 @@ const km=(a,b)=>{const R=Math.PI/180,dl=(b[1]-a[1])*R,dn=(b[0]-a[0])*R,x=Math.si
 const match=p=>(S.r==='All'||p.r===S.r)&&(!S.t||p.t.includes(S.t))&&(!S.q||[p.n,p.r,p.l,p.x,...p.t,...(p.h||[])].join(' ').toLowerCase().includes(S.q.toLowerCase()));
 const ic=(k,w)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${TH[k][2].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
 const go=id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
-const img=p=>`<img src="${p.dimg||'assets/destinations/'+p.id+'.webp'}" alt="${esc(p.n)}, Sri Lanka" loading="lazy" decoding="async" style="object-position:${p.p}" onerror="this.onerror=null;this.src='${p.img}'">`;
+const img=p=>`<img data-slot="dx-${p.id}" src="${p.dimg||'assets/destinations/'+p.id+'.webp'}" alt="${esc(p.n)}, Sri Lanka" loading="lazy" decoding="async" style="object-position:${p.p}" onerror="this.onerror=null;this.src='${p.img}'">`;
+
+/* Photos from Admin Studio > Photos. Slots: dx-hero, dx-<id> (card + guide cover), dx-<id>-2..4 (guide gallery), dx-g-<id> (hidden gem).
+   Anything not uploaded keeps its default picture. data.js announces the saved photos with the "hk-images" event. */
+const IM={};
+const loadIM=rows=>(rows||[]).forEach(r=>{if(r&&r.url&&/^dx-/.test(r.slot))IM[r.slot]=r});
+try{loadIM(JSON.parse(localStorage.getItem('hk_img')||'[]'))}catch(e){}
+function paint(){
+  root.querySelectorAll('img[data-slot]').forEach(el=>{const r=IM[el.dataset.slot];if(!r)return;
+    const u=r.url+'?v='+encodeURIComponent(r.updated_at||'');
+    if(el.getAttribute('src')!==u){el.removeAttribute('srcset');el.removeAttribute('sizes');el.onerror=null;el.src=u}
+    if(r.alt)el.alt=r.alt;
+    if(r.focal_x!=null&&(r.focal_x!==50||r.focal_y!==50))el.style.objectPosition=r.focal_x+'% '+r.focal_y+'%'});
+  window.__hkPaintImgs&&window.__hkPaintImgs()}
+addEventListener('hk-images',e=>{loadIM(e.detail);paint()});
 
 /* stats */
 $('#dx-stats').innerHTML=[[D.length,'Destinations'],[REG.length-1,'Regions'],[Object.keys(TH).length,'Experiences'],[G.length,'Hidden gems']].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
@@ -47,7 +61,7 @@ function render(){
   $('#dx-clear').hidden=!f;
   root.querySelectorAll('#dx-reg .dx-chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===S.r));
   root.querySelectorAll('#dx-eg .dx-ex').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));
-  syncMap();
+  paint();syncMap();
 }
 $('#dx-q').addEventListener('input',e=>{S.q=e.target.value.trim();render()});
 $('#dx-reg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){S.r=b.dataset.r;render()}});
@@ -57,7 +71,7 @@ $('#dx-grid').addEventListener('click',e=>{const b=e.target.closest('.dx-open');
 $('#dx-eg').innerHTML=Object.keys(TH).map((k,i)=>`<button class="dx-ex dx-rv" style="--d:${i*.07}s" type="button" data-t="${k}" aria-pressed="false"><em>${D.filter(d=>d.t.includes(k)).length} places</em>${ic(k)}<span><h3>${TH[k][0]}</h3><small>${TH[k][1]}</small></span></button>`).join('');
 $('#dx-eg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.t=S.t===b.dataset.t?'':b.dataset.t;render();if(S.t)go('dx-places')});
 /* hidden gems */
-$('#dx-gr').innerHTML=G.map((g,i)=>{const o=D.find(d=>d.id===g.near);return`<div class="dx-gem" style="--h:${g.h}44" data-id="${g.id}"><div class="seal"><button type="button" class="dx-gtap" style="position:absolute;inset:0;background:none;border:0" aria-expanded="false" aria-label="Uncover hidden gem ${i+1}, near ${esc(o.n)}"></button>${ic(g.t[0])}<small>Near ${esc(o.n)}</small><b>Tap to uncover</b></div><div class="rev"><small style="letter-spacing:.2em;text-transform:uppercase;font-size:.6rem;color:#cdbf98">${g.t.map(t=>TH[t][0]).join(' · ')}</small><h3>${esc(g.n)}</h3><p>${esc(g.x)}</p><button type="button" data-map="${g.id}">Find on map</button></div></div>`}).join('');
+$('#dx-gr').innerHTML=G.map((g,i)=>{const o=D.find(d=>d.id===g.near);return`<div class="dx-gem" style="--h:${g.h}44" data-id="${g.id}"><img class="dx-opt dx-gimg" data-slot="dx-g-${g.id}" alt="" loading="lazy" decoding="async"><div class="seal"><button type="button" class="dx-gtap" style="position:absolute;inset:0;background:none;border:0" aria-expanded="false" aria-label="Uncover hidden gem ${i+1}, near ${esc(o.n)}"></button>${ic(g.t[0])}<small>Near ${esc(o.n)}</small><b>Tap to uncover</b></div><div class="rev"><small style="letter-spacing:.2em;text-transform:uppercase;font-size:.6rem;color:#cdbf98">${g.t.map(t=>TH[t][0]).join(' · ')}</small><h3>${esc(g.n)}</h3><p>${esc(g.x)}</p><button type="button" data-map="${g.id}">Find on map</button></div></div>`}).join('');
 const toggle=(c,on)=>{c.classList.toggle('open',on);const b=$('.dx-gtap',c);b.setAttribute('aria-expanded',on)};
 $('#dx-gr').addEventListener('click',e=>{const m=e.target.closest('[data-map]');if(m){pick(m.dataset.map);go('dx-mapsec');return}const c=e.target.closest('.dx-gem');if(c&&!c.classList.contains('open'))toggle(c,true);else if(c&&e.target.closest('.rev')===null)toggle(c,false)});
 $('#dx-surprise').onclick=()=>{const gs=[...root.querySelectorAll('.dx-gem')];gs.forEach(c=>toggle(c,false));const c=gs[Math.floor(Math.random()*gs.length)];c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});setTimeout(()=>toggle(c,true),450)};
@@ -91,9 +105,9 @@ function syncMap(){svg.querySelectorAll('.dx-pin').forEach(g=>{const p=ALL.find(
 /* guide dialog */
 const dlg=$('#dx-dlg');
 function openGuide(id){const p=D.find(d=>d.id===id);if(!p)return;const d=km(H.ll,p.ll);
-  dlg.innerHTML=`<button class="dx-x" type="button" aria-label="Close guide" data-x>×</button><div class="dx-dg"><figure style="--tint:linear-gradient(${p.c},${p.c})">${img(p)}</figure><div class="dx-db"><p class="dx-eye">${p.r}</p><h3 id="dx-dt">${esc(p.n)}</h3><p>${esc(p.x)}</p><dl><div><dt>Best season</dt><dd>${p.s}</dd></div><div><dt>Vibe</dt><dd>${p.v}</dd></div><div><dt>From Hiriketiya</dt><dd>${d?'≈ '+d+' km straight-line':'You’re here'}</dd></div><div><dt>Great for</dt><dd>${p.t.map(t=>TH[t][0]).join(', ')}</dd></div></dl><ul>${p.h.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><button class="dx-btn" type="button" data-showmap="${p.id}">Show on map</button><a class="dx-btn fill" href="#plan" data-x>Plan this trip</a><p class="dx-note" style="margin-top:1rem">Seasons and conditions vary. Please confirm locally before you travel.</p></div></div>`;
-  dlg.showModal()}
-dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))dlg.close();const m=e.target.closest('[data-showmap]');if(m){dlg.close();pick(m.dataset.showmap);go('dx-mapsec')}});
+  dlg.innerHTML=`<button class="dx-x" type="button" aria-label="Close guide" data-x>×</button><div class="dx-dg"><figure style="--tint:linear-gradient(${p.c},${p.c})">${img(p)}</figure><div class="dx-db"><p class="dx-eye">${p.r}</p><h3 id="dx-dt">${esc(p.n)}</h3><p>${esc(p.x)}</p><div class="dx-gal" aria-label="More photos of ${esc(p.n)}">${[2,3,4].map(n=>`<img class="dx-opt" data-slot="dx-${p.id}-${n}" alt="${esc(p.n)}, photo ${n-1}" loading="lazy" decoding="async">`).join('')}</div><dl><div><dt>Best season</dt><dd>${p.s}</dd></div><div><dt>Vibe</dt><dd>${p.v}</dd></div><div><dt>From Hiriketiya</dt><dd>${d?'≈ '+d+' km straight-line':'You’re here'}</dd></div><div><dt>Great for</dt><dd>${p.t.map(t=>TH[t][0]).join(', ')}</dd></div></dl><ul>${p.h.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><button class="dx-btn" type="button" data-showmap="${p.id}">Show on map</button><a class="dx-btn fill" href="#plan" data-x>Plan this trip</a><p class="dx-note" style="margin-top:1rem">Seasons and conditions vary. Please confirm locally before you travel.</p></div></div>`;
+  paint();dlg.showModal()}
+dlg.addEventListener('click',e=>{const t=e.target.closest('.dx-gal img[src]');if(t){const m=dlg.querySelector('.dx-dg figure img');if(m){m.onerror=null;m.src=t.src;m.style.objectPosition=t.style.objectPosition||'50% 50%'}return}if(e.target===dlg||e.target.closest('[data-x]'))dlg.close();const m=e.target.closest('[data-showmap]');if(m){dlg.close();pick(m.dataset.showmap);go('dx-mapsec')}});
 /* generic scroll buttons, sticky subnav offset + scrollspy */
 root.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 const hd=document.querySelector('header.hd,header');const off=()=>root.style.setProperty('--dx-hd',(hd?hd.offsetHeight:64)+'px');off();addEventListener('resize',off);
@@ -111,5 +125,5 @@ if(!calm)addEventListener('scroll',()=>{if(tk||!root.classList.contains('on'))re
 const T0=document.title,md=document.querySelector('meta[name="description"]'),M0=md&&md.content;
 const seo=()=>{const on=location.hash==='#destinations';document.title=on?'Destinations in Sri Lanka: Hiriketiya, Mirissa, Tangalle, Galle, Ella & Arugam Bay | HIRIKETIYO':T0;if(md)md.content=on?'Explore Hiriketiya, Mirissa, Tangalle, Galle, Ella and Arugam Bay. Search by experience, uncover hidden gems and plan your Sri Lanka route on the interactive map.':M0};
 addEventListener('hashchange',seo);seo();
-render();pick('hiriketiya');
+render();paint();pick('hiriketiya');
 })();
