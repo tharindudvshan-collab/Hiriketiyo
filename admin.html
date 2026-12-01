@@ -152,6 +152,7 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--line);bord
 .sh-pi{display:flex;flex-direction:column;gap:6px;min-width:0}.sh-pi input[type=file]{font-size:.75rem;width:100%}.sh-pi button{padding:5px 8px;font-size:.8rem}
 .sh-pv{aspect-ratio:1;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;overflow:hidden;font-size:.76rem;color:var(--mut);background:var(--bg)}
 .sh-pv img{width:100%;height:100%;object-fit:cover;display:block}
+.sf-req{border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:0 0 18px}.sf-req h4{margin:0 0 4px}.sf-req .ap-top{margin:8px 0}.sp-rq{margin-left:8px;color:var(--gold);font-weight:650}.sp-rqrow{align-items:center;justify-content:space-between;margin:0 0 10px}
 .sh-cb{display:flex!important;align-items:center;gap:8px}.sh-cb input{width:auto}
 .sh-b .row{margin-top:12px;flex-wrap:wrap}
 .sh-top{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.sh-top button{flex:0 0 auto}
@@ -971,7 +972,7 @@ async function loadEnq(){   /* requests the website saved as plain enquiries bec
   try{const r=await sb.from("enquiries").select("*").eq("kind","booking_request").order("created_at",{ascending:false}).limit(200);ENQS=r.error?[]:(r.data||[]);ENQERR=r.error?r.error.message:""}catch(e){ENQS=[];ENQERR=String(e.message||e)}}
 async function loadBookings(){
   const r=await sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500);
-  await loadEnq();
+  await loadEnq();await loadSfSt();
   if(r.error){BKS=[];BKERR=r.error.message}else{BKS=r.data||[];BKERR=""}
   const ids=new Set([...BKS.map(b=>"b"+b.id),...ENQS.map(e=>"e"+e.id)]);
   if(bkSeen){const fresh=[...BKS.filter(b=>!bkSeen.has("b"+b.id)),...ENQS.filter(e=>!bkSeen.has("e"+e.id))];bkNotify(fresh)}
@@ -987,7 +988,7 @@ function bkNotify(fresh){const n=fresh.length;if(!n)return;
   try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(c.currentTime+.25)}catch(e){}}
 addEventListener("focus",()=>{document.title=BASE_TITLE});
 function buildBookings(){
-  const n=s=>BKS.filter(a=>a.status===s).length,nw=n("requested");
+  const SFR=ENQS.filter(isSf),n=s=>BKS.filter(a=>a.status===s).length,nw=n("requested")+SFR.filter(e=>sfStat(e)==="new").length;
   $("#booktab").textContent=nw?`Bookings (${nw})`:"Bookings";
   const F=$("#bkfilters");F.replaceChildren();
   [["requested","New"],["confirmed","Confirmed"],["declined","Declined"],["all","All"]].forEach(([k,l])=>{
@@ -996,11 +997,64 @@ function buildBookings(){
   const L=$("#bklist");L.replaceChildren();const rows=BKS.filter(a=>bkF==="all"||a.status===bkF);
   if(!rows.length)L.innerHTML='<p class="mut">No bookings here yet.</p>';
   rows.forEach(a=>L.append(bookCard(a)));
+  buildSfReq(L,SFR);
   if(BKERR){const p=document.createElement("p");p.className="st no";p.textContent="Could not load bookings: "+BKERR+". Run supabase-bookings.sql in Supabase and put your admin email in it.";L.prepend(p)}
   if(ENQERR){const p=document.createElement("p");p.className="st no";p.textContent="Could not read website requests (enquiries): "+ENQERR;L.append(p)}
-  if(ENQS.length){const h=document.createElement("h4");h.style.margin="18px 0 6px";h.textContent="Requests saved as enquiries ("+ENQS.length+")";
+  const OTH=ENQS.filter(e=>!isSf(e));updateSpBadges();
+  if(OTH.length){const h=document.createElement("h4");h.style.margin="18px 0 6px";h.textContent="Requests saved as enquiries ("+OTH.length+")";
     const n=document.createElement("p");n.className="mut";n.textContent="These came from the website but were NOT saved in the bookings table (the booking function failed). Contact these customers directly. Run supabase-bookings.sql so new ones arrive above.";
-    L.append(h,n);ENQS.forEach(e=>L.append(enqCard(e)))}}
+    L.append(h,n);OTH.forEach(e=>L.append(enqCard(e)))}}
+/* ---------------- SURF PARTNER REQUESTS: the customer picks one partner on the website; the request is filed under that partner ---------------- */
+const SF_ST={new:"New",confirmed:"Confirmed",declined:"Declined",done:"Completed",archived:"Archived"};
+let SFST={},sfPid="",sfS="new";
+const isSf=e=>{const p=e&&e.payload;return !!(p&&typeof p==="object"&&(p.kind==="surf_lesson"||p.partner_id))};
+const sfOf=e=>SFST[e.id]||{},sfStat=e=>sfOf(e).s||"new",sfKey=e=>e.payload.partner_id||e.payload.partner||"";
+async function loadSfSt(){try{const r=await sb.from("site_theme").select("value").eq("key","surf_req_status").maybeSingle();SFST=(r.data&&r.data.value&&r.data.value.map)||{}}catch(x){SFST={}}}
+const saveSfSt=()=>saveKey("surf_req_status",{map:SFST});
+function updateSpBadges(){try{const by={};ENQS.filter(isSf).forEach(e=>{const k=e.payload.partner_id;if(!k)return;const o=by[k]||(by[k]={n:0,t:0});o.t++;if(sfStat(e)==="new")o.n++});
+  $$(".sp-rq,.sp-rqt").forEach(el=>{const o=by[el.dataset.pid]||{n:0,t:0},tx=o.t?(o.n?o.n+" new · ":"")+o.t+" booking request"+(o.t>1?"s":""):"No booking requests yet";
+    el.textContent=el.classList.contains("sp-rq")?(o.t?tx:""):tx})}catch(x){}}
+function buildSfReq(L,SFR){
+  if(!SFR.length)return;
+  const sec=document.createElement("div");sec.className="sf-req";
+  const nm={};SFR.forEach(e=>{const k=sfKey(e);if(k&&!nm[k])nm[k]=e.payload.partner||k});
+  const keys=Object.keys(nm).sort((a,b)=>nm[a].localeCompare(nm[b]));if(sfPid&&!nm[sfPid])sfPid="";
+  const inP=e=>!sfPid||sfKey(e)===sfPid,cnt=s=>SFR.filter(e=>inP(e)&&(!s||sfStat(e)===s)).length;
+  sec.innerHTML=`<h4>Surf partner requests (${SFR.length})</h4><p class="mut">Each request is filed under the partner the customer chose. Pick a partner to see only theirs.</p>
+   <label>Partner<select class="sfp"><option value="">All partners (${SFR.length})</option>${keys.map(k=>{const t=SFR.filter(e=>sfKey(e)===k),w=t.filter(e=>sfStat(e)==="new").length;return `<option value="${esc(k)}"${k===sfPid?" selected":""}>${esc(nm[k])} (${w?w+" new / ":""}${t.length})</option>`}).join("")}</select></label>
+   <div class="ap-top sff" role="group" aria-label="Filter by status"></div><div class="sfl"></div>`;
+  $(".sfp",sec).onchange=e=>{sfPid=e.target.value;buildBookings()};
+  const F=$(".sff",sec);[["new","New"],["confirmed","Confirmed"],["declined","Declined"],["done","Completed"],["all","All"]].forEach(([k,l])=>{
+    const b=document.createElement("button");b.type="button";b.className="ghost";b.setAttribute("aria-pressed",String(sfS===k));b.textContent=`${l} (${k==="all"?cnt():cnt(k)})`;b.onclick=()=>{sfS=k;buildBookings()};F.append(b)});
+  const rows=SFR.filter(e=>inP(e)&&(sfS==="all"||sfStat(e)===sfS));
+  const Lx=$(".sfl",sec);if(!rows.length)Lx.innerHTML='<p class="mut">No requests here.</p>';rows.forEach(e=>Lx.append(sfCard(e)));
+  L.prepend(sec)}
+function sfCard(e){
+  const p=e.payload,s=sfStat(e),o=sfOf(e),d=document.createElement("details");d.className="grp";const ok="s"+e.id;d.open=openB.has(ok);d.ontoggle=()=>d.open?openB.add(ok):openB.delete(ok);
+  const fd=v=>v?new Date(v+"T00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"";
+  const when=e.created_at?new Date(e.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+  let wn=String(p.whatsapp||"").replace(/\D/g,"");if(wn.startsWith("0"))wn="94"+wn.slice(1);
+  const ref=p.ref||("#"+String(e.id).slice(-6)),cat=(SP_CAT.find(c=>c[0]===p.category)||[])[1]||p.category_label||"",plan=[fd(p.date),p.time].filter(Boolean).join(" at ");
+  const cls=s==="new"?"pending":s==="confirmed"||s==="done"?"approved":s==="declined"?"rejected":"";
+  const row=(k,v)=>v!==""&&v!=null?`<dt>${k}</dt><dd>${v}</dd>`:"";
+  d.innerHTML=`<summary><span><span class="ap-st ${cls}">${esc(SF_ST[s])}</span>${esc(ref)} · ${esc(p.partner||"Partner")}${cat?" · "+esc(cat):""}</span><small>${esc(p.name||"")} · ${esc(when)}</small></summary><div class="ap-b">
+   <dl>${row("Reference","<b>"+esc(ref)+"</b>")}${row("Partner",esc(p.partner||""))}${row("Category",esc(cat))}${row("Package",esc(p.package||""))}${row("When",esc(plan))}${row("Guests",esc(p.guests||""))}${row("Skill level",esc(p.level||""))}
+   ${row("Estimate",+p.estimate>0?esc((p.currency||"LKR")+" "+(+p.estimate).toLocaleString("en-LK")):"")}${row("Customer",esc(p.name||""))}${row("Email",e.email?`<a href="mailto:${esc(e.email)}">${esc(e.email)}</a>`:"")}
+   ${row("WhatsApp",p.whatsapp?`${esc(p.whatsapp)}${wn?` · <a href="https://wa.me/${wn}?text=${encodeURIComponent("Hello "+String(p.name||"").split(" ")[0]+", this is HIRIKETIYO about your request "+ref+" with "+(p.partner||"our partner")+".")}" target="_blank" rel="noopener">Message</a>`:""}`:"")}
+   ${row("Customer notes",esc(p.notes||""))}${row("Received",esc(when))}</dl>
+   <label>Status<select class="f-st">${Object.entries(SF_ST).map(([k,l])=>`<option value="${k}"${k===s?" selected":""}>${l}</option>`).join("")}</select></label>
+   <label>Private note, also added to the email (optional)<textarea class="f-n" maxlength="1000" placeholder="Arrival time, how to pay, or the reason for declining...">${esc(o.n||"")}</textarea></label>
+   <div class="row"><button type="button" class="f-ok">Confirm and email customer</button><button type="button" class="ghost f-no">Decline and email customer</button><button type="button" class="ghost f-sv">Save status</button><span class="st"></span></div></div>`;
+  const st=$(".st",d),first=String(p.name||"").split(" ")[0]||"there",place=p.partner||"your request";
+  const put=async(ns,msg)=>{st.textContent="Saving...";st.className="st";SFST[e.id]={s:ns,n:$(".f-n",d).value.trim(),t:new Date().toISOString()};
+    const r=await saveSfSt();if(r.error){st.textContent="Not saved: "+r.error.message;st.className="st no";return false}toast(msg||"Request saved.","ok");buildBookings();return true};
+  const mail=(okk)=>{if(!e.email)return;const nt=$(".f-n",d).value.trim();
+    const body=`Hello ${first},\n\n`+(okk?`Good news! Your request ${ref} with ${place}${plan?" ("+plan+")":""} is confirmed.`:`Thank you for your request ${ref} with ${place}${plan?" ("+plan+")":""}. Unfortunately it is not available then. Please contact us and we will help you find another time or partner.`)+(nt?`\n\n${nt}`:"")+`\n\nHIRIKETIYO`;
+    location.href="mailto:"+encodeURIComponent(e.email)+"?subject="+encodeURIComponent((okk?"Your booking is confirmed: ":"About your request: ")+place+" ("+ref+")")+"&body="+encodeURIComponent(body)};
+  $(".f-sv",d).onclick=()=>put($(".f-st",d).value);
+  $(".f-ok",d).onclick=async()=>{if(await put("confirmed","Marked as confirmed. Your mail app opens with the message."))setTimeout(()=>mail(true),300)};
+  $(".f-no",d).onclick=async()=>{if(!confirm("Decline this request and email the customer?"))return;if(await put("declined","Marked as declined. Your mail app opens with the message."))setTimeout(()=>mail(false),300)};
+  return d}
 function enqCard(e){
   const p=(e.payload&&typeof e.payload==="object")?e.payload:{},d=document.createElement("details");d.className="grp";
   const when=e.created_at?new Date(e.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
@@ -1119,6 +1173,7 @@ function prodCard(p){
   const mv=async dir=>{const i=SHOP.items.indexOf(p),j=i+dir;if(j<0||j>=SHOP.items.length)return;
     [SHOP.items[i],SHOP.items[j]]=[SHOP.items[j],SHOP.items[i]];openS.add(p.id);
     const r=await saveShop();if(r.error)toast("Could not save the order: "+r.error.message,"no");buildShop();$("#reload").click()};
+  $(".sp-rqgo",d).onclick=()=>{sfPid=p.id;sfS="all";openTab("book");buildBookings();const x=$(".sf-req");if(x)x.scrollIntoView({block:"start"})};
   $(".up",d).onclick=()=>mv(-1);$(".dn",d).onclick=()=>mv(1);
   $(".rm",d).onclick=async()=>{if(!confirm(p._new?"Discard this new product?":"Delete this product from the shop?"))return;
     SHOP.items=SHOP.items.filter(x=>x!==p);
@@ -1157,7 +1212,7 @@ async function loadSP(){
 function buildSP(){
   const L=$("#splist");L.replaceChildren();$("#spcount").textContent=SPD.items.filter(x=>!x._new).length+" saved";
   if(!SPD.items.length)L.innerHTML='<p class="mut">No surf partners yet. Press <b>+ Add surf partner</b>.</p>';
-  SPD.items.forEach(p=>L.append(spCard(p)))}
+  SPD.items.forEach(p=>L.append(spCard(p)));updateSpBadges()}
 $("#spadd").onclick=()=>{if(!SPD.items.some(x=>x._new))SPD.items.push({id:uid(),title:"",show:true,status:"open",cur:"LKR",packages:[],reviews:[],imgs:[],levels:[],types:[],cats:["lessons"],booking:{pay:[]},_new:true});buildSP();const d=$("#splist details:last-child");if(d){d.open=true;d.scrollIntoView({block:"center"})}};
 const spl=a=>(Array.isArray(a)?a:String(a||"").split(/\r?\n/)).join("\n");
 const spSel=(v,a)=>a.map(([k,l])=>`<option value="${k}"${k===v?" selected":""}>${esc(l)}</option>`).join("");
@@ -1181,7 +1236,8 @@ function rvRow(r){r=r||{};const d=document.createElement("div");d.className="box
 function spCard(p){
   const b=p.booking||{},d=document.createElement("details");d.className="grp";d.open=openSP.has(p.id)||!!p._new;d.ontoggle=()=>d.open?openSP.add(p.id):openSP.delete(p.id);
   const urls=(p.imgs||[]).slice(0,5);while(urls.length<5)urls.push(null);const stage=Array(5).fill(null);let logo=p.logo||null,logoStage=null;
-  d.innerHTML=`<summary><span>${esc(p.title||"New surf partner (not saved yet)")}</span><small>${p.show===false?"Hidden · ":""}${p.feat?"Featured · ":""}${(p.packages||[]).length} pkg · ${(p.reviews||[]).length} rev</small></summary><div class="sh-b">
+  d.innerHTML=`<summary><span>${esc(p.title||"New surf partner (not saved yet)")}</span><small>${p.show===false?"Hidden · ":""}${p.feat?"Featured · ":""}${(p.packages||[]).length} pkg · ${(p.reviews||[]).length} rev<span class="sp-rq" data-pid="${esc(p.id)}"></span></small></summary><div class="sh-b">
+  <div class="row sp-rqrow"><span class="sp-rqt" data-pid="${esc(p.id)}"></span><button type="button" class="ghost sp-rqgo">View booking requests</button></div>
   <h2 class="sec">Basics</h2>
   ${spIn("f-t","Partner or school name",p.title,"e.g. Blue Bay Surf School")}${spIn("f-tag","Short tagline",p.tag,"One line shown on the card")}
   <div class="sh-two"><label>Booking status<select class="f-st">${spSel(p.status||"open",SP_ST)}</select></label>${spIn("f-bd","Badge (optional)",p.badge,"e.g. Local family run")}</div>

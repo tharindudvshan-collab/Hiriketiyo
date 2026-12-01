@@ -76,17 +76,17 @@ const emptyBox=app.querySelector('.sf-empty');
 
 const fp=p=>(f.cat?p.pk.filter(k=>catOf(p,k)===f.cat):p.pk).map(k=>k.price).filter(v=>v>0).reduce((a,v)=>a?Math.min(a,v):v,0);
 function card(p){
-  const st=STATUS[p.status],pks=f.cat?p.pk.filter(k=>catOf(p,k)===f.cat):p.pk,cheap=pks.filter(k=>k.price>0).sort((a,b)=>a.price-b.price).slice(0,2),fromP=fp(p);
+  const st=STATUS[p.status],fromP=fp(p);
+  const all=(f.cat?[]:p.cats.map(c=>CATS[c].label)).concat(f.cat&&!CATS[f.cat].lvl?[]:p.lv,p.ty),tg=all.slice(0,3),more=all.length-tg.length;
+  const off=p.status==='closed'||p.status==='full';
   return `<article class="sf-card${p.feat?' feat':''}" data-id="${esc(p.id)}"><div class="sf-ph">${p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:WAVE}`+
    `${p.feat?'<span class="sf-fl">Featured</span>':''}${p.badge?`<span class="sf-bd">${esc(p.badge)}</span>`:''}</div>`+
    `<div class="sf-bo"><header class="sf-hd">${p.logo?`<img class="sf-lg" src="${esc(p.logo)}" alt="" loading="lazy">`:''}<div><h3>${esc(p.name)}</h3>`+
-   `<p class="sf-lc">${p.loc?PIN+esc(p.loc):''}<span class="sf-s ${st[1]}">${st[0]}</span></p></div></header>`+
-   (p.rating?`<p class="sf-rt">${stars(p.rating)}<b>${p.rating.toFixed(1)}</b>${p.rcount?`<span>(${p.rcount} review${p.rcount>1?'s':''})</span>`:''}</p>`:'<p class="sf-rt mut">No reviews yet</p>')+
-   (p.tag?`<p class="sf-tg">${esc(p.tag)}</p>`:'')+
-   `<ul class="sf-tags">${f.cat?'':p.cats.map(c=>`<li class="sf-cat">${esc(CATS[c].label)}</li>`).join('')}${(f.cat&&!CATS[f.cat].lvl?[]:p.lv).concat(p.ty).map(t=>`<li>${esc(t)}</li>`).join('')}${p.langs?`<li>${esc(p.langs)}</li>`:''}</ul>`+
-   (cheap.length?`<ul class="sf-pk">${cheap.map(k=>`<li><span>${esc(k.n)}${k.dur?` <small>${esc(k.dur)}</small>`:''}</span><b>${money(k.price,p.cur)}</b></li>`).join('')}</ul>`:'')+
+   `<p class="sf-lc">${p.loc?PIN+esc(p.loc):''}</p></div></header>`+
+   `<p class="sf-rt${p.rating?'':' mut'}">${p.rating?`${stars(p.rating)}<b>${p.rating.toFixed(1)}</b>${p.rcount?`<span>(${p.rcount})</span>`:''}`:'No reviews yet'}<span class="sf-s ${st[1]}">${st[0]}</span></p>`+
+   (tg.length?`<ul class="sf-tags">${tg.map(t=>`<li>${esc(t)}</li>`).join('')}${more>0?`<li>+${more}</li>`:''}</ul>`:'')+
    `<footer class="sf-ft"><p class="sf-from">${fromP?`<small>From</small> <b>${money(fromP,p.cur)}</b>`:'<small>Price on request</small>'}</p>`+
-   `<span><button type="button" class="btn" data-view="${esc(p.id)}">View details</button> <button type="button" class="btn fill" data-book="${esc(p.id)}"${p.status==='closed'||p.status==='full'?' disabled':''}>Book now</button></span></footer></div></article>`;
+   `<span><button type="button" class="btn" data-view="${esc(p.id)}">Details</button> <button type="button" class="btn fill" data-book="${esc(p.id)}"${off?' disabled':''}>${off?'Unavailable':'Book'}</button></span></footer></div></article>`;
 }
 function view(){
   const k=f.q.trim().toLowerCase();
@@ -173,7 +173,7 @@ function panel(p){
   const info=[['How booking works',p.how],['Lesson hours',p.hours],['Book ahead',p.notice],['Deposit',p.deposit],['Cancellation',p.cancel]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('');
   const pay=p.pay.length||p.paynote?`<div><dt>Payment</dt><dd>${esc(p.pay.join(', '))}${p.paynote?(p.pay.length?'. ':'')+esc(p.paynote):''}</dd></div>`:'';
   return (info||pay?`<dl class="sf-facts one">${info}${pay}</dl>`:'')+
-   `<form class="sf-form" id="sf-bk" novalidate><h4>Request a booking</h4><p class="mut">This is a request. The partner confirms availability first, and you pay as agreed with them.</p><div class="sf-g2">`+
+   `<form class="sf-form" id="sf-bk" novalidate><p class="sf-to"><small>Your request goes to</small><b>${esc(p.name)}</b>${p.loc?`<span>${esc(p.loc)}</span>`:''}</p><h4>Request a booking</h4><p class="mut">This is a request. The partner confirms availability first, and you pay as agreed with them.</p><div class="sf-g2">`+
    (p.pk.length?`<label>Package<select name="pk">${pkv(p).map(x=>`<option value="${esc(x.id)}"${x.id===pick?' selected':''}>${esc(x.n)}${x.price>0?' \u2013 '+money(x.price,p.cur)+' '+UNIT[x.unit]:''}</option>`).join('')}</select></label>`:'')+
    `<label>${CATS[bc(p)].date}<input type="date" name="date" min="${today}" required></label>`+
    (p.slots.length?`<label>Time<select name="time">${p.slots.map(s=>`<option>${esc(s)}</option>`).join('')}</select></label>`:'<label>Preferred time<input type="text" name="time" maxlength="40" placeholder="e.g. Morning"></label>')+
@@ -203,13 +203,14 @@ function wireBook(){
     if(f2.whatsapp.value.replace(/\D/g,'').length<7)return bad('Enter a WhatsApp number with the country code.');
     if(!/^\S+@\S+\.\S+$/.test(f2.email.value.trim()))return bad('Enter a valid email address.');
     const {k,g,total}=get();
-    const pay={kind:'surf_lesson',category:bc(p),partner_id:p.id,partner:p.name,package_id:k?k.id:'',package:k?k.n:'',date:f2.date.value,time:f2.time.value,guests:g,level:f2.level.value,
+    const ref='SF-'+Date.now().toString(36).slice(-5).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+    const pay={kind:'surf_lesson',ref,category:bc(p),category_label:CATS[bc(p)].label,partner_id:p.id,partner:p.name,package_id:k?k.id:'',package:k?k.n:'',date:f2.date.value,time:f2.time.value,guests:g,level:f2.level.value,
       estimate:total,currency:p.cur,name:f2.name.value.trim(),email:f2.email.value.trim(),whatsapp:f2.whatsapp.value.trim(),notes:f2.notes.value.trim(),status:'pending_provider_confirmation'};
     b.disabled=true;const sb=window.hkSb;let error=sb?null:{message:'not connected'};
     if(sb)({error}=await sb.rpc('submit_enquiry',{p_kind:'booking_request',p_email:pay.email,p_payload:pay}));
     b.disabled=false;
     if(error){bad('We could not send your request online. Use the WhatsApp button to send the same details.');return}
-    dlg.querySelector('.sf-pn').innerHTML=`<div class="sf-done"><h4>Request sent</h4><p><b>Status:</b> Pending provider confirmation</p><p>Thank you, ${esc(pay.name.split(' ')[0])}. Your request for <b>${esc(p.name)}</b> on ${esc(pay.date)} for ${g} guest${g>1?'s':''} was received. It is <b>not confirmed yet</b>.</p>`+
+    dlg.querySelector('.sf-pn').innerHTML=`<div class="sf-done"><h4>Request sent</h4><p><b>Reference:</b> ${esc(ref)}</p><p><b>Status:</b> Pending provider confirmation</p><p>Thank you, ${esc(pay.name.split(' ')[0])}. Your request for <b>${esc(p.name)}</b> on ${esc(pay.date)} for ${g} guest${g>1?'s':''} was received. It is <b>not confirmed yet</b>.</p>`+
       `<ol class="sf-flow"><li class="done">Request received by HIRIKETIYO</li><li>The partner checks availability</li><li>You get a confirmation or another time by email or WhatsApp</li></ol><p><button type="button" class="btn" data-close>Close</button></p></div>`});
 }
 dlg.addEventListener('click',e=>{
