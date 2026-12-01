@@ -2,7 +2,7 @@ const bd=document.getElementById('birds');[[120,26,0,1],[180,24,-6,.8],[90,30,-1
 addEventListener('scroll',()=>document.querySelector('header').classList.toggle('sm',scrollY>60),{passive:true});
 const P=['home','discover','surf','trip','stay','transport','shop','services','do','surfpartners'];
 // Menu names that open a page and then jump to a section: name -> [page, section id, menu item to highlight]
-const AL={do:['do','do','surf'],surfpartners:['surfpartners','sf-top','surf'],partner:['trip','partner','surf'],plan:['trip','tp','plan']};
+const AL={do:['do','do','surf'],surfpartners:['surfpartners','sf-top','surf'],partner:['trip','partner','surf'],plan:['trip','tp','plan'],'surf-lessons':['surfpartners','sf-top','surf'],'surf-rentals':['surfpartners','sf-top','surf'],'boat-trips':['surfpartners','sf-top','surf']};
 function tog(){const n=document.getElementById('mob');const o=n.classList.toggle('open');document.querySelector('.menu').setAttribute('aria-expanded',o)}
 function route(){let k=location.hash.slice(1)||'home';const al=AL[k];let h=al?al[0]:k;if(!P.includes(h)){h='home';k='home'}const cur=al?al[2]:h;
 document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===h));

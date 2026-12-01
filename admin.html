@@ -1143,7 +1143,8 @@ function buildPay(){
     PAY=v;st.textContent="Saved. The Shopping page now shows these options.";st.className="st ok";$("#reload").click()}}
 /* ---------------- SURF PARTNERS (saved in site_theme, key "surfpartners") ---------------- */
 const SP_LV=["Beginner","Intermediate","Advanced","Kids","Women only","Groups"];
-const SP_TY=["Group lesson","Private lesson","Semi-private","Coaching","Board rental","Camp / multi-day"];
+const SP_TY=["Group lesson","Private lesson","Semi-private","Coaching","Board rental","Camp / multi-day","Boat trip","Fishing trip","Snorkelling","Coast cruise"];
+const SP_CAT=[["lessons","Surf Lessons"],["rentals","Surfboard Rentals"],["boat","Boat Trips & Adventures"]];
 const SP_PAY=["Cash on the day","Bank transfer","Card or online (when available)","Pay after confirmation"];
 const SP_ST=[["open","Open for bookings"],["limited","Limited spots"],["full","Fully booked"],["closed","Closed for the season"]];
 const SP_UNIT=[["person","per person"],["group","per group"],["session","per session"],["day","per day"],["hour","per hour"]];
@@ -1157,7 +1158,7 @@ function buildSP(){
   const L=$("#splist");L.replaceChildren();$("#spcount").textContent=SPD.items.filter(x=>!x._new).length+" saved";
   if(!SPD.items.length)L.innerHTML='<p class="mut">No surf partners yet. Press <b>+ Add surf partner</b>.</p>';
   SPD.items.forEach(p=>L.append(spCard(p)))}
-$("#spadd").onclick=()=>{if(!SPD.items.some(x=>x._new))SPD.items.push({id:uid(),title:"",show:true,status:"open",cur:"LKR",packages:[],reviews:[],imgs:[],levels:[],types:[],booking:{pay:[]},_new:true});buildSP();const d=$("#splist details:last-child");if(d){d.open=true;d.scrollIntoView({block:"center"})}};
+$("#spadd").onclick=()=>{if(!SPD.items.some(x=>x._new))SPD.items.push({id:uid(),title:"",show:true,status:"open",cur:"LKR",packages:[],reviews:[],imgs:[],levels:[],types:[],cats:["lessons"],booking:{pay:[]},_new:true});buildSP();const d=$("#splist details:last-child");if(d){d.open=true;d.scrollIntoView({block:"center"})}};
 const spl=a=>(Array.isArray(a)?a:String(a||"").split(/\r?\n/)).join("\n");
 const spSel=(v,a)=>a.map(([k,l])=>`<option value="${k}"${k===v?" selected":""}>${esc(l)}</option>`).join("");
 const spChk=(cls,all,on)=>all.map(x=>`<label class="sh-cb"><input type="checkbox" class="${cls}" value="${esc(x)}"${(on||[]).includes(x)?" checked":""}> ${esc(x)}</label>`).join("");
@@ -1165,6 +1166,7 @@ const spTx=(c,l,v,ph,max)=>`<label>${l}<textarea class="${c}" maxlength="${max||
 const spIn=(c,l,v,ph,t)=>`<label>${l}<input type="${t||"text"}" class="${c}" maxlength="200" value="${esc(v==null?"":v)}" placeholder="${esc(ph||"")}"></label>`;
 function pkRow(k){k=k||{};const d=document.createElement("div");d.className="box sp-sub";d.dataset.id=k.id||uid();
   d.innerHTML=`<div class="sh-two">${spIn("k-n","Package name",k.name,"e.g. 2-hour beginner group lesson")}<label>Lesson type<select class="k-t"><option value=""></option>${SP_TY.map(x=>`<option${x===k.type?" selected":""}>${x}</option>`).join("")}</select></label></div>
+  <label>Category (which Explore Services category this package belongs to)<select class="k-c"><option value="">Same as the partner's first category</option>${SP_CAT.map(([v,l])=>`<option value="${v}"${v===k.cat?" selected":""}>${esc(l)}</option>`).join("")}</select></label>
   <div class="sh-two"><label>Skill level<select class="k-l"><option value=""></option>${SP_LV.map(x=>`<option${x===k.level?" selected":""}>${x}</option>`).join("")}</select></label>${spIn("k-d","Duration",k.duration,"e.g. 2 hours")}</div>
   <div class="sh-two"><label>Price<input type="number" class="k-p" min="0" step="0.01" value="${k.price||""}" placeholder="e.g. 6500"></label><label>Price is<select class="k-u">${spSel(k.unit||"person",SP_UNIT)}</select></label></div>
   ${spIn("k-g","Group size",k.group,"e.g. up to 6 guests")}${spTx("k-s","Description",k.desc,"What happens in this package",600)}${spTx("k-i","What is included (one per line)",spl(k.inc),"Board\nRash vest\nPhotos",600)}
@@ -1188,7 +1190,8 @@ function spCard(p){
   <h2 class="sec">About</h2>${spTx("f-d","Description",p.desc,"Who you are, your teaching style, your story",3000)}
   <div class="sh-two">${spIn("f-y","Experience",p.years,"e.g. 12 years teaching")}${spIn("f-lg","Languages",p.langs,"e.g. English, Sinhala, German")}</div>
   ${spIn("f-ce","Certifications",p.certs,"e.g. ISA Level 1, First Aid")}${spTx("f-tm","Instructors / team",p.team,"Names and short bios",800)}${spTx("f-sf","Safety information",p.safety,"Lifeguards, rip-current briefing, insurance...",800)}
-  <h2 class="sec">Lessons</h2><label>Skill levels taught</label>${spChk("f-lv",SP_LV,p.levels)}<label>Lesson types</label>${spChk("f-ty",SP_TY,p.types)}
+  <h2 class="sec">Category</h2><p class="mut">Choose where this partner appears on the Surf Partners page and under Explore Services. Tick more than one if they offer more than one service.</p>${SP_CAT.map(([v,l])=>`<label class="sh-cb"><input type="checkbox" class="f-cat" value="${v}"${(p.cats&&p.cats.length?p.cats:["lessons"]).includes(v)?" checked":""}> ${esc(l)}</label>`).join("")}
+  <h2 class="sec">Lessons, rentals and trips</h2><label>Skill levels taught (surf lessons only)</label>${spChk("f-lv",SP_LV,p.levels)}<label>Lesson types</label>${spChk("f-ty",SP_TY,p.types)}
   <div class="sh-two">${spIn("f-gm","Maximum group size",p.gmax,"e.g. 8")}${spIn("f-ma","Minimum age",p.minage,"e.g. 6")}</div>
   ${spTx("f-eq","Equipment provided (one per line)",spl(p.equip),"Soft-top board\nRash vest\nLeash")}${spTx("f-in","Included (one per line)",spl(p.inc),"Theory briefing\nVideo review")}
   ${spTx("f-ex","Not included (one per line)",spl(p.exc),"Transport\nMeals")}${spTx("f-br","What to bring (one per line)",spl(p.bring),"Sunscreen\nTowel\nSwimwear")}
@@ -1219,7 +1222,8 @@ function spCard(p){
   drawLogo();drawImgs();
   const val=c=>$(c,d).value.trim(),lines=c=>val(c).split(/\r?\n/).map(x=>x.trim()).filter(Boolean),chk=c=>$$(c+":checked",d).map(x=>x.value);
   $(".save",d).onclick=async e=>{const bt=e.target;const title=val(".f-t");if(!title){msg("Enter the partner or school name.","no");return}
-    const pks=$$(".sp-pk .sp-sub",d).map(x=>({id:x.dataset.id,name:$(".k-n",x).value.trim(),type:$(".k-t",x).value,level:$(".k-l",x).value,duration:$(".k-d",x).value.trim(),price:Math.max(0,parseFloat($(".k-p",x).value)||0),
+    if(!chk(".f-cat").length){msg("Tick at least one category (Surf Lessons, Surfboard Rentals or Boat Trips & Adventures).","no");return}
+    const pks=$$(".sp-pk .sp-sub",d).map(x=>({id:x.dataset.id,name:$(".k-n",x).value.trim(),type:$(".k-t",x).value,cat:$(".k-c",x).value,level:$(".k-l",x).value,duration:$(".k-d",x).value.trim(),price:Math.max(0,parseFloat($(".k-p",x).value)||0),
       unit:$(".k-u",x).value,group:$(".k-g",x).value.trim(),desc:$(".k-s",x).value.trim(),inc:$(".k-i",x).value.split(/\r?\n/).map(z=>z.trim()).filter(Boolean)})).filter(k=>k.name);
     const rvs=$$(".sp-rv .sp-sub",d).map(x=>({name:$(".r-n",x).value.trim(),country:$(".r-c",x).value.trim(),rating:Math.min(5,Math.max(1,parseFloat($(".r-r",x).value)||5)),date:$(".r-d",x).value.trim(),text:$(".r-t",x).value.trim(),verified:$(".r-v",x).checked})).filter(r=>r.text);
     const wa=val(".b-wa").replace(/\D/g,"");if(wa&&wa.length<9){msg("WhatsApp number needs the country code (digits only), or leave it empty to use the site number.","no");return}
@@ -1228,7 +1232,7 @@ function spCard(p){
     try{const out=[];for(let k=0;k<5;k++){let u=urls[k];if(stage[k]){u=await putBlob(`surf-${p.id}-${Date.now()}-${k}`,stage[k].blob)}if(u)out.push(u)}
       let lu=logo;if(logoStage){lu=await putBlob(`surf-${p.id}-${Date.now()}-logo`,logoStage.blob)}
       Object.assign(p,{title,tag:val(".f-tag"),status:$(".f-st",d).value,badge:val(".f-bd"),loc:val(".f-loc"),map:mp,show:$(".f-v",d).checked,feat:$(".f-f",d).checked,desc:val(".f-d"),years:val(".f-y"),langs:val(".f-lg"),certs:val(".f-ce"),team:val(".f-tm"),safety:val(".f-sf"),
-        levels:chk(".f-lv"),types:chk(".f-ty"),gmax:val(".f-gm"),minage:val(".f-ma"),equip:lines(".f-eq"),inc:lines(".f-in"),exc:lines(".f-ex"),bring:lines(".f-br"),cur:$(".f-cu",d).value,packages:pks,
+        cats:chk(".f-cat"),levels:chk(".f-lv"),types:chk(".f-ty"),gmax:val(".f-gm"),minage:val(".f-ma"),equip:lines(".f-eq"),inc:lines(".f-in"),exc:lines(".f-ex"),bring:lines(".f-br"),cur:$(".f-cu",d).value,packages:pks,
         rating:Math.min(5,Math.max(0,parseFloat($(".f-ra",d).value)||0)),rcount:Math.max(0,parseInt($(".f-rc",d).value,10)||0),reviews:rvs,
         booking:{how:val(".b-how"),hours:val(".b-hr"),notice:val(".b-no"),slots:lines(".b-sl"),deposit:val(".b-dp"),cancel:val(".b-ca"),pay:chk(".b-pay"),paynote:val(".b-pn"),wa,phone:val(".b-ph"),email:val(".b-em")},imgs:out,logo:lu||""});
       delete p._new;const r=await saveSP();if(r.error)throw r.error;openSP.add(p.id);buildSP();toast("Surf partner saved. The live Surf Partners page now shows it.","ok");$("#reload").click()

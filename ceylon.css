@@ -364,3 +364,15 @@ footer.hf .hf-up svg{width:15px;height:15px}
 header.hd .l3d img.nlogo:not(.ex),header.hd .wmk{filter:none!important}
 header.hd .l3d img.nlogo.ex{filter:brightness(.45) saturate(.9)!important}
 .lightbox .l3d img.nlogo.ex{filter:brightness(.45) saturate(.9)!important}
+
+/* Surf Partners: category tabs (Surf Lessons / Surfboard Rentals / Boat Trips & Adventures) */
+.sf-cats{display:flex;gap:.6rem;margin:0 0 1.1rem;padding:0 0 .35rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sf-cats::-webkit-scrollbar{display:none}
+.sf-cats button{flex:0 0 auto;display:inline-flex;align-items:center;gap:.5rem;font:600 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:.7rem 1.15rem;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.sf-cats button small{font:600 .7rem var(--sans);letter-spacing:0;min-width:1.5em;padding:.1rem .45rem;border-radius:99px;background:rgba(8,127,131,.12);color:var(--teal)}
+.sf-cats button:hover{border-color:var(--teal);transform:translateY(-1px)}
+.sf-cats button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.sf-cats button[aria-pressed=true] small{background:rgba(255,255,255,.22);color:#fff}
+.sf-cats button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sf-tags li.sf-cat{background:rgba(8,127,131,.1);color:var(--teal);font-weight:600}
+@media(max-width:600px){.sf-cats button{padding:.6rem .95rem;font-size:.72rem}}
