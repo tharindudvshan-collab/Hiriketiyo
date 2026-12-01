@@ -1266,3 +1266,65 @@ dialog#sed .se-x{position:sticky;top:0;grid-column:2;grid-row:1;justify-self:end
 .dcat>.im .dn{position:absolute;left:10px;top:10px;z-index:1}
 /* the floating mandala should not sit on top of text on a phone */
 @media(max-width:700px){[class*="mandala"],[id*="mandala"]{opacity:.3}}
+
+
+/* ===== List Your Business page (#join) + partner form fee note ===== */
+#join .jn-w{max-width:min(100%,1240px);margin:0 auto;padding-inline:clamp(1.25rem,4vw,5rem)}
+#join .jn-sec{padding-block:clamp(3rem,7vw,5.5rem);background:var(--bg,transparent)}
+#join .jn-sec.alt{background:color-mix(in srgb,var(--teal,#087F83) 6%,var(--bg,#fbf8f0))}
+#join .jn-eye{margin:0 0 .6rem;font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal,#087F83)}
+#join h2{font:400 clamp(1.9rem,3.4vw,2.9rem)/1.15 var(--script,Georgia,serif);color:var(--ink);margin:0 0 1rem}
+#join .jn-lead{max-width:60ch;color:var(--mut);margin:0 0 2rem;font-size:1.02rem}
+#join .jn-grid{display:grid;gap:1.25rem;margin-top:2rem}
+#join .jn-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#join .jn-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#join .jn-card,#join .jn-tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;box-shadow:0 16px 34px -26px #04303d88;transition:transform .25s,box-shadow .25s}
+#join .jn-card:hover,#join .jn-tile:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px #04303d99}
+#join .jn-card h3,#join .jn-tile h3{font:400 1.55rem/1.2 var(--script,Georgia,serif);color:var(--ink);margin:0 0 .8rem}
+#join .jn-tile h3{font-size:1.3rem}
+#join .jn-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;color:var(--mut)}
+#join .jn-card li{padding-left:1.2rem;position:relative}
+#join .jn-card li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--teal,#087F83)}
+#join .jn-tile p{margin:0;color:var(--mut);font-size:.95rem;line-height:1.6}
+#join .jn-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--teal,#087F83);color:#fff;margin-bottom:1rem}
+#join .jn-ic svg{width:20px;height:20px}
+#join .jn-steps{list-style:none;counter-reset:s;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+#join .jn-steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:3.4rem 1.4rem 1.5rem}
+#join .jn-steps li::before{content:counter(s);position:absolute;left:1.4rem;top:1.1rem;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0aa3a7,#087F83);color:#fff;font-weight:600}
+#join .jn-steps b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:.3rem}
+#join .jn-steps span{color:var(--mut);font-size:.94rem;line-height:1.55}
+#join .jn-fee{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;background:linear-gradient(135deg,#04303d,#0b6e70);color:#fff;border-radius:24px;padding:clamp(1.6rem,4vw,3.2rem)}
+#join .jn-fee .jn-eye{color:#9fe0dd}
+#join .jn-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .6rem}
+#join .jn-cur{font-size:1.4rem;opacity:.85}
+#join .jn-price b{font:400 clamp(3.4rem,7vw,5.5rem)/1 var(--script,Georgia,serif)}
+#join .jn-once{font-size:.9rem;letter-spacing:.06em;opacity:.85;flex-basis:100%}
+#join .jn-fnote{margin:1rem 0 0;color:#ffffffdd;max-width:36ch}
+#join .jn-fee h3{font:400 1.5rem var(--script,Georgia,serif);margin:0 0 1rem;color:#fff}
+#join .jn-ck{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+#join .jn-ck li{display:flex;gap:.8rem;align-items:flex-start}
+#join .jn-ck svg{flex:none;width:26px;height:26px;padding:6px;border-radius:50%;background:var(--teal,#087F83);color:#fff;margin-top:.1rem}
+#join .jn-fee .jn-ck svg{background:#ffffff26}
+#join .jn-small{margin:1.3rem 0 0;padding-top:1.1rem;border-top:1px solid #ffffff33;font-size:.88rem;line-height:1.6;color:#ffffffdd}
+#join .jn-small a{color:#fff;text-decoration-color:#ffffff88}
+#join .jn-ck2{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2.5rem;margin-top:1.6rem;color:var(--txt)}
+#join .jn-narrow{max-width:860px}
+#join details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:.8rem;overflow:hidden}
+#join summary{cursor:pointer;list-style:none;padding:1.1rem 3rem 1.1rem 1.3rem;font-weight:600;color:var(--ink);position:relative}
+#join summary::-webkit-details-marker{display:none}
+#join summary::after{content:"+";position:absolute;right:1.3rem;top:50%;translate:0 -50%;font-size:1.4rem;color:var(--teal,#087F83);transition:rotate .2s}
+#join details[open] summary::after{rotate:45deg}
+#join details p{margin:0;padding:0 1.3rem 1.2rem;color:var(--mut);line-height:1.65}
+#join summary:focus-visible{outline:2px solid var(--teal,#087F83);outline-offset:-2px}
+#join .jn-cta{background:linear-gradient(135deg,#04303d,#0b6e70);color:#fff;padding-block:clamp(3rem,6vw,4.5rem)}
+#join .jn-cta-in{display:flex;justify-content:space-between;align-items:center;gap:2rem 3rem;flex-wrap:wrap}
+#join .jn-cta h2{color:#fff;margin:0 0 .4rem}#join .jn-cta p{margin:0;color:#ffffffdd}
+#join .jn-btns{display:flex;gap:.7rem;flex-wrap:wrap}
+#join .jn-cta .btn{border-color:#fff;color:#fff}#join .jn-cta .btn:hover{background:#ffffff26}#join .jn-cta .btn.fill{background:#fff;color:#04303d}
+footer .hf-nav a.hf-biz{font-weight:600}
+#partner form label.chk{grid-column:1/-1;display:flex;gap:.7rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:400;color:var(--mut);line-height:1.5}
+#partner form label.chk input{flex:none;width:20px;min-height:0;height:20px;margin-top:.1rem;padding:0;accent-color:var(--teal,#087F83)}
+#partner form label.chk a{color:var(--ink)}
+@media(max-width:1000px){#join .jn-g4,#join .jn-steps{grid-template-columns:repeat(2,minmax(0,1fr))}#join .jn-fee{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#join .jn-g3,#join .jn-g4,#join .jn-steps,#join .jn-ck2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#join .jn-card,#join .jn-tile,#join summary::after{transition:none}#join .jn-card:hover,#join .jn-tile:hover{transform:none}}
