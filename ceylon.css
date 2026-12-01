@@ -359,3 +359,8 @@ footer.hf .hf-up svg{width:15px;height:15px}
  footer.hf .hf-bot .hf-up{margin-top:.2rem}
 }
 @media(prefers-reduced-motion:reduce){footer.hf *{transition:none!important}}
+
+/* full-colour emblem: the old logo was a one-colour shape, so the header turned it black; keep the real colours now */
+header.hd .l3d img.nlogo:not(.ex),header.hd .wmk{filter:none!important}
+header.hd .l3d img.nlogo.ex{filter:brightness(.45) saturate(.9)!important}
+.lightbox .l3d img.nlogo.ex{filter:brightness(.45) saturate(.9)!important}
