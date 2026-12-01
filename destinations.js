@@ -52,6 +52,11 @@ const rot=$('#dx-rot');let ri=0;
 setInterval(()=>{if(!root.classList.contains('on')||document.hidden)return;rot.classList.add('out');setTimeout(()=>{ri=(ri+1)%D.length;rot.textContent=D[ri].n;rot.classList.remove('out')},500)},2800);
 /* region chips */
 $('#dx-reg').innerHTML=REG.map(r=>`<button class="dx-chip" type="button" data-r="${r}" aria-pressed="${r==='All'}">${r}</button>`).join('');
+/* experience filter chips (replace the old big "Explore by experience" block; same filter, smaller footprint) */
+const rg=$('#dx-reg'),tf=document.createElement('div');tf.id='dx-tf';tf.className=rg.className||'dx-chips';tf.setAttribute('role','group');tf.setAttribute('aria-label','Filter by experience');
+tf.innerHTML=Object.keys(TH).map(k=>`<button class="dx-chip dx-tc" type="button" data-t="${k}" aria-pressed="false">${ic(k)}${TH[k][0]}</button>`).join('');
+rg.after(tf);
+tf.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.t=S.t===b.dataset.t?'':b.dataset.t;render()});
 /* cards */
 function render(){
   const list=D.filter(match);
@@ -60,16 +65,40 @@ function render(){
   $('#dx-count').textContent=`${list.length} of ${D.length} destinations${S.t?' · '+TH[S.t][0]:''}`;
   $('#dx-clear').hidden=!f;
   root.querySelectorAll('#dx-reg .dx-chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===S.r));
-  root.querySelectorAll('#dx-eg .dx-ex').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));
+  root.querySelectorAll('#dx-tf .dx-tc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));
   paint();syncMap();
 }
 $('#dx-q').addEventListener('input',e=>{S.q=e.target.value.trim();render()});
 $('#dx-reg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){S.r=b.dataset.r;render()}});
 $('#dx-clear').onclick=()=>{S.q='';S.r='All';S.t='';$('#dx-q').value='';render()};
 $('#dx-grid').addEventListener('click',e=>{const b=e.target.closest('.dx-open');if(b)openGuide(b.dataset.id)});
-/* experiences */
-$('#dx-eg').innerHTML=Object.keys(TH).map((k,i)=>`<button class="dx-ex dx-rv" style="--d:${i*.07}s" type="button" data-t="${k}" aria-pressed="false"><em>${D.filter(d=>d.t.includes(k)).length} places</em>${ic(k)}<span><h3>${TH[k][0]}</h3><small>${TH[k][1]}</small></span></button>`).join('');
-$('#dx-eg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.t=S.t===b.dataset.t?'':b.dataset.t;render();if(S.t)go('dx-places')});
+/* seasons: a "when to go" planner (replaces "Explore by experience").
+   Built from each destination's best season (the "s" field), so editing a season updates this too. */
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'],MS=MO.map(m=>m.slice(0,3).toLowerCase());
+const mset=s=>{const o=new Set(),m=String(s||'').match(/([A-Za-z]{3})[a-z]*\s*[–—-]\s*([A-Za-z]{3})/);if(!m)return o;const a=MS.indexOf(m[1].toLowerCase()),z=MS.indexOf(m[2].toLowerCase());if(a<0||z<0)return o;for(let k=a,n=0;n<12;n++,k=(k+1)%12){o.add(k);if(k===z)break}return o};
+const SE=D.map(p=>({p,m:mset(p.s)})),NOW=new Date().getMonth();let cm=NOW;
+const sec=$('#dx-eg').closest('section,.dx-sec'),sw=sec&&(sec.querySelector('.dx-w')||sec);
+if(sw){
+  sec.classList.add('dx-exp','dx-dk');
+  sw.innerHTML=`<p class="dx-eye">Seasons</p><h2>Follow the <em>sun</em></h2><p class="dx-lead">Sri Lanka has two monsoons, so some part of the coast is always glowing. Pick a month and see where the weather is on your side.</p>
+  <div class="dx-sea dx-rv"><div class="dx-mos" id="dx-mos" role="group" aria-label="Choose a month"></div><div class="dx-sum" id="dx-sum" aria-live="polite"></div>
+  <div class="dx-sh" aria-hidden="true"><span></span><div id="dx-shl">${MO.map(m=>`<i>${m[0]}</i>`).join('')}</div></div><div class="dx-srs" id="dx-srs"></div>
+  <p class="dx-note">Seasons and conditions vary from year to year. Please confirm locally before you travel.</p></div>`;
+  const mos=$('#dx-mos'),sum=$('#dx-sum'),srs=$('#dx-srs'),shl=$('#dx-shl');
+  mos.innerHTML=MO.map((m,i)=>{const n=SE.filter(x=>x.m.has(i)).length;
+    return`<button type="button" class="dx-mo${i===NOW?' now':''}" data-m="${i}" aria-pressed="false" aria-label="${m}: ${n} of ${D.length} destinations in season"><span class="n">${m.slice(0,3)}</span><span class="dots" aria-hidden="true">${D.map((_,k)=>`<i${k<n?' class="on"':''}></i>`).join('')}</span></button>`}).join('');
+  const seaRender=()=>{
+    const inn=SE.filter(x=>x.m.has(cm)),out=SE.filter(x=>!x.m.has(cm));
+    mos.querySelectorAll('.dx-mo').forEach((b,i)=>b.setAttribute('aria-pressed',i===cm));
+    shl.querySelectorAll('i').forEach((e,i)=>e.classList.toggle('cur',i===cm));
+    sum.innerHTML=`<h3>${MO[cm]}</h3><p><b>${inn.length} of ${D.length}</b> destinations are in season${cm===NOW?' right now':''}.${out.length?' Off-season: '+out.map(x=>esc(x.p.n)).join(', ')+'.':' The whole coast is glowing.'}</p>`;
+    srs.innerHTML=[...inn,...out].map((x,i)=>{const on=x.m.has(cm);
+      return`<button type="button" class="dx-sr${on?'':' out'}" data-id="${x.p.id}" style="--i:${i}" aria-label="Open guide: ${esc(x.p.n)}. Best ${esc(x.p.s)}. ${on?'In season':'Off season'} in ${MO[cm]}."><span class="nm"><b>${esc(x.p.n)}</b><small>${esc(x.p.s)} · ${on?'in season':'off season'}</small></span><span class="bar" aria-hidden="true">${MO.map((_,k)=>`<i class="${x.m.has(k)?'on':''}${k===cm?' cur':''}"></i>`).join('')}</span><i aria-hidden="true">→</i></button>`}).join('')};
+  mos.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){cm=+b.dataset.m;seaRender()}});
+  mos.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();cm=(cm+(e.key==='ArrowRight'?1:11))%12;seaRender();mos.children[cm].focus()});
+  srs.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openGuide(b.dataset.id)});
+  seaRender();
+}
 /* hidden gems */
 $('#dx-gr').innerHTML=G.map((g,i)=>{const o=D.find(d=>d.id===g.near);return`<div class="dx-gem" style="--h:${g.h}44" data-id="${g.id}"><img class="dx-opt dx-gimg" data-slot="dx-g-${g.id}" alt="" loading="lazy" decoding="async"><div class="seal"><button type="button" class="dx-gtap" style="position:absolute;inset:0;background:none;border:0" aria-expanded="false" aria-label="Uncover hidden gem ${i+1}, near ${esc(o.n)}"></button>${ic(g.t[0])}<small>Near ${esc(o.n)}</small><b>Tap to uncover</b></div><div class="rev"><small style="letter-spacing:.2em;text-transform:uppercase;font-size:.6rem;color:#cdbf98">${g.t.map(t=>TH[t][0]).join(' · ')}</small><h3>${esc(g.n)}</h3><p>${esc(g.x)}</p><button type="button" data-map="${g.id}">Find on map</button></div></div>`}).join('');
 const toggle=(c,on)=>{c.classList.toggle('open',on);const b=$('.dx-gtap',c);b.setAttribute('aria-expanded',on)};
@@ -112,6 +141,7 @@ dlg.addEventListener('click',e=>{const t=e.target.closest('.dx-gal img[src]');if
 root.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 const hd=document.querySelector('header.hd,header');const off=()=>root.style.setProperty('--dx-hd',(hd?hd.offsetHeight:64)+'px');off();addEventListener('resize',off);
 const nav=[...root.querySelectorAll('.dx-sn button')];
+if(sec&&sec.id)nav.forEach(b=>{if(b.dataset.go===sec.id)b.textContent='Seasons'});
 if('IntersectionObserver'in window){
   const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)nav.forEach(b=>b.setAttribute('aria-current',b.dataset.go===en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
   nav.forEach(b=>so.observe(document.getElementById(b.dataset.go)));
