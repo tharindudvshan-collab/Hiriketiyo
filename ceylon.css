@@ -418,3 +418,28 @@ header.hd .l3d img.nlogo.ex{filter:brightness(.45) saturate(.9)!important}
 #surfpartners .sf-bar>*,#surfpartners .sf-chips,#surfpartners .sf-cats{min-width:0;max-width:100%}
 @media(max-width:600px){#surfpartners .sf-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#surfpartners .sf-bar input{grid-column:1/-1}}
 #surfpartners .sf-main>*{min-width:0;max-width:100%}
+
+/* ===== v78: HIRIKETIYO TEXT WORDMARK FALLBACK =====
+   If the wordmark PNGs in /assets fail to load (404, wrong filename case, offline, not uploaded),
+   brand.js adds html.bw-text and swaps the broken images for real styled text, so the name is NEVER blank.
+   Tune the look here: --bw-font, --bw-maroon, --bw-gold, --bw-green */
+:root{--bw-font:'Kaushan Script','Cormorant Garamond',cursive;--bw-maroon:#8a1c2b;--bw-gold:#B59A62;--bw-green:#1f7a4d;
+ --bw-grad:linear-gradient(90deg,var(--bw-maroon) 0%,var(--bw-maroon) 22%,var(--bw-gold) 52%,var(--bw-green) 82%,var(--bw-green) 100%)}
+/* 1) inline name inside text (.bw): text instead of the PNG */
+html.bw-text .bw{width:auto;height:auto;background:var(--bw-grad);-webkit-background-clip:text;background-clip:text;
+ -webkit-text-fill-color:transparent;color:transparent;text-indent:0;overflow:visible;
+ font-family:var(--bw-font);font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:.05em;
+ vertical-align:baseline;line-height:1.1;margin:0 .08em;padding:0 .04em}
+html.bw-text .bw::selection{background:#B59A6255;-webkit-text-fill-color:currentColor}
+/* 2) logo spots (header, hero, lightbox, footer) */
+.bw-logo{display:block;font-family:var(--bw-font);font-weight:400;text-transform:uppercase;letter-spacing:.07em;line-height:1.1;
+ white-space:nowrap;background:var(--bw-grad);-webkit-background-clip:text;background-clip:text;
+ -webkit-text-fill-color:transparent;color:transparent;padding:0 .06em;
+ filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+.bw-gone{display:none!important}
+header.hd .bw-logo{font-size:clamp(1.15rem,1.7vw,1.6rem);margin:0}
+.hero-lk .bw-logo,.hero .bw-logo{font-size:clamp(2.4rem,8vw,5rem);text-align:center;margin:.5rem auto 0;
+ filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 3px 10px #0008)}
+.lightbox .bw-logo{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center;margin:.9rem auto 0;filter:none}
+footer .bw-logo,.hf .bw-logo{font-size:clamp(1.4rem,2.2vw,1.9rem);margin:0;text-align:left}
+@media print{.bw-logo{filter:none}}

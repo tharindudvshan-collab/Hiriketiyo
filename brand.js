@@ -62,5 +62,24 @@ function run(){
   try{wrap(document.body);dedupe(document.body)}finally{watch()}
 }
 function ask(){if(!q)q=requestAnimationFrame(run)}
+
+/* v78: never-blank fallback.
+   The wordmark is a PNG (assets/brand-wordmark-color*.png). If it cannot load, the name used to vanish.
+   Now: (a) inline .bw names switch to styled real text (html.bw-text, see ceylon.css v78),
+        (b) broken logo <img class="wmk|hf-wm"> are hidden and a text logo is inserted next to them.
+   The <img> is hidden, not removed, so logo3d.js and other scripts keep their references. */
+const root=document.documentElement;
+{const im=new Image();im.onerror=()=>root.classList.add('bw-text');im.src='assets/brand-wordmark-color-692.png'}
+function textLogo(img){
+  if(img.dataset.bwFb)return;img.dataset.bwFb='1';
+  const s=document.createElement('span');
+  s.className='bw-logo';s.setAttribute('role','img');s.setAttribute('aria-label',img.alt||'HIRIKETIYO');
+  s.setAttribute('data-nobw','');s.textContent='HIRIKETIYO';
+  img.classList.add('bw-gone');img.after(s);
+}
+const LOGO='img.wmk,img.hf-wm';
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.matches(LOGO))textLogo(t)},true);
+function scanLogos(){document.querySelectorAll(LOGO).forEach(i=>{if(i.complete&&i.naturalWidth===0)textLogo(i)})}
+scanLogos();addEventListener('load',scanLogos);
 run();
 })();
