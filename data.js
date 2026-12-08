@@ -174,7 +174,7 @@ cf.onsubmit=async e=>{e.preventDefault();const b=$("#coPay");b.disabled=true;$("
   document.body.append(f);f.submit();};
 
 /* existing forms become live (app.js skips any form with data-live) */
-const ENQ={"Ride request":"transport_quote","Booking request":"booking_request"};
+const ENQ={"Ride request":"transport_quote","Booking request":"booking_request","Trip plan request":"trip_plan"};
 $$("form[data-kind]").forEach(f=>{f.dataset.live="1";
   f.addEventListener("submit",async e=>{e.preventDefault();const m=$(".msg",f),b=$("button",f),p=Object.fromEntries(new FormData(f));b.disabled=true;
     let error;

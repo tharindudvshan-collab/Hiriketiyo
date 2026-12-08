@@ -288,6 +288,54 @@ details>summary{padding:13px 15px}
 .pgbar button small{opacity:.7;margin-left:4px;font-weight:500}
 .gpg{margin-left:8px;width:auto!important;font-size:.74rem;padding:2px 6px!important}
 .sechd{font:700 .78rem ui-sans-serif,system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px}
+
+/* ===== Surf partner bookings: badges, banner, bell, popup ===== */
+@keyframes hkp{0%{box-shadow:0 0 0 0 rgba(229,87,91,.55)}70%{box-shadow:0 0 0 8px rgba(229,87,91,0)}100%{box-shadow:0 0 0 0 rgba(229,87,91,0)}}
+@keyframes hkin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+#dash .nv b.pulse,.hkbd.pulse{animation:hkp 1.6s infinite}
+.hkbd{display:inline-block;margin-left:6px;min-width:18px;padding:0 6px;border-radius:99px;background:#e5575b;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.hkbd[hidden]{display:none}
+#dash .sfb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--d-gold) 55%,var(--d-line));background:linear-gradient(90deg,color-mix(in srgb,var(--d-gold) 16%,var(--d-pan)),var(--d-pan))}
+#dash .sfb[hidden]{display:none}
+#dash .sfb small{color:var(--d-mut)}
+#dash .bt.sm{padding:4px 10px;font-size:12px;border-radius:8px}
+#dash .bellw{position:relative}
+#dash #d-bell b{margin-left:6px}
+#dash #d-bl{position:absolute;right:0;top:calc(100% + 8px);width:350px;max-width:86vw;max-height:430px;overflow:auto;background:var(--d-pan);border:1px solid var(--d-line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);z-index:30;padding:6px}
+#dash #d-bl[hidden]{display:none}
+#dash #d-bl h5{margin:8px 10px 4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-mut)}
+#dash .bi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:var(--d-tx);padding:10px;border-radius:10px;cursor:pointer}
+#dash .bi:hover{background:var(--d-hov)}
+#dash .bi span{flex:1;min-width:0}#dash .bi small{display:block;color:var(--d-mut)}
+#dash .bi .ic{flex:none;font-size:18px}
+#dash tr.sfr{cursor:pointer}#dash tr.sfr:hover{background:var(--d-hov)}
+#dash tr.sfr.unseen td:first-child{box-shadow:inset 3px 0 0 var(--d-gold)}
+#dash .nwm{display:inline-block;background:var(--d-gold);color:#1a1204;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+#dash .sfc small{color:var(--d-mut)}#dash .sfc a{color:var(--d-gold);text-decoration:none;margin-right:8px;font-size:12px}
+#dash .sfa{white-space:nowrap}#dash .sfa .bt{margin-right:4px}
+#hk-pop{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;z-index:90;width:min(370px,calc(100vw - 32px));background:#11151c;color:#e9ebf1;border:1px solid #e2b24c;border-radius:14px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.45);animation:hkin .35s ease;font:14px/1.45 system-ui,sans-serif}
+#hk-pop small{color:#8b92a3;display:block}#hk-pop .r{display:flex;gap:8px;margin-top:10px}
+#hk-pop button{border:1px solid #2a3140;background:#171c26;color:#e9ebf1;border-radius:9px;padding:6px 12px;font-weight:600;cursor:pointer}
+#hk-pop button.g{background:#e2b24c;border-color:#e2b24c;color:#1a1204}
+
+/* ===== all-services notifications: chips, drawer ===== */
+#dash .chips{display:flex;gap:8px;flex-wrap:wrap}
+#dash .chip{background:var(--d-pan);color:var(--d-tx);border:1px solid var(--d-line);border-radius:99px;padding:5px 12px;font-weight:600;cursor:pointer}
+#dash .chip:hover{background:var(--d-hov)}
+#dash .chip b{margin-left:6px;background:var(--d-red);color:#fff;border-radius:99px;padding:0 7px;font-size:11px}
+#dash .bi .nwm{margin:0 0 0 6px}
+#rq-dr{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:flex;justify-content:flex-end}
+#rq-dr[hidden]{display:none}
+#rq-dr .bx{width:min(500px,100%);height:100%;background:var(--d-pan);border-left:1px solid var(--d-line);overflow:auto;padding:0 20px 28px;animation:hkin .25s ease}
+#rq-dr .bh{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--d-pan);padding:16px 0 10px;font-size:17px}
+#rq-dr .bh .xb{margin-left:auto;font-size:18px}
+#rq-dr dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;margin:12px 0}
+#rq-dr dt{color:var(--d-mut);font-size:12.5px}#rq-dr dd{margin:0;word-break:break-word}
+#rq-dr pre{white-space:pre-wrap;background:var(--d-bg);border:1px solid var(--d-line);border-radius:10px;padding:10px;font:13px/1.5 inherit;margin:6px 0 12px}
+#rq-dr label{display:block;font-size:12px;color:var(--d-mut);margin-top:10px}
+#rq-dr select,#rq-dr textarea{width:100%;margin-top:4px;background:var(--d-bg);color:var(--d-tx);border:1px solid var(--d-line);border-radius:9px;padding:8px 10px}
+#rq-dr .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#rq-dr a{color:var(--d-gold)}
 </style>
 </head>
 <body>
@@ -969,7 +1017,7 @@ const BK_ST={requested:"New",confirmed:"Confirmed",declined:"Declined",cancelled
 let BKS=[],bkF="requested";const openB=new Set();
 let ENQS=[],BKERR="",ENQERR="";
 async function loadEnq(){   /* requests the website saved as plain enquiries because the booking function failed */
-  try{const r=await sb.from("enquiries").select("*").eq("kind","booking_request").order("created_at",{ascending:false}).limit(200);ENQS=r.error?[]:(r.data||[]);ENQERR=r.error?r.error.message:""}catch(e){ENQS=[];ENQERR=String(e.message||e)}}
+  try{const r=await sb.from("enquiries").select("*").order("created_at",{ascending:false}).limit(200);ENQS=r.error?[]:(r.data||[]);ENQERR=r.error?r.error.message:""}catch(e){ENQS=[];ENQERR=String(e.message||e)}}
 async function loadBookings(){
   const r=await sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500);
   await loadEnq();await loadSfSt();
@@ -981,7 +1029,7 @@ async function loadBookings(){
 /* alert when a NEW booking arrives: message, tab title, sound, and a desktop notification if allowed */
 let bkSeen=null;const BASE_TITLE=document.title;
 function bkNotify(fresh){const n=fresh.length;if(!n)return;
-  const a=fresh[0],p=a.payload||{},lab=a.ref?a.ref+" · "+(a.listing_name||""):(p.partner||p.venue||"booking request"),who=a.customer_name||p.name||"";
+  const a=fresh[0],p=a.payload||{},lab=a.ref?a.ref+" · "+(a.listing_name||""):(p.partner||p.venue||(typeof rqLabel==="function"?rqLabel(a):"")||"booking request"),who=a.customer_name||p.name||"";
   toast(n===1?"New booking: "+lab+(who?" ("+who+")":""):n+" new bookings received","ok");
   document.title="("+n+") New booking · "+BASE_TITLE;
   try{if("Notification"in window&&Notification.permission==="granted")new Notification("New HIRIKETIYO booking",{body:n===1?lab+(who?" - "+who:""):n+" new bookings"})}catch(e){}
@@ -1000,7 +1048,7 @@ function buildBookings(){
   buildSfReq(L,SFR);
   if(BKERR){const p=document.createElement("p");p.className="st no";p.textContent="Could not load bookings: "+BKERR+". Run supabase-bookings.sql in Supabase and put your admin email in it.";L.prepend(p)}
   if(ENQERR){const p=document.createElement("p");p.className="st no";p.textContent="Could not read website requests (enquiries): "+ENQERR;L.append(p)}
-  const OTH=ENQS.filter(e=>!isSf(e));updateSpBadges();
+  const OTH=ENQS.filter(e=>!isSf(e)&&e.kind==="booking_request");updateSpBadges();
   if(OTH.length){const h=document.createElement("h4");h.style.margin="18px 0 6px";h.textContent="Requests saved as enquiries ("+OTH.length+")";
     const n=document.createElement("p");n.className="mut";n.textContent="These came from the website but were NOT saved in the bookings table (the booking function failed). Contact these customers directly. Run supabase-bookings.sql so new ones arrive above.";
     L.append(h,n);OTH.forEach(e=>L.append(enqCard(e)))}}
@@ -1379,14 +1427,14 @@ function stCard(kind,p){
 <div class="sg">Overview</div>
 <button class="nv on" data-v="dash">▦ Dashboard</button>
 <div class="sg">Customers</div>
-<button class="nv" data-v="orders">📅 Orders &amp; bookings <b id="d-nb" hidden>0</b></button><button class="nv" data-v="partners">🤝 Become a partner <b id="d-na" hidden>0</b></button>
+<button class="nv" data-v="orders">📅 Orders &amp; bookings <b id="d-nb" hidden>0</b></button><button class="nv" data-v="stay">🏨 Stay &amp; Eat bookings <b id="d-nst" hidden>0</b></button><button class="nv" data-v="surf">🏄 Surf bookings <b id="d-ns" hidden>0</b></button><button class="nv" data-v="req">📨 Rides &amp; requests <b id="d-nr" hidden>0</b></button><button class="nv" data-v="partners">🤝 Become a partner <b id="d-na" hidden>0</b></button>
 <div class="sg">Money</div>
 <button class="nv" data-v="income">💰 Service income</button><button class="nv" data-v="shop">🛍 Shop sales</button>
 <div class="sg">Website editor</div>
 <button class="nv" data-go="content">✏ Text &amp; links</button><button class="nv" data-go="photos">🖼 Photos</button><button class="nv" data-go="logo">◈ Logo</button><button class="nv" data-go="colors">🎨 Colours &amp; design</button><button class="nv" data-go="shop">🏷 Products</button><button class="nv" data-go="surfp">🏄 Surf partners</button><button class="nv" data-go="stay">🏨 Stay &amp; Eat</button><button class="nv" data-go="pay">💳 Payment options</button><button class="nv" data-go="adv">⚙ Advanced</button>
 <div class="sg">Site</div>
 <a class="nv" href="index.html" target="_blank" rel="noopener" style="text-decoration:none">↗ Open website</a><button class="nv" id="d-th">◐ Light / dark</button></aside>
-<main><div class="tp"><h1 id="d-h">Dashboard</h1><button class="bt" id="d-k" title="Search everything">⌘K Search</button><span class="lv"><i class="dt"></i><span id="d-lt">Live</span></span>
+<main><div class="tp"><h1 id="d-h">Dashboard</h1><span class="bellw"><button class="bt" id="d-bell" type="button" aria-label="Notifications" aria-haspopup="true">🔔<b class="hkbd" id="d-bn" hidden>0</b></button><div id="d-bl" hidden role="menu"></div></span><button class="bt" id="d-k" title="Search everything">⌘K Search</button><span class="lv"><i class="dt"></i><span id="d-lt">Live</span></span>
 <button class="bt" id="d-rf">Refresh</button><button class="bt g" data-go="content">✏ Edit website</button></div>
 <div class="vw on" id="v-dash"><div class="cds">
 <div class="cd" style="--c:var(--d-gold)"><span class="ic">📅</span><small>Bookings today</small><div class="v" id="k1">0</div><div class="d" id="k1d"></div></div>
@@ -1402,7 +1450,7 @@ function stCard(kind,p){
 <div class="pn"><div class="ph"><h3>Top places</h3></div><ul id="d-top"></ul><div class="ph" style="margin-top:14px"><h3>Quick actions</h3></div><div class="qa"><button class="bt g" data-go="shop">+ Add product</button><button class="bt" data-go="photos">Change photos</button><button class="bt" data-go="colors">Change design</button><button class="bt" data-go="pay">Payments</button></div></div></div>
 <div class="pn" style="margin-top:14px"><div class="ph"><h3>Latest bookings</h3><div class="tl"><input id="d-q" type="search" placeholder="Search…"><select id="d-f"><option value="">All status</option><option value="1">New</option><option value="2">Confirmed</option><option value="3">Declined / cancelled</option><option value="4">Other</option></select></div></div>
 <div class="tw"><table><thead><tr><th>Ref</th><th>Customer</th><th>Where</th><th>When</th><th>Guests</th><th>Total</th><th>Status</th></tr></thead><tbody id="d-tb"></tbody></table></div><div class="em" id="d-em" hidden>No bookings to show yet.</div></div>
-</div><section class="vw" id="v-orders"></section><section class="vw" id="v-partners"></section><section class="vw" id="v-income"></section><section class="vw" id="v-shop"></section></main></div>
+</div><section class="vw" id="v-orders"></section><section class="vw" id="v-stay"></section><section class="vw" id="v-surf"></section><section class="vw" id="v-req"></section><section class="vw" id="v-partners"></section><section class="vw" id="v-income"></section><section class="vw" id="v-shop"></section></main></div>
 
 <script>
 /* ===== Pro Dashboard: live data from Supabase (bookings, partner_applications). Re-renders whenever the Studio reloads them. ===== */
@@ -1413,12 +1461,12 @@ const cls=s=>s==="requested"?1:["confirmed","paid","completed","availability_con
 const day=d=>{const x=new Date(d);return x.getFullYear()+"-"+x.getMonth()+"-"+x.getDate()};
 const pop=(id,v)=>{const e=g(id);if(e.textContent!==String(v)){e.textContent=v;e.classList.remove("fl");void e.offsetWidth;e.classList.add("fl")}};
 function render(){
-  const B=(typeof BKS!=="undefined"&&BKS)||[],A=(typeof APPS!=="undefined"&&APPS)||[],T=day(Date.now());
+  const B=(typeof BKS!=="undefined"&&BKS)||[],A=(typeof APPS!=="undefined"&&APPS)||[],T=day(Date.now()),SF=(typeof ENQS!=="undefined"&&typeof isSf==="function")?ENQS.filter(isSf):[],sf=SF.filter(e=>sfStat(e)==="new").length,RQ=(typeof ENQS!=="undefined"&&typeof isSf==="function")?ENQS.filter(e=>!isSf(e)):[],rq=RQ.filter(e=>sfStat(e)==="new").length;
   const today=B.filter(b=>day(b.created_at)===T).length,ok=B.filter(b=>cls(b.status)===2),nw=B.filter(b=>b.status==="requested").length,ap=A.filter(a=>a.status==="pending").length;
   pop("k1",today);pop("k2",B.length?Math.round(ok.length/B.length*100)+"%":"0%");
-  pop("k3",LK(ok.reduce((s,b)=>s+(+b.total||0),0)));pop("k4",nw+ap);
+  pop("k3",LK(ok.reduce((s,b)=>s+(+b.total||0),0)));pop("k4",nw+ap+sf+rq);
   g("k1d").textContent=B.length+" bookings in total";g("k2d").textContent=ok.length+" of "+B.length+" confirmed";
-  g("k3d").textContent="Estimated, from confirmed bookings";g("k4d").textContent=nw+" new booking"+(nw===1?"":"s")+" · "+ap+" application"+(ap===1?"":"s");
+  g("k3d").textContent="Estimated, from confirmed bookings";g("k4d").textContent=nw+" new booking"+(nw===1?"":"s")+" · "+sf+" surf request"+(sf===1?"":"s")+" · "+rq+" other request"+(rq===1?"":"s")+" · "+ap+" application"+(ap===1?"":"s");
   [["d-nb",nw],["d-na",ap]].forEach(([i,n])=>{const e=g(i);e.textContent=n;e.hidden=!n});
   const days=[];for(let i=range-1;i>=0;i--)days.push(new Date(Date.now()-i*864e5));
   const bc=days.map(d=>B.filter(b=>day(b.created_at)===day(d)).length),ac=days.map(d=>A.filter(a=>day(a.created_at)===day(d)).length),mx=Math.max(1,...bc,...ac);
@@ -1435,7 +1483,7 @@ function render(){
   g("d-tb").innerHTML=R.map(b=>`<tr class="r" data-id="${esc(b.id)}"><td style="color:var(--d-mut)">${esc(b.ref||"")}</td><td>${esc(b.customer_name||"")}</td><td>${esc(b.listing_name||"")}</td><td>${esc(b.kind==="stay"?dt(b.check_in):dt(b.visit_date))}</td><td>${esc(b.guests||"")}</td><td>${+b.total>0?esc((b.currency||"LKR")+" "+(+b.total).toLocaleString("en-LK")):"Not priced"}</td><td><span class="pl s${cls(b.status)}">${esc((typeof BK_ST!=="undefined"&&BK_ST[b.status])||b.status)}</span></td></tr>`).join("");
   g("d-em").hidden=!!R.length;tick=Date.now();
   const hr=new Date().getHours();window.hkGreet=(hr<12?"Good morning":hr<18?"Good afternoon":"Good evening")+" 👋  "+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
-  const ev=[...B.map(b=>({t:b.created_at,i:"📅",x:(b.customer_name||"Guest")+" booked "+(b.listing_name||""),k:"book"})),...A.map(a=>({t:a.created_at,i:"🤝",x:(a.business_name||a.name||a.contact_name||"A business")+" applied as a partner",k:"apps"}))].filter(e=>e.t).sort((a,b)=>new Date(b.t)-new Date(a.t)).slice(0,7);
+  const ev=[...B.map(b=>({t:b.created_at,i:"📅",x:(b.customer_name||"Guest")+" booked "+(b.listing_name||""),k:"book"})),...SF.map(e=>({t:e.created_at,i:"🏄",x:((e.payload||{}).name||"A customer")+" requested "+((e.payload||{}).partner||"a surf partner"),k:"surf"})),...RQ.map(e=>({t:e.created_at,i:"📨",x:((e.payload||{}).name||e.email||"A customer")+" sent a "+(typeof rqLabel==="function"?rqLabel(e):"request").toLowerCase(),k:"req"})),...A.map(a=>({t:a.created_at,i:"🤝",x:(a.business_name||a.name||a.contact_name||"A business")+" applied as a partner",k:"apps"}))].filter(e=>e.t).sort((a,b)=>new Date(b.t)-new Date(a.t)).slice(0,7);
   const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?"now":m<60?m+"m":m<1440?Math.round(m/60)+"h":Math.round(m/1440)+"d"};
   g("d-feed").innerHTML=ev.length?ev.map(e=>`<li>${e.i} <span>${esc(e.x)}</span><small>${ago(e.t)}</small></li>`).join(""):'<li style="color:var(--d-mut)">Nothing yet. New bookings will appear here live.</li>';
   const pc={};B.forEach(b=>{if(b.listing_name)pc[b.listing_name]=(pc[b.listing_name]||0)+1});const tp=Object.entries(pc).sort((a,b)=>b[1]-a[1]).slice(0,5),tm=tp.length?tp[0][1]:1;
@@ -1509,6 +1557,9 @@ $$("v-orders").innerHTML='<div class="cds" id="o-k"></div><div class="pn mt"><di
 $$("v-partners").innerHTML='<div class="cds" id="p-k"></div><div class="rw"><div class="pn"><div class="ph"><h3>Applications by type</h3></div><div id="p-ty"></div></div><div class="pn"><div class="ph"><h3>Pipeline</h3></div><div class="dl" id="p-pl"></div></div></div><div class="pn mt"><div class="ph"><h3>“Become a partner” applications</h3><div class="tl"><input id="p-q" type="search" placeholder="Search business, contact"><select id="p-f"><option value="">All status</option><option value="pending">New</option><option value="contacted">Contacted</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div></div>'+rows('<thead><tr><th>Business</th><th>Type</th><th>Phone</th><th>Email</th><th>Applied</th><th>Status</th></tr></thead><tbody id="p-tb"></tbody>')+'<div class="em" id="p-em" hidden>No applications match.</div><p class="nt">Click a row to contact the business and set approved / rejected with a private note.</p></div>';
 $$("v-income").innerHTML='<div class="cds" id="i-k"></div><div class="rw"><div class="pn"><div class="ph"><h3>Platform income by month</h3></div><div id="i-ch"></div><p class="nt">Commission + customer service fees from <b>paid</b> bookings that were not cancelled.</p></div><div class="pn"><div class="ph"><h3>Commission rate</h3></div><div class="rt"><label>Partner commission %<input id="i-r" type="number" min="0" max="50" step="0.5"></label></div><p class="nt">Your partner agreement rate is 8%. It is applied to the listed price (without the customer service fee), only for paid bookings. Change it here to preview other rates. This only affects these reports.</p></div></div><div class="pn mt"><div class="ph"><h3>Income by partner / service</h3></div>'+rows('<thead><tr><th>Partner / service</th><th>Paid bookings</th><th>Partner sales</th><th>Your commission</th><th>Partner payout</th><th>Expected (unpaid)</th></tr></thead><tbody id="i-tb"></tbody>')+'<div class="em" id="i-em" hidden>No paid bookings yet. Income appears here once customers pay.</div></div>';
 $$("v-shop").innerHTML='<div class="cds" id="s-k"></div><div class="rw"><div class="pn"><div class="ph"><h3>Direct sales by month</h3></div><div id="s-ch"></div></div><div class="pn"><div class="ph"><h3>Top products</h3></div><ul id="s-top" style="list-style:none;padding:0;margin:0"></ul></div></div><div class="pn mt"><div class="ph"><h3>Record a sale</h3></div><div id="s-er"></div><div class="fm"><label>Product<select id="sa-p"></select></label><label>Name<input id="sa-t" maxlength="80"></label><label>Qty<input id="sa-q" type="number" min="1" max="999" value="1"></label><label>Unit price (LKR)<input id="sa-u" type="number" min="0" step="1" value="0"></label><label>Customer<input id="sa-c" maxlength="60"></label><label>Phone / email<input id="sa-k" maxlength="80"></label><label>Paid by<select id="sa-m"><option>Cash</option><option>Bank transfer</option><option>WhatsApp order</option><option>Card</option><option>Other</option></select></label><label>Status<select id="sa-s"><option value="paid">Paid</option><option value="pending">Pending</option></select></label><button class="bt g" id="sa-add" type="button">+ Add sale</button></div></div><div class="pn mt"><div class="ph"><h3>Sales ledger</h3><div class="tl"><input id="s-q" type="search" placeholder="Search"><select id="s-f"><option value="">All</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="cancelled">Cancelled</option><option value="refunded">Refunded</option></select></div></div>'+rows('<thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Total</th><th>Customer</th><th>Paid by</th><th>Status</th><th></th></tr></thead><tbody id="s-tb"></tbody>')+'<div class="em" id="s-em" hidden>No sales yet.</div></div>';
+$$("v-surf").innerHTML='<div class="cds" id="sf-k"></div><div class="rw"><div class="pn"><div class="ph"><h3>Requests by partner</h3></div><div id="sf-by"></div></div><div class="pn"><div class="ph"><h3>Coming up (confirmed)</h3></div><ul id="sf-up" style="list-style:none;padding:0;margin:0"></ul></div></div><div class="pn mt"><div class="ph"><h3>Surf partner booking requests</h3><div class="tl"><input id="sf-q" type="search" placeholder="Search ref, name, partner"><select id="sf-f"><option value="">All status</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="declined">Declined</option><option value="done">Completed</option><option value="archived">Archived</option></select><select id="sf-p"></select><select id="sf-c"></select><button class="bt sm" id="sf-seen" type="button">Mark all as seen</button></div></div>'+rows('<thead><tr><th>Ref</th><th>Customer</th><th>Partner</th><th>Package</th><th>When</th><th>Guests</th><th>Estimate</th><th>Received</th><th>Status</th><th>Actions</th></tr></thead><tbody id="sf-tb"></tbody>')+'<div class="em" id="sf-em" hidden>No surf requests match.</div><p class="nt">Click a row to open the full request: see every detail, add a private note, and confirm or decline with an email to the customer. A gold NEW mark stays on a request until you open it or press Mark all as seen.</p></div>';
+$$("v-stay").innerHTML='<div class="cds" id="st-k"></div><div class="rw"><div class="pn"><div class="ph"><h3>Requests by place</h3></div><div id="st-by"></div></div><div class="pn"><div class="ph"><h3>Arriving in the next 7 days</h3></div><ul id="st-up" style="list-style:none;padding:0;margin:0"></ul></div></div><div class="pn mt"><div class="ph"><h3>Stay &amp; Eat booking requests</h3><div class="tl"><input id="st-q" type="search" placeholder="Search ref, guest, place"><select id="st-f"><option value="">All status</option><option value="1">New</option><option value="2">Confirmed</option><option value="3">Declined / cancelled</option><option value="4">Other</option></select><select id="st-t"><option value="">Stays and tables</option><option value="stay">Stays</option><option value="table">Table reservations</option></select><select id="st-p"></select><button class="bt sm" id="st-seen" type="button">Mark all as seen</button></div></div>'+rows('<thead><tr><th>Ref</th><th>Guest</th><th>Place</th><th>Dates</th><th>Guests</th><th>Total</th><th>Received</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead><tbody id="st-tb"></tbody>')+'<div class="em" id="st-em" hidden>No bookings match.</div><p class="nt">Confirm or Decline here emails the guest automatically. Click a row for every detail, a message to the guest and the delete option. The gold NEW mark stays until you open the request or press Mark all as seen.</p></div>';
+$$("v-req").innerHTML='<div class="cds" id="rq-k"></div><div class="pn mt"><div class="ph"><h3>Ride, trip-plan and other customer requests</h3><div class="tl"><input id="rq-q" type="search" placeholder="Search name, email, details"><select id="rq-f"><option value="">All status</option><option value="new">New</option><option value="confirmed">Accepted</option><option value="declined">Declined</option><option value="done">Completed</option><option value="archived">Archived</option></select><select id="rq-t"></select><button class="bt sm" id="rq-seen" type="button">Mark all as seen</button></div></div>'+rows('<thead><tr><th>Type</th><th>Customer</th><th>Details</th><th>Received</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rq-tb"></tbody>')+'<div class="em" id="rq-em" hidden>No requests match.</div><p class="nt">Tuk-tuk and ride quotes, trip plans and general booking requests from the website arrive here. Click a row to read everything, contact the customer and set a status with a private note.</p></div>';
 $$("i-r").value=rate;
 
 function rOrders(){const L=B(),q=$$("o-q").value.trim().toLowerCase(),f=$$("o-f").value,pf=$$("o-p").value;
@@ -1545,14 +1596,117 @@ function rShop(){const q=$$("s-q").value.trim().toLowerCase(),f=$$("s-f").value,
 function fillProducts(){const it=(typeof SHOP!=="undefined"&&SHOP.items||[]).filter(x=>x.title&&!x._new),sel=$$("sa-p");if(sel.dataset.n===String(it.length))return;sel.dataset.n=it.length;
   sel.innerHTML='<option value="">Other / custom</option>'+it.map((x,i)=>`<option value="${i}">${esc(x.title)}</option>`).join("");sel._it=it}
 async function loadSales(){const r=await sb.from("product_sales").select("*").order("created_at",{ascending:false}).limit(1000);SALES=r.error?[]:(r.data||[]);SERR=r.error?r.error.message:"";if(view==="shop")rShop()}
-const draw={dash:()=>{},orders:rOrders,partners:rPartners,income:rIncome,shop:()=>{fillProducts();rShop()}};
-const T={dash:null,orders:"Orders & bookings",partners:"Become a partner",income:"Service income",shop:"Shop sales"};
+function sfAllL(){return(typeof ENQS!=="undefined"&&typeof isSf==="function")?ENQS.filter(isSf):[]}
+function sfAgo(t){const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"}
+function rSurf(){
+  const H=window.hkSf;if(!H)return;
+  const L=sfAllL(),q=$$("sf-q").value.trim().toLowerCase(),f=$$("sf-f").value,pf=$$("sf-p").value,cf=$$("sf-c").value;
+  const P=e=>e.payload||{},st=e=>sfStat(e),n=s=>L.filter(e=>st(e)===s).length;
+  const today=new Date().toISOString().slice(0,10),wk=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
+  const dt=x=>x?new Date(x+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+  const conf=L.filter(e=>st(e)==="confirmed"),up=conf.filter(e=>P(e).date>=today&&P(e).date<=wk).sort((a,b)=>((P(a).date||"")+(P(a).time||"")).localeCompare((P(b).date||"")+(P(b).time||"")));
+  $$("sf-k").innerHTML=kp("gold","🏄","New requests",n("new"),"Waiting for you")+kp("green","✔","Confirmed",n("confirmed"),up.length+" in the next 7 days")+kp("blue","₨","Confirmed value",M(conf.reduce((a,e)=>a+(+P(e).estimate||0),0)),"Estimated, confirmed requests")+kp("red","✕","Declined",n("declined"),L.length+" requests in total");
+  const nm={};L.forEach(e=>{const k=sfKey(e);if(k)nm[k]=P(e).partner||k});
+  const pk=Object.keys(nm).sort((a,b)=>nm[a].localeCompare(nm[b])),ps=$$("sf-p"),sig=pk.join("|")+"#"+pf;
+  if(ps.dataset.sig!==sig){ps.innerHTML='<option value="">All partners</option>'+pk.map(k=>`<option value="${esc(k)}"${k===pf?" selected":""}>${esc(nm[k])}</option>`).join("");ps.dataset.sig=sig}
+  const cs=$$("sf-c");if(!cs.options.length)cs.innerHTML='<option value="">All categories</option>'+SP_CAT.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("");
+  const by=pk.map(k=>{const t=L.filter(e=>sfKey(e)===k);return[nm[k],t.length,t.filter(e=>st(e)==="new").length]}).sort((a,b)=>b[1]-a[1]),bm=Math.max(1,...by.map(x=>x[1]));
+  $$("sf-by").innerHTML=by.length?by.map(([k,v,w])=>`<div class="dl" style="margin-bottom:8px"><div>${esc(k)}<span>${w?w+" new · ":""}${v}</span></div><div class="tp3" style="width:100%;height:6px;border-radius:9px;background:var(--d-line);overflow:hidden"><i style="display:block;height:100%;width:${v/bm*100}%;background:linear-gradient(90deg,var(--d-gold),#a8742a)"></i></div></div>`).join(""):'<p class="nt">No requests yet.</p>';
+  $$("sf-up").innerHTML=up.length?up.slice(0,6).map(e=>`<li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--d-line)"><b>${esc(dt(P(e).date))}${P(e).time?" · "+esc(P(e).time):""}</b><span style="margin-left:auto;color:var(--d-mut);text-align:right">${esc(P(e).name||"")} · ${esc(P(e).partner||"")}</span></li>`).join(""):'<li class="nt">No confirmed lessons in the next 7 days.</li>';
+  const R=L.filter(e=>(!f||st(e)===f)&&(!pf||sfKey(e)===pf)&&(!cf||P(e).category===cf)&&(!q||[P(e).ref,P(e).name,P(e).partner,P(e).package,e.email].join(" ").toLowerCase().includes(q))).slice(0,200);
+  const sc={new:1,confirmed:2,done:2,declined:3,archived:4};
+  $$("sf-tb").innerHTML=R.map(e=>{const p=P(e),s=st(e),un=H.isNew(e);let wn=String(p.whatsapp||"").replace(/\D/g,"");if(wn.startsWith("0"))wn="94"+wn.slice(1);
+    const cat=(SP_CAT.find(c=>c[0]===p.category)||[])[1]||p.category_label||"";
+    const act=s==="new"?`<button class="bt sm g" data-sfs="confirmed" data-id="${esc(e.id)}" type="button">Confirm</button><button class="bt sm" data-sfs="declined" data-id="${esc(e.id)}" type="button">Decline</button>`:s==="confirmed"?`<button class="bt sm" data-sfs="done" data-id="${esc(e.id)}" type="button">Complete</button>`:"";
+    return `<tr class="sfr${un?" unseen":""}" data-sf="${esc(e.id)}"><td>${un?'<span class="nwm">NEW</span>':""}<span style="color:var(--d-mut)">${esc(p.ref||"#"+String(e.id).slice(-6))}</span></td><td class="sfc"><b>${esc(p.name||"")}</b><br><small>${esc(e.email||"")}</small><br>${e.email?`<a href="mailto:${esc(e.email)}">✉ Email</a>`:""}${wn?`<a href="https://wa.me/${wn}" target="_blank" rel="noopener">WhatsApp</a>`:""}</td><td>${esc(p.partner||"")}<br><small style="color:var(--d-mut)">${esc(cat)}</small></td><td>${esc(p.package||"-")}</td><td>${esc(dt(p.date))}${p.time?"<br><small style=\"color:var(--d-mut)\">"+esc(p.time)+"</small>":""}</td><td>${esc(p.guests||"")}</td><td>${+p.estimate>0?M(p.estimate):"-"}</td><td>${e.created_at?esc(sfAgo(e.created_at)):""}</td><td>${pill(sc[s]||4,SF_ST[s]||s)}</td><td class="sfa">${act}</td></tr>`}).join("");
+  $$("sf-em").hidden=!!R.length}
+function openSf(id){const H=window.hkSf;if(H)H.mark([id]);sfS="all";sfPid="";detail("book","s"+id,openB);setTimeout(()=>{const x=document.querySelector(".sf-req");if(x)x.scrollIntoView({block:"start"})},80)}
+async function sfSet(id,ns){const e=sfAllL().find(x=>String(x.id)===String(id));if(!e)return;
+  SFST[e.id]={s:ns,n:(SFST[e.id]||{}).n||"",t:new Date().toISOString()};
+  const r=await saveSfSt();if(r.error){toast("Not saved: "+r.error.message,"no");return}
+  if(window.hkSf)window.hkSf.mark([e.id]);
+  toast("Marked as "+SF_ST[ns].toLowerCase()+(ns==="confirmed"||ns==="declined"?". Open the request to email the customer.":"."),"ok");buildBookings()}
+const iso0=()=>new Date().toISOString().slice(0,10);
+const dsh=x=>x?new Date(x+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+const waOf=v=>{let w=String(v||"").replace(/\D/g,"");if(w.startsWith("0"))w="94"+w.slice(1);return w};
+const NEWM='<span class="nwm">NEW</span>';
+function rStay(){const H=window.hkBk;if(!H)return;
+  const L=B(),q=$$("st-q").value.trim().toLowerCase(),f=$$("st-f").value,tf=$$("st-t").value,pf=$$("st-p").value,today=iso0(),wk=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
+  const when=b=>b.kind==="stay"?b.check_in:b.visit_date;
+  const nw=L.filter(b=>b.status==="requested"),ok=L.filter(b=>cls(b.status)===2),soon=ok.filter(b=>b.status!=="completed"&&when(b)>=today&&when(b)<=wk).sort((a,b)=>(when(a)||"").localeCompare(when(b)||""));
+  const wait=L.filter(b=>live(b)&&b.status!=="requested"&&b.payment_status!=="paid"&&!["not_required","none",null,undefined,""].includes(b.payment_status)&&+b.total>0),paid=L.filter(b=>b.payment_status==="paid"&&live(b));
+  $$("st-k").innerHTML=kp("gold","🏨","New requests",nw.length,"Waiting for you")+kp("green","✔","Confirmed",ok.length,soon.length+" arriving in 7 days")+kp("blue","⏳","Awaiting payment",M(wait.reduce((a,b)=>a+(+b.total||0),0)),wait.length+" bookings")+kp("red","💰","Paid value",M(paid.reduce((a,b)=>a+(+b.total||0),0)),paid.length+" paid bookings");
+  const names=[...new Set(L.map(b=>b.listing_name).filter(Boolean))].sort(),ps=$$("st-p"),sig=names.join("|")+"#"+pf;
+  if(ps.dataset.sig!==sig){ps.innerHTML='<option value="">All places</option>'+names.map(k=>`<option value="${esc(k)}"${k===pf?" selected":""}>${esc(k)}</option>`).join("");ps.dataset.sig=sig}
+  const by=names.map(k=>{const t=L.filter(b=>b.listing_name===k);return[k,t.length,t.filter(b=>b.status==="requested").length]}).sort((a,b)=>b[1]-a[1]).slice(0,8),bm=Math.max(1,...by.map(x=>x[1]));
+  $$("st-by").innerHTML=by.length?by.map(([k,v,w])=>`<div class="dl" style="margin-bottom:8px"><div>${esc(k)}<span>${w?w+" new · ":""}${v}</span></div><div class="tp3" style="width:100%;height:6px;border-radius:9px;background:var(--d-line);overflow:hidden"><i style="display:block;height:100%;width:${v/bm*100}%;background:linear-gradient(90deg,var(--d-gold),#a8742a)"></i></div></div>`).join(""):'<p class="nt">No requests yet.</p>';
+  $$("st-up").innerHTML=soon.length?soon.slice(0,6).map(b=>`<li style="display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--d-line)"><b>${esc(dsh(when(b)))}${b.kind!=="stay"&&b.visit_time?" · "+esc(b.visit_time):""}</b><span style="margin-left:auto;color:var(--d-mut);text-align:right">${esc(b.customer_name||"")} · ${esc(b.listing_name||"")}</span></li>`).join(""):'<li class="nt">No confirmed arrivals in the next 7 days.</li>';
+  const R=L.filter(b=>(!f||cls(b.status)==f)&&(!tf||b.kind===tf)&&(!pf||b.listing_name===pf)&&(!q||[b.ref,b.customer_name,b.customer_email,b.listing_name].join(" ").toLowerCase().includes(q))).slice(0,200);
+  $$("st-tb").innerHTML=R.map(b=>{const stay=b.kind==="stay",un=H.isNew(b),wn=waOf(b.customer_whatsapp);
+    const act=b.status==="requested"?`<button class="bt sm g" data-bka="confirmed" data-id="${esc(b.id)}" type="button">Confirm</button><button class="bt sm" data-bka="declined" data-id="${esc(b.id)}" type="button">Decline</button>`:"";
+    return `<tr class="sfr${un?" unseen":""}" data-bkr="${esc(b.id)}"><td>${un?NEWM:""}<span style="color:var(--d-mut)">${esc(b.ref||"")}</span></td><td class="sfc"><b>${esc(b.customer_name||"")}</b>${b.customer_country?" <small>· "+esc(b.customer_country)+"</small>":""}<br><small>${esc(b.customer_email||"")}</small><br>${b.customer_email?`<a href="mailto:${esc(b.customer_email)}">✉ Email</a>`:""}${wn?`<a href="https://wa.me/${wn}" target="_blank" rel="noopener">WhatsApp</a>`:""}</td><td>${esc(b.listing_name||"")}<br><small style="color:var(--d-mut)">${stay?esc(b.room_name||"Stay"):"Table reservation"}</small></td><td>${stay?esc(dsh(b.check_in))+" → "+esc(dsh(b.check_out))+'<br><small style="color:var(--d-mut)">'+(b.nights||"")+" night"+(b.nights>1?"s":"")+" · "+(b.rooms||1)+" room"+(b.rooms>1?"s":"")+"</small>":esc(dsh(b.visit_date))+(b.visit_time?'<br><small style="color:var(--d-mut)">'+esc(b.visit_time)+"</small>":"")}</td><td>${esc(b.guests||"")}</td><td>${+b.total>0?M(b.total):"-"}</td><td>${b.created_at?esc(sfAgo(b.created_at)):""}</td><td>${b.payment_status&&b.payment_status!=="not_required"?pill(pcls(b.payment_status),String(b.payment_status).replace(/_/g," ")):"-"}</td><td>${pill(cls(b.status),(typeof BK_ST!=="undefined"&&BK_ST[b.status])||b.status)}</td><td class="sfa">${act}</td></tr>`}).join("");
+  $$("st-em").hidden=!!R.length}
+async function bkAct(id,status){const b=B().find(x=>String(x.id)===String(id));if(!b)return;
+  if(!confirm((status==="confirmed"?"Confirm":"Decline")+" booking "+b.ref+" and email "+b.customer_email+"?"))return;
+  const r=await sb.from("bookings").update({status,confirmed_at:status==="confirmed"?new Date().toISOString():null}).eq("id",b.id);
+  if(r.error){toast("Not saved: "+r.error.message,"no");return}
+  if(window.hkBk)window.hkBk.mark([b.id]);
+  let m;try{m=await sb.functions.invoke("booking-notify",{body:{ref:b.ref,event:status}})}catch(x){m={error:x}}
+  if(m.error||(m.data&&m.data.error))toast("Saved, but the automatic email was NOT sent. Open the booking to message the guest.","no");else toast("Saved and email sent to "+b.customer_email,"ok");
+  await loadBookings()}
+function openBk(id){const H=window.hkBk;if(H)H.mark([id]);const b=B().find(x=>String(x.id)===String(id));detail("book",id,openB);
+  setTimeout(()=>{const x=[...document.querySelectorAll("#bklist > details[open]")].find(d=>b&&d.querySelector("summary").textContent.includes(b.ref))||document.querySelector("#bklist > details[open]");if(x)x.scrollIntoView({block:"center"})},80)}
+/* ---- other customer requests (rides, trip plans, general booking requests) ---- */
+const rqAll=()=>(typeof ENQS!=="undefined"&&typeof isSf==="function")?ENQS.filter(e=>!isSf(e)):[];
+const rqP=e=>(e.payload&&typeof e.payload==="object")?e.payload:{};
+function rqSum(e){const p=rqP(e);if(p.plan)return String(p.plan).split("\n")[1]||"Trip plan";
+  return Object.entries(p).filter(([k,v])=>!["name","email","kind","status","whatsapp","phone","notes","ref"].includes(k)&&v!==""&&v!=null&&typeof v!=="object").slice(0,3).map(([k,v])=>k.replace(/_/g," ")+": "+v).join(" · ")}
+function rReq(){const H=window.hkRq;if(!H)return;
+  const L=rqAll(),q=$$("rq-q").value.trim().toLowerCase(),f=$$("rq-f").value,tf=$$("rq-t").value,n=s=>L.filter(e=>sfStat(e)===s).length;
+  $$("rq-k").innerHTML=kp("gold","📨","New requests",n("new"),"Waiting for you")+kp("green","✔","Accepted",n("confirmed"))+kp("blue","🏁","Completed",n("done"))+kp("red","✕","Declined",n("declined"),L.length+" requests in total");
+  const kinds=[...new Set(L.map(e=>e.kind||""))].sort(),ts=$$("rq-t"),sig=kinds.join("|")+"#"+tf;
+  if(ts.dataset.sig!==sig){ts.innerHTML='<option value="">All types</option>'+kinds.map(k=>`<option value="${esc(k)}"${k===tf?" selected":""}>${esc(rqKind({kind:k})[1])}</option>`).join("");ts.dataset.sig=sig}
+  const sc={new:1,confirmed:2,done:2,declined:3,archived:4};
+  const R=L.filter(e=>(!f||sfStat(e)===f)&&(!tf||(e.kind||"")===tf)&&(!q||[rqP(e).name,e.email,rqSum(e),rqKind(e)[1]].join(" ").toLowerCase().includes(q))).slice(0,200);
+  $$("rq-tb").innerHTML=R.map(e=>{const p=rqP(e),s=sfStat(e),K=rqKind(e),un=H.isNew(e);
+    const act=s==="new"?`<button class="bt sm g" data-rqa="confirmed" data-id="${esc(e.id)}" type="button">Accept</button><button class="bt sm" data-rqa="declined" data-id="${esc(e.id)}" type="button">Decline</button>`:s==="confirmed"?`<button class="bt sm" data-rqa="done" data-id="${esc(e.id)}" type="button">Complete</button>`:"";
+    return `<tr class="sfr${un?" unseen":""}" data-rq="${esc(e.id)}"><td>${un?NEWM:""}${K[0]} ${esc(K[1])}</td><td class="sfc"><b>${esc(p.name||"")}</b><br><small>${esc(e.email||"")}</small></td><td style="max-width:340px">${esc(rqSum(e))}</td><td>${e.created_at?esc(sfAgo(e.created_at)):""}</td><td>${pill(sc[s]||4,SF_ST[s]||s)}</td><td class="sfa">${act}</td></tr>`}).join("");
+  $$("rq-em").hidden=!!R.length}
+async function rqPut(e,ns,note){SFST[e.id]={s:ns,n:note==null?((SFST[e.id]||{}).n||""):note,t:new Date().toISOString()};
+  const r=await saveSfSt();if(r.error){toast("Not saved: "+r.error.message,"no");return false}
+  if(window.hkRq)window.hkRq.mark([e.id]);toast("Marked as "+SF_ST[ns].toLowerCase()+".","ok");buildBookings();return true}
+const rqDr=document.createElement("div");rqDr.id="rq-dr";rqDr.hidden=true;D.append(rqDr);let rqCur=null;
+function rqDraw(){const e=rqCur;if(!e)return;const p=rqP(e),s=sfStat(e),o=sfOf(e),K=rqKind(e),wn=waOf(p.whatsapp||p.phone);
+  const fd=Object.entries(p).filter(([k,v])=>k!=="plan"&&v!==""&&v!=null&&typeof v!=="object").map(([k,v])=>`<dt>${esc(k.replace(/_/g," "))}</dt><dd>${esc(v)}</dd>`).join("");
+  rqDr.innerHTML=`<div class="bx"><div class="bh"><b>${K[0]} ${esc(K[1])}</b><button class="xb" data-rqx type="button" aria-label="Close">✕</button></div>
+  <p>${pill(({new:1,confirmed:2,done:2,declined:3}[s])||4,SF_ST[s]||s)} <span style="color:var(--d-mut)">Received ${esc(e.created_at?new Date(e.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"")}</span></p>
+  <dl>${e.email?`<dt>Email</dt><dd><a href="mailto:${esc(e.email)}">${esc(e.email)}</a></dd>`:""}${wn?`<dt>WhatsApp</dt><dd><a href="https://wa.me/${wn}" target="_blank" rel="noopener">Message ${esc(p.whatsapp||p.phone)}</a></dd>`:""}${fd}</dl>
+  ${p.plan?`<h4>Trip plan</h4><pre>${esc(p.plan)}</pre>`:""}
+  <label>Status<select id="rq-s">${Object.entries(SF_ST).map(([k,l])=>`<option value="${k}"${k===s?" selected":""}>${l}</option>`).join("")}</select></label>
+  <label>Private note<textarea id="rq-n" maxlength="1000" rows="3" placeholder="What you told the customer, price quoted, driver assigned...">${esc(o.n||"")}</textarea></label>
+  <div class="row"><button class="bt g" data-rqs="confirmed" type="button">Accept</button><button class="bt" data-rqs="declined" type="button">Decline</button><button class="bt" data-rqs="done" type="button">Complete</button><button class="bt" data-rqs="" type="button">Save status</button></div></div>`}
+function rqOpen(id){const e=rqAll().find(x=>String(x.id)===String(id));if(!e)return;rqCur=e;if(window.hkRq)window.hkRq.mark([e.id]);rqDraw();rqDr.hidden=false;buildBookings()}
+rqDr.addEventListener("click",async ev=>{if(ev.target===rqDr||ev.target.closest("[data-rqx]")){rqDr.hidden=true;return}
+  const b=ev.target.closest("[data-rqs]");if(!b||!rqCur)return;const ns=b.dataset.rqs||$$("rq-s").value;if(await rqPut(rqCur,ns,$$("rq-n").value.trim()))rqDraw()});
+addEventListener("keydown",ev=>{if(ev.key==="Escape")rqDr.hidden=true});
+window.hkOpenSf=openSf;window.hkDetail=detail;window.hkOpenBk=openBk;window.hkOpenRq=rqOpen;
+const draw={dash:()=>{},orders:rOrders,stay:rStay,surf:rSurf,req:rReq,partners:rPartners,income:rIncome,shop:()=>{fillProducts();rShop()}};
+const T={dash:null,orders:"Orders & bookings",stay:"Stay & Eat bookings",surf:"Surf partner bookings",req:"Rides & requests",partners:"Become a partner",income:"Service income",shop:"Shop sales"};
 function setView(v){view=v;D.classList.add("on");back="";$$("hk-back").hidden=true;
   D.querySelectorAll(".vw").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));D.querySelectorAll(".nv[data-v]").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
   D.querySelector(".tp h1").textContent=T[v]||window.hkGreet||"Dashboard";(draw[v]||(()=>{}))();D.querySelector("main").scrollTop=0}
-function detail(tab,id,set){set.add(id);if(tab==="book")buildBookings();else buildApps();back=view;D.classList.remove("on");openTab(tab);const b=$$("hk-back");b.textContent="← Back to "+(T[back]||"Dashboard");b.hidden=false}
+function detail(tab,id,set){set.add(id);if(tab==="book"){if(!String(id).startsWith("s"))bkF="all";buildBookings()}else buildApps();back=view;D.classList.remove("on");openTab(tab);const b=$$("hk-back");b.textContent="← Back to "+(T[back]||"Dashboard");b.hidden=false}
 const bk=document.createElement("button");bk.id="hk-back";bk.type="button";bk.hidden=true;bk.onclick=()=>setView(back||"dash");document.querySelector("#app .tools").prepend(bk);
 D.addEventListener("click",e=>{
+  const ba=e.target.closest("[data-bka]");if(ba){bkAct(ba.dataset.id,ba.dataset.bka);return}
+  const qa=e.target.closest("[data-rqa]");if(qa){const x=rqAll().find(z=>String(z.id)===qa.dataset.id);if(x)rqPut(x,qa.dataset.rqa);return}
+  if(e.target.id==="st-seen"){if(window.hkBk)window.hkBk.mark(B().map(x=>x.id));buildBookings();toast("All bookings marked as seen.","ok");return}
+  if(e.target.id==="rq-seen"){if(window.hkRq)window.hkRq.mark(rqAll().map(x=>x.id));buildBookings();toast("All requests marked as seen.","ok");return}
+  const br=e.target.closest("tr[data-bkr]");if(br&&!e.target.closest("a")){openBk(br.dataset.bkr);return}
+  const rr=e.target.closest("tr[data-rq]");if(rr&&!e.target.closest("a")){rqOpen(rr.dataset.rq);return}
+  const sa=e.target.closest("[data-sfs]");if(sa){sfSet(sa.dataset.id,sa.dataset.sfs);return}
+  if(e.target.id==="sf-seen"){if(window.hkSf)window.hkSf.mark(sfAllL().map(x=>x.id));buildBookings();toast("All surf requests marked as seen.","ok");return}
+  const sr=e.target.closest("tr[data-sf]");if(sr&&!e.target.closest("a")){openSf(sr.dataset.sf);return}
   const n=e.target.closest(".nv[data-v]");if(n){setView(n.dataset.v);return}
   const o=e.target.closest("tr[data-bk]");if(o){detail("book",o.dataset.bk,openB);return}
   const a=e.target.closest("tr[data-ap]");if(a){detail("apps",a.dataset.ap,openA);return}
@@ -1561,8 +1715,8 @@ D.addEventListener("click",e=>{
 D.addEventListener("change",e=>{
   if(e.target.dataset.ss)sb.from("product_sales").update({status:e.target.value}).eq("id",e.target.dataset.ss).then(r=>{if(r.error)toast("Not saved: "+r.error.message,"no");else{toast("Sale updated.","ok");loadSales()}});
   if(e.target.id==="sa-p"){const x=(e.target._it||[])[e.target.value];if(x){$$("sa-t").value=x.title;$$("sa-u").value=+x.price||0}}
-  if(["o-f","o-p","p-f","s-f"].includes(e.target.id))draw[view]()});
-D.addEventListener("input",e=>{if(["o-q","p-q","s-q"].includes(e.target.id))draw[view]();if(e.target.id==="i-r"){rate=Math.min(50,Math.max(0,+e.target.value||0));try{localStorage.setItem("hk_comm",rate)}catch(x){}rIncome()}});
+  if(["o-f","o-p","p-f","s-f","sf-f","sf-p","sf-c","st-f","st-t","st-p","rq-f","rq-t"].includes(e.target.id))draw[view]()});
+D.addEventListener("input",e=>{if(["o-q","p-q","s-q","sf-q","st-q","rq-q"].includes(e.target.id))draw[view]();if(e.target.id==="i-r"){rate=Math.min(50,Math.max(0,+e.target.value||0));try{localStorage.setItem("hk_comm",rate)}catch(x){}rIncome()}});
 async function addSale(){const t=$$("sa-t").value.trim(),q=Math.max(1,parseInt($$("sa-q").value)||1),u=Math.max(0,+$$("sa-u").value||0);
   if(!t){toast("Choose a product or type its name.","no");return}
   const it=($$("sa-p")._it||[])[$$("sa-p").value];
@@ -1575,6 +1729,87 @@ try{sb.channel("ps-live").on("postgres_changes",{event:"*",schema:"public",table
 const w=setInterval(()=>{if(getComputedStyle($$("app")).display!=="none"){clearInterval(w);loadSales()}},600);
 setInterval(()=>{if(view!=="dash"&&D.classList.contains("on"))draw[view]()},30000);
 document.getElementById("dashbtn").addEventListener("click",()=>setView("dash"),true);
+})();
+</script>
+
+<script>
+/* ===== Notifications for EVERY service: stay, tables, surf, rides, trip plans, other requests, partner applications ===== */
+const hkE=()=>typeof ENQS!=="undefined"&&typeof isSf==="function";
+function rqKind(e){const k=(e&&e.kind)||(e&&e.payload&&e.payload.kind)||"";
+  const M={transport_quote:["🛺","Ride request"],booking_request:["📅","Booking request"],trip_plan:["🧭","Trip plan request"],stay_booking:["🏨","Stay request"],table_reservation:["🍽","Table request"],surf_lesson:["🏄","Surf request"]};
+  return M[k]||["📨",k?String(k).replace(/_/g," ").replace(/^./,c=>c.toUpperCase()):"Request"]}
+function rqLabel(e){return rqKind(e)[1]}
+window.hkN={K:"hk_seen_v2",
+  seen(){try{const v=JSON.parse(localStorage.getItem(this.K));return Array.isArray(v)?new Set(v):null}catch(e){return null}},
+  mark(keys){const s=this.seen()||new Set();keys.forEach(k=>s.add(String(k)));try{localStorage.setItem(this.K,JSON.stringify([...s].slice(-3000)))}catch(e){}},
+  isNew(k){const s=this.seen();return !!s&&!s.has(String(k))}};
+const hkMk=(pre,list,pend)=>({list,pending(){return list().filter(pend)},isNew(x){return hkN.isNew(pre+x.id)},mark(ids){hkN.mark(ids.map(i=>pre+i))}});
+window.hkBk=hkMk("b",()=>(typeof BKS!=="undefined"&&BKS)||[],b=>b.status==="requested");
+window.hkSf=hkMk("e",()=>hkE()?ENQS.filter(isSf):[],e=>sfStat(e)==="new");
+window.hkRq=hkMk("e",()=>hkE()?ENQS.filter(e=>!isSf(e)):[],e=>sfStat(e)==="new");
+window.hkAp=hkMk("a",()=>(typeof APPS!=="undefined"&&APPS)||[],a=>a.status==="pending");
+(()=>{
+const g=id=>document.getElementById(id);
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
+const dt=x=>x?new Date(x+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+const VIEW={bk:"stay",sf:"surf",rq:"req",ap:"partners"};
+const bn=document.createElement("div");bn.id="d-sfb";bn.className="sfb";bn.hidden=true;g("v-dash").prepend(bn);
+const goView=v=>{g("dash").classList.add("on");const b=document.querySelector('#dash .nv[data-v="'+v+'"]');if(b)b.click()};
+bn.addEventListener("click",e=>{const c=e.target.closest("[data-nav]");if(c)goView(c.dataset.nav)});
+let appsLoaded=false;
+function items(){const o=[];
+  hkBk.pending().forEach(b=>{const st=b.kind==="stay";o.push({k:"bk",id:b.id,t:b.created_at,nw:hkBk.isNew(b),i:st?"🏨":"🍽",x:(b.customer_name||"A guest")+" · "+(b.listing_name||""),s:(st?"Stay request":"Table request")+(b.ref?" "+b.ref:"")})});
+  hkSf.pending().forEach(e=>{const p=e.payload||{};o.push({k:"sf",id:e.id,t:e.created_at,nw:hkSf.isNew(e),i:"🏄",x:(p.name||"A customer")+" · "+(p.partner||"surf partner"),s:"Surf request"+(p.date?" for "+dt(p.date):"")})});
+  hkRq.pending().forEach(e=>{const p=e.payload||{},K=rqKind(e);o.push({k:"rq",id:e.id,t:e.created_at,nw:hkRq.isNew(e),i:K[0],x:(p.name||e.email||"A customer"),s:K[1]})});
+  hkAp.pending().forEach(a=>o.push({k:"ap",id:a.id,t:a.created_at,nw:hkAp.isNew(a),i:"🤝",x:(a.business_name||"A business")+" applied",s:"Partner application"}));
+  return o.sort((a,b)=>new Date(b.t)-new Date(a.t))}
+function init(){if(hkN.seen()!==null)return;
+  if(typeof bkSeen==="undefined"||bkSeen===null||!appsLoaded)return;
+  hkN.mark([...hkBk.list().map(b=>"b"+b.id),...(hkE()?ENQS.map(e=>"e"+e.id):[]),...hkAp.list().map(a=>"a"+a.id)])}
+function upd(){try{
+  init();
+  const it=items(),tot=it.length,nu=it.filter(x=>x.nw).length,cnt={bk:0,sf:0,rq:0,ap:0},nn={bk:0,sf:0,rq:0,ap:0};
+  it.forEach(x=>{cnt[x.k]++;if(x.nw)nn[x.k]++});
+  [["d-nst","bk"],["d-ns","sf"],["d-nr","rq"]].forEach(([id,k])=>{const b=g(id);if(!b)return;b.textContent=cnt[k];b.hidden=!cnt[k];b.classList.toggle("pulse",nn[k]>0)});
+  const bt=g("booktab");if(bt){const n=cnt.bk+cnt.sf+cnt.rq;bt.textContent=n?"Bookings ("+n+")":"Bookings"}
+  const tb=document.querySelector('.tabs button[data-t="surfp"]');if(tb)tb.textContent=cnt.sf?"Surf partners ("+cnt.sf+")":"Surf partners";
+  const db=g("dashbtn");if(db)db.innerHTML="▦ Dashboard"+(tot?' <span class="hkbd'+(nu?" pulse":"")+'">'+tot+"</span>":"");
+  const bc=g("d-bn");if(bc){bc.textContent=tot;bc.hidden=!tot;bc.classList.toggle("pulse",nu>0)}
+  if(typeof BASE_TITLE!=="undefined")document.title=(tot?"("+tot+") ":"")+BASE_TITLE;
+  g("d-bl").innerHTML=tot?'<h5>Needs your attention</h5>'+it.slice(0,10).map(x=>`<button type="button" class="bi" data-k="${x.k}" data-id="${esc(x.id)}"><span class="ic">${x.i}</span><span><b>${esc(x.x)}${x.nw?'<i class="nwm">NEW</i>':""}</b><small>${esc(x.s)} · ${esc(x.t?ago(x.t):"")}</small></span></button>`).join(""):'<p class="nt" style="padding:14px;text-align:center">You are all caught up ✓</p>';
+  if(tot){const l=it[0],ch=[["bk","🏨","Stay & Eat"],["sf","🏄","Surf"],["rq","📨","Requests"],["ap","🤝","Applications"]].filter(c=>cnt[c[0]]).map(c=>`<button type="button" class="chip" data-nav="${VIEW[c[0]]}">${c[1]} ${c[2]}<b>${cnt[c[0]]}</b></button>`).join("");
+    bn.innerHTML=`<span style="font-size:24px">🔔</span><div style="flex:1;min-width:220px"><b>${tot} item${tot===1?"":"s"} waiting for you</b><br><small>Latest: ${esc(l.i)} ${esc(l.x)} · ${esc(l.s)} · ${esc(l.t?ago(l.t):"")}</small></div><div class="chips">${ch}</div>`;bn.hidden=false}
+  else bn.hidden=true}catch(e){}}
+function apCheck(){appsLoaded=true;try{const A=hkAp.list(),ids=new Set(A.map(a=>String(a.id)));
+  if(apCheck.ids){const f=A.filter(a=>!apCheck.ids.has(String(a.id))&&a.status==="pending");if(f.length)popup(f.map(a=>Object.assign({_app:1},a)))}apCheck.ids=ids}catch(e){}}
+["buildBookings","buildApps"].forEach(n=>{const o=window[n];if(typeof o==="function")window[n]=function(){const r=o.apply(this,arguments);if(n==="buildApps")apCheck();upd();return r}});
+g("d-bell").addEventListener("click",e=>{e.stopPropagation();g("d-bl").hidden=!g("d-bl").hidden});
+document.addEventListener("click",e=>{const l=g("d-bl");if(l.hidden)return;const x=e.target.closest(".bi");
+  if(x){l.hidden=true;g("dash").classList.add("on");const k=x.dataset.k,id=x.dataset.id;
+    if(k==="sf")window.hkOpenSf(id);else if(k==="bk")window.hkOpenBk(id);else if(k==="rq")window.hkOpenRq(id);else window.hkDetail("apps",id,openA);return}
+  if(!e.target.closest(".bellw"))l.hidden=true});
+addEventListener("keydown",e=>{if(e.key==="Escape")g("d-bl").hidden=true});
+addEventListener("focus",()=>setTimeout(upd,50));
+/* pop-up card the moment something new arrives, whichever service it is for */
+function desc(a){
+  if(a._app)return{i:"🤝",h:"New partner application",d:a.business_name||"A business",v:"partners"};
+  if(a.payload){const p=a.payload||{};
+    if(isSf(a))return{i:"🏄",h:"New surf booking request",d:(p.name||"A customer")+" → "+(p.partner||"surf partner")+(p.date?" · "+dt(p.date):"")+(p.guests?" · "+p.guests+" guest"+(+p.guests===1?"":"s"):""),v:"surf"};
+    const K=rqKind(a);return{i:K[0],h:"New "+K[1].toLowerCase(),d:(p.name||a.email||"A customer"),v:"req"}}
+  const st=a.kind==="stay";
+  return{i:st?"🏨":"🍽",h:st?"New stay booking request":"New table reservation request",d:(a.customer_name||"A guest")+" → "+(a.listing_name||"")+(st&&a.check_in?" · "+dt(a.check_in)+" to "+dt(a.check_out):a.visit_date?" · "+dt(a.visit_date)+(a.visit_time?" "+a.visit_time:""):"")+(a.guests?" · "+a.guests+" guest"+(+a.guests===1?"":"s"):""),v:"stay"}}
+function popup(fresh){if(!fresh.length)return;
+  const ds=fresh.map(desc),f=ds[0],old=g("hk-pop");if(old)old.remove();
+  const d=document.createElement("div");d.id="hk-pop";d.setAttribute("role","status");
+  d.innerHTML=`<b>${f.i} ${fresh.length===1?esc(f.h):fresh.length+" new requests"}</b><small>${fresh.length===1?esc(f.d):esc(ds.slice(0,3).map(x=>x.i+" "+x.d).join("  ·  "))}</small><div class="r"><button type="button" class="g">Review</button><button type="button">Dismiss</button></div>`;
+  document.body.append(d);const kill=()=>d.remove();setTimeout(kill,15000);
+  d.querySelectorAll("button")[1].onclick=kill;d.querySelector(".g").onclick=()=>{kill();goView(f.v)}}
+const ob=window.bkNotify;
+if(typeof ob==="function")window.bkNotify=function(fresh){ob.apply(this,arguments);try{popup(fresh)}catch(x){}};
+/* partner applications are only fetched while this page is open: check them regularly so they notify too */
+setInterval(()=>{if(document.hidden||typeof loadApps!=="function")return;const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#aplist"))return;Promise.resolve(loadApps()).catch(()=>{})},30000);
+setTimeout(()=>{appsLoaded=true;upd()},25000);
+setInterval(upd,60000);upd();
 })();
 </script>
 </body>
