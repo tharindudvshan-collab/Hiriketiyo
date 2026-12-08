@@ -601,9 +601,10 @@ async function loadDefaults(){
   DEF={};DEFFAIL=true;
   setTimeout(()=>{if(DEFFAIL&&!PVDEF)toast("Could not read the original texts. Open admin.html through your website address (https://...) or a local server instead of double-clicking the file, and keep it in the same folder as index.html.","no")},5000)}
 async function boot(){
-  pv.src="index.html?hkpreview=1#"+$("#pgsel").value;
+  loadBookings();   /* requests first: they matter most */
   await loadDefaults();
-  build();buildTheme();buildContent();fit();loadShop();loadSP();loadSTY();loadApps();loadBookings();loadSeason();
+  setTimeout(()=>{pv.src="index.html?hkpreview=1#"+$("#pgsel").value},1500);   /* website preview can wait */
+  build();buildTheme();buildContent();fit();loadShop();loadSP();loadSTY();loadApps();loadSeason();
   const [im,tr]=await Promise.all([sb.from("site_images").select("*"),sb.from("site_theme").select("key,value").in("key",["theme","content"])]);
   if(im.error)toast("Could not load images: "+im.error.message+". Run the Supabase SQL (site_images table) first.","no");
   rows=Object.fromEntries((im.data||[]).map(r=>[r.slot,r]));build();
@@ -1034,8 +1035,7 @@ async function bkDel(b){if(!b._enq)return sb.from("bookings").delete().eq("id",b
   return r.error||(r.data&&r.data.length)?r:{error:{message:"the database does not allow deleting this request. Decline it instead."}}}
 const bkMail=async(b,event)=>b._enq?{error:"no booking record"}:sb.functions.invoke("booking-notify",{body:{ref:b.ref,event}});
 async function loadBookings(){
-  const r=await sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500);
-  await loadEnq();await loadSfSt();
+  const [r]=await Promise.all([sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500),loadEnq(),loadSfSt()]);   /* all three at once */
   if(r.error){BKS=[];BKERR=r.error.message}else{BKS=r.data||[];BKERR=""}
   BKS=BKS.concat(ENQS.filter(isStayEnq).map(enqToBk)).sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
   ENQS=ENQS.filter(e=>!isStayEnq(e));
