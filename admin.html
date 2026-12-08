@@ -1018,10 +1018,27 @@ let BKS=[],bkF="requested";const openB=new Set();
 let ENQS=[],BKERR="",ENQERR="";
 async function loadEnq(){   /* requests the website saved as plain enquiries because the booking function failed */
   try{const r=await sb.from("enquiries").select("*").order("created_at",{ascending:false}).limit(200);ENQS=r.error?[]:(r.data||[]);ENQERR=r.error?r.error.message:""}catch(e){ENQS=[];ENQERR=String(e.message||e)}}
+/* Stay / table requests saved through the backup form (enquiries table) are shown as bookings, not under Rides */
+const isStayEnq=e=>{const p=(e&&e.payload)||{};return p.kind==="stay_booking"||p.kind==="table_reservation"};
+function enqToBk(e){const p=e.payload,o=SFST[e.id]||{},q=p.pricing||{},stay=p.kind==="stay_booking",s=o.s||"new";
+  return{_enq:e.id,id:"enq-"+e.id,ref:p.ref||"WEB-"+String(e.id).slice(0,6).toUpperCase(),kind:stay?"stay":"table",created_at:e.created_at,
+    status:s==="new"?"requested":s==="done"?"completed":s==="archived"?"cancelled":s,admin_note:o.n||"",
+    customer_name:p.name||"",customer_email:p.email||e.email||"",customer_whatsapp:p.whatsapp||"",customer_country:p.country||"",notes:p.notes||"",customer_notes:p.notes||"",
+    listing_id:p.listing_id,listing_name:p.partner||p.venue||"",room_name:p.room||"",check_in:p.check_in,check_out:p.check_out,nights:p.nights,rooms:p.rooms,guests:p.guests,
+    visit_date:p.date,visit_time:p.time,currency:q.currency,subtotal:q.subtotal,service_fee:q.customer_fee,total:q.total,payment_status:p.payment_status}}
+async function bkUpd(b,v){if(!b._enq)return sb.from("bookings").update(v).eq("id",b.id);
+  const o=SFST[b._enq]||{};SFST[b._enq]={s:v.status==="requested"?"new":v.status==="completed"?"done":v.status,n:v.admin_note===undefined?(o.n||""):(v.admin_note||""),t:new Date().toISOString()};
+  return saveSfSt()}
+async function bkDel(b){if(!b._enq)return sb.from("bookings").delete().eq("id",b.id);
+  const r=await sb.from("enquiries").delete().eq("id",b._enq).select();
+  return r.error||(r.data&&r.data.length)?r:{error:{message:"the database does not allow deleting this request. Decline it instead."}}}
+const bkMail=async(b,event)=>b._enq?{error:"no booking record"}:sb.functions.invoke("booking-notify",{body:{ref:b.ref,event}});
 async function loadBookings(){
   const r=await sb.from("bookings").select("*").order("created_at",{ascending:false}).limit(500);
   await loadEnq();await loadSfSt();
   if(r.error){BKS=[];BKERR=r.error.message}else{BKS=r.data||[];BKERR=""}
+  BKS=BKS.concat(ENQS.filter(isStayEnq).map(enqToBk)).sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
+  ENQS=ENQS.filter(e=>!isStayEnq(e));
   const ids=new Set([...BKS.map(b=>"b"+b.id),...ENQS.map(e=>"e"+e.id)]);
   if(bkSeen){const fresh=[...BKS.filter(b=>!bkSeen.has("b"+b.id)),...ENQS.filter(e=>!bkSeen.has("e"+e.id))];bkNotify(fresh)}
   bkSeen=ids;
@@ -1135,9 +1152,9 @@ function bookCard(a){
     <div class="row"><button type="button" class="f-ok">Confirm and email customer</button><button type="button" class="ghost f-no">Decline and email customer</button><button type="button" class="ghost f-del">Delete</button><span class="st"></span></div></div>`;
   const st=$(".st",d);
   const act=async(status,event)=>{st.textContent="Saving...";st.className="st";
-    const r=await sb.from("bookings").update({status,admin_note:$(".f-n",d).value.trim()||null,confirmed_at:status==="confirmed"?new Date().toISOString():null}).eq("id",a.id);
+    const r=await bkUpd(a,{status,admin_note:$(".f-n",d).value.trim()||null,confirmed_at:status==="confirmed"?new Date().toISOString():null});
     if(r.error){st.textContent="Not saved: "+r.error.message;st.className="st no";return}
-    const m=await sb.functions.invoke("booking-notify",{body:{ref:a.ref,event}});
+    const m=await bkMail(a,event);
     if(m.error||(m.data&&m.data.error)){toast("Saved, but the automatic email was NOT sent. Your mail app opens with the message instead.","no");
       const nt=$(".f-n",d).value.trim(),fn=String(a.customer_name||"").split(" ")[0]||"there";
       setTimeout(()=>{location.href="mailto:"+encodeURIComponent(a.customer_email)+"?subject="+encodeURIComponent((status==="confirmed"?"Your booking is confirmed: ":"About your booking: ")+a.ref)+"&body="+encodeURIComponent(`Hello ${fn},\n\n`+(status==="confirmed"?`Your booking ${a.ref} at ${a.listing_name} (${plan}) is confirmed.`:`Unfortunately booking ${a.ref} at ${a.listing_name} (${plan}) is not available.`)+(nt?`\n\n${nt}`:"")+`\n\nHIRIKETIYO`)},600)}
@@ -1146,7 +1163,7 @@ function bookCard(a){
   $(".f-ok",d).onclick=()=>act("confirmed","confirmed");
   $(".f-no",d).onclick=()=>{if(confirm("Decline this booking and email the customer?"))act("declined","declined")};
   $(".f-del",d).onclick=async()=>{if(!confirm("Delete booking "+a.ref+"? This cannot be undone."))return;
-    const r=await sb.from("bookings").delete().eq("id",a.id);if(r.error){st.textContent="Not deleted: "+r.error.message;st.className="st no";return}
+    const r=await bkDel(a);if(r.error){st.textContent="Not deleted: "+r.error.message;st.className="st no";return}
     toast("Booking deleted.","ok");await loadBookings()};
   return d}
 
@@ -1647,11 +1664,11 @@ function rStay(){const H=window.hkBk;if(!H)return;
     return `<tr class="sfr${un?" unseen":""}" data-bkr="${esc(b.id)}"><td>${un?NEWM:""}<span style="color:var(--d-mut)">${esc(b.ref||"")}</span></td><td class="sfc"><b>${esc(b.customer_name||"")}</b>${b.customer_country?" <small>· "+esc(b.customer_country)+"</small>":""}<br><small>${esc(b.customer_email||"")}</small><br>${b.customer_email?`<a href="mailto:${esc(b.customer_email)}">✉ Email</a>`:""}${wn?`<a href="https://wa.me/${wn}" target="_blank" rel="noopener">WhatsApp</a>`:""}</td><td>${esc(b.listing_name||"")}<br><small style="color:var(--d-mut)">${stay?esc(b.room_name||"Stay"):"Table reservation"}</small></td><td>${stay?esc(dsh(b.check_in))+" → "+esc(dsh(b.check_out))+'<br><small style="color:var(--d-mut)">'+(b.nights||"")+" night"+(b.nights>1?"s":"")+" · "+(b.rooms||1)+" room"+(b.rooms>1?"s":"")+"</small>":esc(dsh(b.visit_date))+(b.visit_time?'<br><small style="color:var(--d-mut)">'+esc(b.visit_time)+"</small>":"")}</td><td>${esc(b.guests||"")}</td><td>${+b.total>0?M(b.total):"-"}</td><td>${b.created_at?esc(sfAgo(b.created_at)):""}</td><td>${b.payment_status&&b.payment_status!=="not_required"?pill(pcls(b.payment_status),String(b.payment_status).replace(/_/g," ")):"-"}</td><td>${pill(cls(b.status),(typeof BK_ST!=="undefined"&&BK_ST[b.status])||b.status)}</td><td class="sfa">${act}</td></tr>`}).join("");
   $$("st-em").hidden=!!R.length}
 async function bkAct(id,status){const b=B().find(x=>String(x.id)===String(id));if(!b)return;
-  if(!confirm((status==="confirmed"?"Confirm":"Decline")+" booking "+b.ref+" and email "+b.customer_email+"?"))return;
-  const r=await sb.from("bookings").update({status,confirmed_at:status==="confirmed"?new Date().toISOString():null}).eq("id",b.id);
+  if(!confirm((status==="confirmed"?"Confirm":"Decline")+" booking "+b.ref+(b._enq?"? No automatic email is sent for this one.":" and email "+b.customer_email+"?")))return;
+  const r=await bkUpd(b,{status,confirmed_at:status==="confirmed"?new Date().toISOString():null});
   if(r.error){toast("Not saved: "+r.error.message,"no");return}
   if(window.hkBk)window.hkBk.mark([b.id]);
-  let m;try{m=await sb.functions.invoke("booking-notify",{body:{ref:b.ref,event:status}})}catch(x){m={error:x}}
+  let m;try{m=await bkMail(b,status)}catch(x){m={error:x}}
   if(m.error||(m.data&&m.data.error))toast("Saved, but the automatic email was NOT sent. Open the booking to message the guest.","no");else toast("Saved and email sent to "+b.customer_email,"ok");
   await loadBookings()}
 function openBk(id){const H=window.hkBk;if(H)H.mark([id]);const b=B().find(x=>String(x.id)===String(id));detail("book",id,openB);
@@ -1810,6 +1827,119 @@ if(typeof ob==="function")window.bkNotify=function(fresh){ob.apply(this,argument
 setInterval(()=>{if(document.hidden||typeof loadApps!=="function")return;const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#aplist"))return;Promise.resolve(loadApps()).catch(()=>{})},30000);
 setTimeout(()=>{appsLoaded=true;upd()},25000);
 setInterval(upd,60000);upd();
+})();
+</script>
+<style id="hk-ac-css">
+.ac{border:1px solid var(--d-line);border-radius:14px;padding:16px;margin-bottom:16px}
+.ac h3{margin:0 0 4px}.ac .sub{color:var(--d-mut);margin:0 0 10px}
+.ac-f{display:flex;gap:8px;flex-wrap:wrap}.ac button,.ac a{font:inherit;color:inherit;border:1px solid var(--d-line);background:none;border-radius:9px;padding:8px 14px;cursor:pointer;text-decoration:none}
+.ac [aria-pressed=true]{border-color:var(--d-gold);color:var(--d-gold)}.ac .go{background:var(--d-gold);border-color:var(--d-gold);color:#15120a;font-weight:700}
+.ac-r{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--d-line);margin-top:10px}
+.ac-r div{flex:1;min-width:220px}.ac-r small{display:block;color:var(--d-mut)}.ac-r .hot{color:#ff8a8a}
+</style>
+<script id="hk-ac">
+(()=>{
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const K="hk_msgd",msgd=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}};
+const setMsgd=k=>{const m=msgd();m[k]=Date.now();try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}};
+const pend=n=>{try{return window[n]?window[n].pending():[]}catch(e){return[]}};
+const T={stay:"Stay & Eat",surf:"Surf",req:"Rides & requests",partners:"Partners"};
+function items(){
+  const out=[],add=(v,id,name,what,date,phone,created)=>{
+    const days=date?Math.ceil((new Date(String(date).slice(0,10)+"T23:59")-Date.now())/864e5)-1:null,
+      hrs=created?Math.max(0,(Date.now()-new Date(created))/36e5):0;
+    let wa=String(phone||"").replace(/\D/g,"");if(wa.startsWith("0"))wa="94"+wa.slice(1);
+    out.push({v,id,key:v+id,name:name||"Customer",what:what||T[v],days,hrs,wa,
+      score:(days!=null&&days<=2?1000-days*100:0)+Math.min(hrs,500)})};
+  pend("hkBk").forEach(b=>add("stay",b.id,b.customer_name,b.listing_name,b.check_in||b.visit_date,b.customer_whatsapp,b.created_at));
+  [["hkSf","surf"],["hkRq","req"]].forEach(([h,v])=>pend(h).forEach(e=>{const p=e.payload||{};
+    add(v,e.id,p.name||e.email,p.partner||(p.pickup?p.pickup+" to "+p.destination:p.service),p.date,p.whatsapp||p.phone,e.created_at)}));
+  pend("hkAp").forEach(a=>add("partners",a.id,a.business_name||a.name,"Partner application",null,a.phone,a.created_at));
+  return out.sort((a,b)=>b.score-a.score)}
+const when=x=>{const a=x.hrs<1?"just now":x.hrs<48?Math.floor(x.hrs)+" h ago":Math.floor(x.hrs/24)+" days ago";
+  const d=x.days==null?"":x.days<0?"Date has passed":x.days===0?"Needed today":x.days===1?"Needed tomorrow":"In "+x.days+" days";
+  return`<span class="${x.days!=null&&x.days<=1||x.hrs>=12?"hot":""}">${d?d+", ":""}received ${a}</span>`};
+const row=x=>{const done=msgd()[x.key],hi=encodeURIComponent(`Hello ${x.name.split(" ")[0]}, this is HIRIKETIYO. We received your request (${x.what}) and we are checking it now.`);
+  return`<div class="ac-r"><div><b>${esc(x.name)}</b>, ${esc(x.what)}<small>${T[x.v]}. ${when(x)}</small><small>${done?"✓ Messaged. Next: check availability, then decide.":x.wa?"Next: message the customer.":"Next: open and reply by email."}</small></div>
+  ${x.wa?`<a href="https://wa.me/${x.wa}?text=${hi}" target="_blank" rel="noopener" data-msg="${esc(x.key)}">1. Message</a>`:""}<button type="button" class="go" data-open="${x.v}" data-id="${esc(x.id)}">${x.wa?"2. ":""}Review and decide</button></div>`};
+let filter="",last="";
+function box(parent,id){let b=document.getElementById(id);if(!b){b=document.createElement("section");b.id=id;b.className="ac";parent.prepend(b)}return b}
+function paint(force){
+  const dash=document.getElementById("v-dash");if(!dash)return;
+  const all=items(),sig=JSON.stringify([all.map(x=>[x.key,Math.floor(x.hrs)]),msgd(),filter]);
+  if(!force&&sig===last&&document.getElementById("ac-dash"))return;last=sig;
+  const L=all.filter(x=>!filter||x.v===filter),urgent=all.filter(x=>x.days!=null&&x.days<=1).length;
+  box(dash,"ac-dash").innerHTML=`<h3>${all.length?all.length+" waiting for you":"All caught up"}</h3><p class="sub">${all.length?(urgent?urgent+" needed by tomorrow or overdue. ":"")+"Start at the top: the most urgent comes first.":"New bookings and requests will appear here."}</p>
+  <div class="ac-f">${[["","All"],...Object.entries(T)].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${filter===k}">${l} (${all.filter(x=>!k||x.v===k).length})</button>`).join("")}</div>${L.slice(0,8).map(row).join("")}${L.length>8?`<p class="sub">${L.length-8} more after these.</p>`:""}`;
+  Object.keys(T).forEach(v=>{const p=document.getElementById("v-"+v);if(!p)return;const l=all.filter(x=>x.v===v);
+    box(p,"ac-"+v).innerHTML=`<p class="sub">${v==="partners"?"1. Contact the business. 2. Check their details. 3. Approve or reject.":"1. Message the customer. 2. Check availability. 3. Confirm or decline."}</p>${l.length?row(l[0]):"<b>Nothing waiting here.</b>"}`})}
+document.addEventListener("click",e=>{
+  const f=e.target.closest(".ac [data-f]"),m=e.target.closest(".ac [data-msg]"),o=e.target.closest(".ac [data-open]");
+  if(f){filter=f.dataset.f;paint(true)}
+  if(m){setMsgd(m.dataset.msg);setTimeout(()=>paint(true),100)}
+  if(o){const v=o.dataset.open,id=o.dataset.id,n=document.querySelector(`.nv[data-v="${v}"]`);if(n)n.click();
+    const fn={stay:window.hkOpenBk,surf:window.hkOpenSf,req:window.hkOpenRq}[v];if(fn)fn(id)}});
+setInterval(paint,2000);paint();
+})();
+</script>
+<style id="hk-case-css">
+#hk-case{position:fixed;inset:0;z-index:99999;overflow:auto;background:#0c0e13;color:#e9ebf0;padding:24px;font:15px/1.6 system-ui,sans-serif}
+#hk-case .w{max-width:960px;margin:auto}#hk-case .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+#hk-case section{background:#141821;border:1px solid #262c38;border-radius:14px;padding:18px;margin-bottom:16px}#hk-case h1{margin:0}#hk-case h2{font-size:16px;margin:0 0 8px}
+#hk-case dl{display:grid;grid-template-columns:140px 1fr;gap:6px;margin:0}#hk-case dt{color:#929bad}#hk-case dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+#hk-case button,#hk-case a.b,.hk-csv{font:inherit;color:inherit;background:none;border:1px solid #39414f;border-radius:9px;padding:8px 14px;margin:4px 6px 4px 0;cursor:pointer;text-decoration:none;display:inline-block}
+#hk-case .gold{background:#e3b24d;color:#15120a;border-color:#e3b24d;font-weight:700}#hk-case textarea{width:100%;box-sizing:border-box;background:#0c0e13;color:inherit;border:1px solid #39414f;border-radius:9px;padding:10px;font:inherit}
+@media print{body>*:not(#hk-case){display:none!important}#hk-case{position:static;background:#fff;color:#000}#hk-case section{background:#fff}#hk-case button,#hk-case a.b,#hk-case .act{display:none}}
+</style>
+<script id="hk-case-js">
+(()=>{
+const m=location.hash.match(/^#case=(stay|surf|req):(.+)$/),H={stay:"hkBk",surf:"hkSf",req:"hkRq"};
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const open=(v,id)=>window.open(location.pathname+location.search+"#case="+v+":"+encodeURIComponent(id),"_blank");
+window.hkOpenBk=id=>open("stay",id);window.hkOpenSf=id=>open("surf",id);window.hkOpenRq=id=>open("req",id);
+addEventListener("click",e=>{const tr=e.target.closest("tr.sfr");if(!tr||e.target.closest("a,button,select,input"))return;
+  const d=tr.dataset,v=d.bkr?"stay":d.sf?"surf":d.rq?"req":"";if(v){e.stopPropagation();open(v,d.bkr||d.sf||d.rq)}},true);
+const list=v=>{try{return window[H[v]].list()}catch(e){return[]}};
+function norm(v,r){
+  if(v==="stay")return{v,id:r.id,name:r.customer_name,email:r.customer_email,wa:r.customer_whatsapp,at:r.created_at,status:r.status,note:r.admin_note,title:r.listing_name,ref:r.ref,
+    data:{Place:r.listing_name,Room:r.room_name,"Check in":r.check_in,"Check out":r.check_out,Nights:r.nights,Rooms:r.rooms,"Visit date":r.visit_date,"Visit time":r.visit_time,Guests:r.guests,Country:r.customer_country,"Customer notes":r.notes},
+    money:+r.total?{Subtotal:r.subtotal,"Service fee":r.service_fee,Total:(r.currency||"")+" "+r.total,Payment:String(r.payment_status||"").replace(/_/g," ")}:null};
+  const p=r.payload||{},o=SFST[r.id]||{},data={};
+  Object.entries(p).forEach(([k,x])=>{if(!["name","email","whatsapp","phone","kind","status"].includes(k)&&typeof x!=="object")data[k.replace(/_/g," ")]=x});
+  return{v,id:r.id,name:p.name,email:r.email||p.email,wa:p.whatsapp||p.phone,at:r.created_at,status:o.s||"new",note:o.n,title:p.partner||(v==="surf"?"Surf booking":"Customer request"),ref:p.ref,data}}
+const dl=o=>"<dl>"+Object.entries(o).filter(([,x])=>x!=null&&x!=="").map(([k,x])=>`<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join("")+"</dl>";
+function draw(c){
+  let el=document.getElementById("hk-case");if(!el){el=document.createElement("div");el.id="hk-case";document.body.append(el)}
+  let wa=String(c.wa||"").replace(/\D/g,"");if(wa.startsWith("0"))wa="94"+wa.slice(1);
+  const hi=`Hello ${String(c.name||"").split(" ")[0]}, `,T={"We got it":"we received your request and are checking availability.","Ask details":"could you tell us a little more, such as your arrival time and any special needs?","Confirmed":"good news, your request is confirmed. We will share the details shortly.","Not available":"sorry, that option is not available. Would another date or option work for you?"};
+  const hist=c.email?Object.keys(H).flatMap(v=>list(v).map(r=>norm(v,r))).filter(x=>x.id!==c.id&&String(x.email||"").toLowerCase()===c.email.toLowerCase()):[];
+  document.title=(c.name||"Request")+" | HIRIKETIYO";
+  el.innerHTML=`<div class="w"><div class="act"><button data-c="close">Close tab</button><button data-c="print">Print or save PDF</button><button data-c="copy">Copy details</button></div>
+  <section><h1>${esc(c.name||"Customer")}</h1><div>${esc(c.title)}${c.ref?", reference "+esc(c.ref):""}</div><div>Status: <b>${esc({new:"New",requested:"New",done:"Completed"}[c.status]||c.status)}</b>, received ${esc(c.at?new Date(c.at).toLocaleString("en-GB"):"")}</div></section>
+  <div class="g"><div><section id="hk-det"><h2>Request details</h2>${dl(c.data)}</section>${c.money?`<section><h2>Price</h2>${dl(c.money)}</section>`:""}</div>
+  <div><section><h2>Contact</h2>${dl({Email:c.email,WhatsApp:c.wa})}<div class="act">${wa?Object.entries(T).map(([k,t])=>`<a class="b" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(hi+t+" HIRIKETIYO")}">${k}</a>`).join(""):""}${c.email?`<a class="b" href="mailto:${esc(c.email)}">Email</a>`:""}</div></section>
+  <section class="act"><h2>Decide</h2><textarea id="hk-note" rows="3" maxlength="1000" placeholder="${c.v==="stay"?"Note (included in the customer email)":"Private note"}">${esc(c.note||"")}</textarea>
+  <button class="gold" data-c="confirmed">Confirm</button><button data-c="declined">Decline</button><button data-c="${c.v==="stay"?"completed":"done"}">Mark completed</button><div id="hk-msg" role="status"></div></section>
+  <section class="act"><h2>Same customer (${hist.length})</h2>${hist.map(x=>`<a class="b" target="_blank" href="#case=${x.v}:${esc(encodeURIComponent(x.id))}">${esc(x.title)}, ${esc(String(x.at||"").slice(0,10))}</a>`).join("")||"First request from this email."}</section></div></div></div>`;
+  el.onclick=async e=>{const b=e.target.closest("[data-c]");if(!b)return;const a=b.dataset.c,say=t=>document.getElementById("hk-msg").textContent=t;
+    if(a==="close")return window.close();if(a==="print")return print();
+    if(a==="copy"){await navigator.clipboard.writeText([c.name,c.email,c.wa,document.getElementById("hk-det").innerText].join("\n"));b.textContent="Copied";return}
+    const mail=c.v==="stay"&&a!=="completed";
+    if(!confirm("Save this request as "+a+(mail?" and email the customer?":"?")))return;
+    const note=document.getElementById("hk-note").value.trim();say("Saving...");let r,sent="";
+    if(c.v==="stay"){const row=list("stay").find(x=>String(x.id)===String(c.id));
+      r=await bkUpd(row,{status:a,admin_note:note||null,...(a==="confirmed"?{confirmed_at:new Date().toISOString()}:{})});
+      if(!r.error&&mail){try{const s=await bkMail(row,a);sent=s.error||(s.data&&s.data.error)?" The email was NOT sent, so message the customer.":" Email sent."}catch(x){sent=" The email was NOT sent, so message the customer."}}}
+    else{SFST[c.id]={s:a,n:note,t:new Date().toISOString()};r=await saveSfSt()}
+    if(r.error)return say("Not saved: "+r.error.message);
+    await loadBookings();const n=list(c.v).find(x=>String(x.id)===String(c.id));if(n)draw(norm(c.v,n));say("Saved."+sent)}}
+if(m){const t=setInterval(()=>{const r=list(m[1]).find(x=>String(x.id)===decodeURIComponent(m[2]));if(!r)return;clearInterval(t);window[H[m[1]]].mark([r.id]);draw(norm(m[1],r))},500);
+  addEventListener("hashchange",()=>location.reload())}
+else{const b=document.createElement("button");b.type="button";b.className="hk-csv";b.textContent="Export all requests (CSV)";
+  b.onclick=()=>{const q=x=>{let s=String(x==null?"":x);if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+    const rows=[["Type","Received","Name","Email","WhatsApp","About","Status"],...Object.keys(H).flatMap(v=>list(v).map(r=>{const c=norm(v,r);return[v,c.at,c.name,c.email,c.wa,c.title,c.status]}))];
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"}));a.download="hiriketiyo-requests.csv";a.click()};
+  const d=document.getElementById("v-dash");if(d)d.append(b)}
 })();
 </script>
 </body>
