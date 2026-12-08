@@ -6,7 +6,7 @@ const AL={do:['do','do','surf'],surfpartners:['surfpartners','sf-top','surf'],pa
 function tog(){const n=document.getElementById('mob');const o=n.classList.toggle('open');document.querySelector('.menu').setAttribute('aria-expanded',o)}
 function route(){let k=location.hash.slice(1)||'home';const al=AL[k];let h=al?al[0]:k;if(!P.includes(h)){h='home';k='home'}const cur=al?al[2]:h;
 document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===h));
-document.querySelectorAll('.nl a,.mobnav a').forEach(a=>a.getAttribute('href')==='#'+cur&&!a.classList.contains('cta')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.querySelectorAll('.nl a,.mobnav a').forEach(a=>{const t=h==='surfpartners'&&a.closest('.mobnav')?'surfpartners':cur;a.getAttribute('href')==='#'+t&&!a.classList.contains('cta')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
 document.getElementById('mob').classList.remove('open');document.querySelector('.menu').setAttribute('aria-expanded','false');const t=al&&document.getElementById(al[1]);t?t.scrollIntoView():window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 const S={surf:['Surf lesson','Browse surf partners','#surfpartners'],stay:['A stay by the bay','Browse stays','#stay'],food:['Local food','Browse food &amp; drink','#stay'],ride:['Coastal tuk-tuk trip','Request a quote','#transport']};
@@ -69,9 +69,9 @@ build();
 new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(build,60)}).observe(g,{subtree:true,childList:true,characterData:true});
 })();
 
-// Experiences page: reveal-on-scroll for the editorial sections (the hash is reserved for page routing)
-(()=>{const x=document.getElementById('surf');if(!x||!('IntersectionObserver'in window))return;
+// Experiences + Surf Partners pages: reveal-on-scroll for the editorial sections (the hash is reserved for page routing)
+['surf','surfpartners'].forEach(id=>{const x=document.getElementById(id);if(!x||!('IntersectionObserver'in window))return;
 x.classList.add('rvon');
 const rv=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('rvin');rv.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
 x.querySelectorAll('.rv').forEach(el=>rv.observe(el));
-})();
+});

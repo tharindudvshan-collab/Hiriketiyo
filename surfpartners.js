@@ -70,9 +70,14 @@ const cats=document.createElement('div');cats.className='sf-cats';cats.hidden=tr
 const chips=document.createElement('div');chips.className='sf-chips';chips.hidden=true;chips.setAttribute('role','group');chips.setAttribute('aria-label','Skill level');
 const count=document.createElement('p');count.className='sf-count';count.setAttribute('aria-live','polite');count.hidden=true;
 const list=document.createElement('div');list.className='sf-list';
-const none=document.createElement('p');none.className='mut sf-none';none.hidden=true;none.textContent='No surf partners match your search. Clear a filter to see more.';
+const none=document.createElement('div');none.className='sf-none';none.hidden=true;
+const noneTxt=document.createElement('p');noneTxt.className='mut';noneTxt.textContent='No surf partners match your search. Clear a filter to see more.';
+const noneBtn=document.createElement('button');noneBtn.type='button';noneBtn.className='btn';noneBtn.textContent='Clear filters';none.append(noneTxt,noneBtn);
 app.append(cats,bar,chips,count,list,none);
 const emptyBox=app.querySelector('.sf-empty');
+/* while partners load: skeleton cards instead of a flash of the empty message */
+if(emptyBox)emptyBox.hidden=true;
+const skel=document.createElement('div');skel.className='sf-skel';skel.setAttribute('aria-hidden','true');skel.innerHTML='<i></i><i></i><i></i>';app.prepend(skel);
 
 const fp=p=>(f.cat?p.pk.filter(k=>catOf(p,k)===f.cat):p.pk).map(k=>k.price).filter(v=>v>0).reduce((a,v)=>a?Math.min(a,v):v,0);
 function card(p){
@@ -98,7 +103,7 @@ function view(){
   else r.sort((a,b)=>a.name.localeCompare(b.name));
   if(f.sort==='top'&&!items.some(p=>p.rating||p.feat)){r.sort((a,b)=>items.indexOf(a)-items.indexOf(b))}
   const C=CATS[f.cat];list.innerHTML=r.map(card).join('');none.hidden=!(items.length&&!r.length);
-  none.textContent=!f.q&&!f.lv&&!f.ty&&C?C.empty:C?C.none:'No partners match your search. Clear a filter to see more.';
+  noneTxt.textContent=!f.q&&!f.lv&&!f.ty&&C?C.empty:C?C.none:'No partners match your search. Clear a filter to see more.';
   count.textContent=r.length+' '+(C?C.noun[r.length===1?0:1]:(r.length===1?'partner':'partners'));
   chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.lv||'')===f.lv)));
 }
@@ -116,6 +121,8 @@ function setCat(c,push){
   sel.setAttribute('aria-label',gen?'Type':'Lesson type');sel.options[0].textContent=gen?'Any type':'Any lesson type';
   if(push){const h=C?C.hash:'surfpartners';if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h)}
   view()}
+noneBtn.addEventListener('click',()=>setCat(f.cat,false));
+root.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 cats.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.cat||'',true)});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!items.length)return;if(HASHCAT[h])setCat(HASHCAT[h],false);else if(h==='surfpartners')setCat('',false)});
 bar.addEventListener('input',e=>{if(e.target.id==='sf-q'){f.q=e.target.value;view()}});
@@ -225,6 +232,7 @@ window.hkSurf={open};
 /* ---------- load ---------- */
 const sb=window.hkSb;
 function show(){
+  skel.remove();
   if(!items.length){if(emptyBox){emptyBox.hidden=false;const t=emptyBox.querySelector('p'),C=CATS[HASHCAT[location.hash.slice(1)]];if(t&&C)t.textContent=C.empty}return}
   if(emptyBox)emptyBox.hidden=true;bar.hidden=false;count.hidden=false;
   const n=c=>items.filter(p=>!c||p.cats.includes(c)).length;

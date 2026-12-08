@@ -146,8 +146,8 @@ html{scroll-padding-top:calc(118px + env(safe-area-inset-top,0px))}
 .menu[aria-expanded=true] .bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .menu[aria-expanded=true] .bars i:nth-child(2){opacity:0;transform:scaleX(0)}
 .menu[aria-expanded=true] .bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-/* mobile menu: 3D drop-in with staggered links */
-@media(max-width:1240px){
+/* mobile menu: 3D drop-in with staggered links (up to 1500px: the menu button is shown up to there) */
+@media(max-width:1500px){
 header .mobnav{display:flex;perspective:800px;visibility:hidden;opacity:0;transform:translateY(-8px) rotateX(-12deg);transform-origin:50% 0;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s .55s;background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:0 0 18px 18px;box-shadow:0 24px 40px -24px #04303d88}
 header .mobnav.open{visibility:visible;opacity:1;transform:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s}
 .mobnav a{opacity:0;transform:translateY(14px) rotateX(-45deg);transform-origin:50% 0;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s,color .2s;transition-delay:0s}
@@ -904,7 +904,7 @@ dialog#pd::backdrop{background:#04303d99}
 .sf-hero p{margin-inline:auto;color:#ffffffdd;max-width:56ch}
 .sf-hero .cap{color:var(--foam)}
 .sf-hero svg{position:absolute;left:0;bottom:-1px;width:100%;height:54px;fill:var(--bg)}
-.sf-main .in{max-width:1080px}
+.sf-wrap .in{max-width:1080px}
 .sf-bar{display:grid;grid-template-columns:1fr auto auto;gap:.6rem;margin:0 0 .9rem}
 .sf-bar input,.sf-bar select{font:inherit;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--txt);min-height:44px}
 .sf-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 .9rem}
@@ -985,14 +985,14 @@ dialog#sfd::backdrop{background:#04303d99}
 
 /* ===== Full-width, full-height pages (every page fills the screen) ===== */
 section{padding-inline:clamp(1.25rem,4vw,5rem)}
-.in,.catalog .in,.xs .in,.tp>.in,.sf-main .in,.ft,footer .in,.dch .in,.xbeyond .in,.xcult .in{max-width:min(100%,2200px)}
+.in,.catalog .in,.xs .in,.tp>.in,.sf-wrap .in,.ft,footer .in,.dch .in,.xbeyond .in,.xcult .in{max-width:min(100%,2200px)}
 footer{padding-inline:clamp(1.25rem,4vw,5rem)}
 main{min-height:calc(100vh - var(--hh,120px));min-height:calc(100dvh - var(--hh,120px))}
 .page.on{display:flex;flex-direction:column;min-height:inherit}
 .page.on>*{flex:0 0 auto}
 .page.on>:last-child{flex:1 0 auto}
 .sf-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
-.sf-main .in{width:100%}
+.sf-wrap .in{width:100%}
 @media(min-width:1500px){.dgrid,.svc-grid{grid-template-columns:repeat(4,1fr)}}
 
 /* website creator credit in the footer bar */
