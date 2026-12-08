@@ -283,8 +283,9 @@ function wire(x){
       if(r.error){console.warn('submit_booking failed:',r.error.message||r.error,'| retrying without listing_id');
         r=await sb.rpc('submit_booking',{p:Object.assign({},bk,{listing_id:null})})}
       const rd=r.data,rf=typeof rd==='string'?rd:(rd&&!r.error?(Array.isArray(rd)?(rd[0]&&(rd[0].ref||Object.values(rd[0])[0])):rd.ref):'');
-      if(!r.error&&typeof rf==='string'&&rf){ref=rf;error=null;
-        try{sb.functions.invoke('booking-notify',{body:{ref,event:'received'}}).catch(()=>{})}catch(e){}}   /* customer + admin emails; never blocks the booking */
+      const rejected=!!(rd&&typeof rd==='object'&&!Array.isArray(rd)&&(rd.ok===false||rd.error));   /* the function answered "no" */
+      if(!r.error&&!rejected){error=null;ref=(typeof rf==='string'&&rf)?rf:'';     /* saved: never file a second, backup copy (it used to appear under Requests) */
+        if(ref){try{sb.functions.invoke('booking-notify',{body:{ref,event:'received'}}).catch(()=>{})}catch(e){}}}   /* customer + admin emails; never blocks the booking */
       else{console.warn('submit_booking did not save the booking (is supabase-bookings.sql installed?):',r.error||r.data);({error}=await sb.rpc('submit_enquiry',{p_kind:'booking_request',p_email:pay.email,p_payload:pay}))}}      /* old path if bookings.sql is not installed yet */
     b.disabled=false;
     if(error){bad('We could not send your request online. Use the WhatsApp button to send the same details.');return}
