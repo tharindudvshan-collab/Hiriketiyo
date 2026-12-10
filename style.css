@@ -1328,3 +1328,26 @@ footer .hf-nav a.hf-biz{font-weight:600}
 @media(max-width:1000px){#join .jn-g4,#join .jn-steps{grid-template-columns:repeat(2,minmax(0,1fr))}#join .jn-fee{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#join .jn-g3,#join .jn-g4,#join .jn-steps,#join .jn-ck2{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#join .jn-card,#join .jn-tile,#join summary::after{transition:none}#join .jn-card:hover,#join .jn-tile:hover{transform:none}}
+
+/* Explore Services marketplace */
+.mk-top{margin-bottom:1.25rem;text-align:center}
+.mk-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.5rem;margin-bottom:2rem}
+.mk-menu[hidden]{display:none}
+.mk-menu section{display:flex;flex-direction:column;gap:.75rem}
+.mk-tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:2rem}
+.mk-tools select{width:auto}
+.mk-chips{display:flex;gap:.5rem;overflow-x:auto;max-width:100%;padding:4px}
+.mk-chips button{flex:none;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:99px;padding:.55rem 1rem;cursor:pointer}
+.mk-chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.mk-sec{margin-bottom:2.5rem}
+.mk-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1rem}
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:1rem}
+.mk-card{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;font:inherit;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s}
+.mk-card:hover{border-color:var(--teal)}
+.mk-im{display:block;aspect-ratio:4/3;background:var(--sand)}
+.mk-im img{width:100%;height:100%;object-fit:cover}
+.mk-bd{display:flex;flex:1;flex-direction:column;gap:.35rem;padding:1rem}
+.mk-rt i{color:var(--gold);font-style:normal}
+.mk-pr{margin-top:auto;padding-top:.5rem;border-top:1px solid var(--line);font-weight:600}
+.mk-dlg{width:min(92vw,480px);max-height:90vh;padding:1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--txt)}
+.mk-dlg img{width:100%;aspect-ratio:4/3;object-fit:cover}
