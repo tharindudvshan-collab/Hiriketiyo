@@ -23,6 +23,13 @@ const fromAdmin=x=>({id:'a-'+x.id,title:String(x.title||''),description:String(x
   image_url:(x.imgs||[])[0]||'',imgs:(x.imgs||[]).slice(0,3),by:'HIRIKETIYO',cat:String(x.cat||''),status:ST[x.status]!==undefined?x.status:'in',src:'admin',gender:GL[x.gender]?x.gender:'',sizes:lst(x.sizes),colors:lst(x.colors).map(col)});
 const fromListing=l=>({id:'l-'+l.id,title:l.title,description:l.description||'',price_cents:l.price_cents,image_url:l.image_url||'',imgs:l.image_url?[l.image_url]:[],
   by:(l.partners&&l.partners.name)||'HIRIKETIYO',cat:'',status:'in',src:'listing',raw:l,gender:'',sizes:[],colors:[]});
+const fromV2=(x,cm)=>{const vs=(x.shop_variants||[]).map(v=>({id:v.id,sku:v.sku,size:v.size||'',color:v.color_name||'',hex:v.color_hex||'',price:v.price_cents==null?x.price_cents:v.price_cents,stock:v.stock}));
+  const ci={};(x.shop_color_images||[]).forEach(r=>{ci[r.color_name]=r.images||[]});
+  const c=cm[x.category_id]||{},par=cm[c.parent_id],cols=[],seen={};vs.forEach(v=>{if(v.color&&!seen[v.color]){seen[v.color]=1;cols.push({n:v.color,hx:v.hex})}});
+  const imgs=(x.images&&x.images.length?x.images:(cols[0]&&ci[cols[0].n])||[]).slice(0,8),live=vs.filter(v=>v.stock>0);
+  return{id:'v-'+x.id,pid:x.id,src:'v2',title:x.title,description:x.description||'',price_cents:live.length?Math.min(...live.map(v=>v.price)):(vs.length?Math.min(...vs.map(v=>v.price)):x.price_cents),compare:x.compare_at_cents||0,
+    image_url:imgs[0]||'',imgs,ci,vs,colors:cols,sizes:[...new Set(vs.map(v=>v.size).filter(Boolean))],by:(x.shop_artists&&x.shop_artists.name)||'HIRIKETIYO',
+    cat:c.name||'',cats:[c.name,par&&par.name].filter(Boolean),status:live.length?'in':'out',gender:'',featured:!!x.featured}};
 const safe=p=>{try{return Promise.resolve(p).catch(()=>null)}catch(e){return Promise.resolve(null)}};
 
 /* one shared load: the shop grid and the product line strip both use it */
@@ -30,7 +37,9 @@ window.hkProducts=new Promise(res=>{
   const sb=window.hkSb;if(!sb){res([]);return}
   const a=safe(sb.from('site_theme').select('key,value').in('key',['shop','payment']));
   const b=safe(sb.from('listings').select('id,title,description,price_cents,image_url,kind,partners(name)').eq('kind','product').order('created_at',{ascending:false}).limit(60));
-  Promise.all([a,b]).then(([t,l])=>{
+  const c2=safe(sb.from('shop_products').select('id,title,description,price_cents,compare_at_cents,images,featured,category_id,shop_artists(name),shop_variants(id,sku,size,color_name,color_hex,price_cents,stock),shop_color_images(color_name,images)').order('created_at',{ascending:false}).limit(200));
+  const c3=safe(sb.from('shop_categories').select('id,name,parent_id'));
+  Promise.all([a,b,c2,c3]).then(([t,l,v2,cc])=>{
     const rows=(t&&t.data)||[],get=k=>(rows.find(r=>r.key===k)||{}).value;
     const sh=get('shop'),pay=get('payment')||{},M=pay.methods||{};
     window.hkCats=Array.isArray(sh&&sh.cats)?sh.cats.map(String):[];
@@ -41,7 +50,9 @@ window.hkProducts=new Promise(res=>{
       methods:[['whatsapp','Order on WhatsApp'],['bank','Bank transfer'],['cod','Pay on delivery or pickup'],['other','']]
         .map(([k,d])=>({k,on:M[k]?!!M[k].on:k==='whatsapp',label:String((M[k]&&M[k].label)||d),note:String((M[k]&&M[k].note)||'')}))
         .filter(m=>m.on&&m.label)};
-    res(own.concat(part));
+    const cm={};((cc&&cc.data)||[]).forEach(x=>{cm[x.id]=x});
+    const dbp=((v2&&v2.data)||[]).map(x=>fromV2(x,cm));
+    res(dbp.concat(own,part));
   }).catch(()=>res([]));
 });
 
@@ -62,7 +73,7 @@ const card=p=>`<li><button type="button" class="sp${p.status==='out'?' out':''}"
 
 function view(){
   const k=q.trim().toLowerCase();
-  const r=items.filter(p=>(!cat||p.cat===cat)&&(!gen||p.gender===gen||p.gender==='unisex')&&(!k||(p.title+' '+p.description+' '+p.by+' '+p.cat).toLowerCase().includes(k)));
+  const r=items.filter(p=>(!cat||(p.cats||[p.cat]).includes(cat))&&(!gen||p.gender===gen||p.gender==='unisex')&&(!k||(p.title+' '+p.description+' '+p.by+' '+p.cat).toLowerCase().includes(k)));
   if(sort==='lo')r.sort((a,b)=>a.price_cents-b.price_cents);
   else if(sort==='hi')r.sort((a,b)=>b.price_cents-a.price_cents);
   else if(sort==='az')r.sort((a,b)=>a.title.localeCompare(b.title));
@@ -75,6 +86,7 @@ function view(){
 const dlg=document.createElement('dialog');dlg.id='pd';dlg.setAttribute('aria-labelledby','pd-t');document.body.append(dlg);
 function open(id){
   const p=items.find(x=>x.id===String(id));if(!p)return;
+  if(p.src==='v2'){window.hkShopV2&&window.hkShopV2.open(p);return}
   const adm=p.src==='admin',out=p.status==='out',pay=window.hkPay||{wa:WA_DEFAULT,info:'',methods:[]};
   const im=p.imgs.length?p.imgs:[''];
   const thumbs=im.length>1?'<div class="pd-th">'+im.map((u,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"${i?'':' aria-current="true"'}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')+'</div>':'';
@@ -136,8 +148,9 @@ window.hkShop={open};
 
 window.hkProducts.then(list=>{
   items=list;if(!items.length)return;
+  window.hkShopV2&&window.hkShopV2.init(app,items);
   if(empty)empty.hidden=true;bar.hidden=false;
-  const oc=window.hkCats||[],cs=[...new Set(items.map(p=>p.cat).filter(Boolean))].sort((a,b)=>{const x=oc.indexOf(a),y=oc.indexOf(b);return (x<0?999:x)-(y<0?999:y)});
+  const oc=window.hkCats||[],cs=[...new Set(items.flatMap(p=>p.cats||[p.cat]).filter(Boolean))].sort((a,b)=>{const x=oc.indexOf(a),y=oc.indexOf(b);return (x<0?999:x)-(y<0?999:y)});
   if(cs.length){const k=document.getElementById('shop-k');k.hidden=false;cs.forEach(c=>k.append(new Option(c,c)))}
   if(items.some(p=>p.gender))document.getElementById('shop-g').hidden=false;
   const pay=window.hkPay;
