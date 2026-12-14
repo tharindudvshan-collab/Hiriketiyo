@@ -379,6 +379,58 @@ input,select,textarea{min-height:38px}
 #login button{padding:11px;margin-top:6px}
 #dash .cd{background:var(--d-pan);border-color:var(--d-line)}
 @media(max-width:900px){.bar{padding:8px 12px}.brand span{display:none}#discard{display:none}}
+
+#dash .tp .bt{flex:0 0 auto}#dash .tp h1{flex:1 1 auto}
+.stool{gap:8px;padding:8px 12px}.stool label[for=pgsel]{display:none}.stool select{padding:5px 28px 5px 10px;min-height:34px;width:auto}.stool .seg button{padding:5px 10px;font-size:.78rem;min-height:0}.stool .ghost,.stool a.btn{padding:5px 11px;min-height:0;white-space:nowrap}.stool .sp{margin-left:auto}
+/* ===== Studio v3: minimal icons + website editor ===== */
+.i-s{display:inline-flex;width:1.15em;height:1.15em;vertical-align:-.22em;flex:none}
+.i-s svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nv .i-s,.nv .i-s{margin-right:2px;opacity:.9}
+#dash .cd .ic{font-size:0}#dash .cd .ic .i-s{width:18px;height:18px}
+#dash .bi .ic .i-s{width:20px;height:20px;color:var(--d-gold)}
+.edbar{position:sticky;top:-20px;z-index:4;margin:0 -20px 14px;padding:14px 20px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.edbar .search{margin:0 0 10px;padding-left:36px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b92a3' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") 11px center/16px no-repeat}
+.edbar .pgbar{position:static;margin:0;padding:0;border:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.edbar .pgbar::-webkit-scrollbar{display:none}
+.edbar .pgbar button{flex:none;padding:5px 12px;font-size:.8rem;font-weight:550;background:transparent;color:var(--mut)}
+.edbar .pgbar button:hover{color:var(--ink);border-color:var(--mut)}
+.edbar .pgbar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#p-content>.help{font-size:.82rem;padding:10px 13px;color:var(--mut)}
+#p-content>.help b{color:var(--ink)}
+#cgroups details.g{margin-bottom:8px}
+#cgroups details.g>summary{font-weight:600;font-size:.9rem}
+#cgroups details.g>summary small{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:.72rem}
+#cgroups details.g .in{border-top:1px solid var(--line);padding-top:14px}
+.fld{margin-bottom:16px}
+.fld .l{font-size:.78rem;font-weight:600;color:var(--mut);letter-spacing:.01em}
+.fld.mod .l span::after{content:"Edited";margin-left:8px;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold);font-size:.68rem}
+.fld.mod input,.fld.mod textarea{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.rs{border-radius:8px;padding:2px 8px}
+.stool{background:var(--panel);gap:12px}
+.stool .seg{border-radius:9px;background:var(--bg)}
+.stool .seg button{padding:5px 12px;font-size:.8rem;color:var(--mut)}
+.stool .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.stool select{background:var(--bg);font-weight:600}
+.stool a.btn,.stool .ghost{font-size:.82rem;padding:6px 12px}
+.stool button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.canvas{background:radial-gradient(circle,color-mix(in srgb,var(--mut) 22%,transparent) 1px,transparent 1.2px) 0 0/18px 18px,var(--stage)}
+.hint{display:flex;gap:8px;align-items:center;font-size:.76rem}
+.hint::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* products manager */
+.shtools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px}
+.shstats{display:flex;gap:6px;flex-wrap:wrap}.shstats span{display:inline-flex;gap:6px;align-items:baseline;padding:4px 11px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:.78rem;color:var(--mut)}.shstats b{color:var(--ink);font-size:.9rem}
+.shfilter{display:flex;gap:8px;flex:1 1 100%}.shfilter input{flex:1;min-width:0}.shfilter select{width:auto;flex:none}
+details.pc[hidden]{display:none}
+.pcs{gap:12px!important}.pct{flex:none;width:46px;height:46px;border-radius:9px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}.pct img{width:100%;height:100%;object-fit:cover}.pct i{width:18px;height:18px;border:1.6px solid var(--mut);border-radius:4px;opacity:.5}
+.pcm{display:flex;flex-direction:column;min-width:0;flex:1}.pcm b{font-weight:600;line-height:1.25;overflow-wrap:anywhere}.pcm small{margin:0!important;font-weight:400!important}
+.pcp{display:flex;flex-direction:column;align-items:flex-end;font-weight:600;font-size:.86rem;white-space:nowrap}.pcp s{color:var(--mut);font-weight:400;font-size:.74rem}
+.pcb{font-size:.7rem;font-weight:650;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}.pcb.s-in{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}.pcb.s-out{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}.pcb.s-order{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+.sw{position:relative;display:inline-block!important;margin:0!important;width:34px;height:20px;flex:none}.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}.sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:background .15s}.sw span::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}.sw input:checked+span{background:var(--ok)}.sw input:checked+span::after{transform:translateX(14px)}.sw input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.pcb2{padding:0 14px 14px!important}.pf{border-top:1px solid var(--line);padding:14px 0 2px}.pf:first-child{border-top:0}.pf h4{margin:0 0 4px;font-size:.84rem;color:var(--mut);font-weight:650}.pfn{font-size:.78rem;margin:6px 0 0}
+.pcf{position:sticky;bottom:-1px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;background:var(--card);border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}.pcf .row{margin:0!important;flex-wrap:nowrap}.pcf .row button{flex:0 0 auto;padding:7px 11px;font-size:.84rem}.pcf .row .up,.pcf .row .dn{padding:7px 9px}.dirtyn{color:var(--gold);font-size:.8rem;font-weight:600}
+.shempty{border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mut)}.shempty b{color:var(--ink)}
+.codx{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}.codpv{margin:8px 0 0;font-size:.82rem;color:var(--acc);font-weight:600}
 </style>
 </head>
 <body>
@@ -426,7 +478,7 @@ input,select,textarea{min-height:38px}
       <div class="scroll" id="scroll">
 
         <div class="panel on" id="p-content">
-          <div class="help"><b>Edit any words on the site.</b> Type in a box and the preview updates at once. Or press <b>Click to edit</b> above the preview and click any text on the page. Switch sections on or off with the <b>Show</b> boxes. Nothing goes live until you press <b>Publish changes</b>.</div>
+          <div class="help"><b>Edit the words on your site.</b> Change a box and the preview updates. Use <b>Click to edit</b> above the preview to pick text straight from the page. Nothing goes live until you press <b>Publish changes</b>.</div>
           <input type="text" class="search" id="cq" placeholder="Search all text, e.g. “surf”, “footer”, “button”" aria-label="Search text fields">
           <div class="pgbar" id="pgbar" role="group" aria-label="Choose a page to edit"></div>
           <div id="cgroups"></div>
@@ -467,7 +519,7 @@ input,select,textarea{min-height:38px}
         </div>
 
         <div class="panel" id="p-shop">
-          <div class="help"><b>Products for the Shopping page.</b> Add a product with its name, price (LKR), description and up to 3 photos, then press <b>Save product</b>. It goes live straight away (no need to press Publish). Switch <b>Show on the website</b> off to hide a product without deleting it. Use ↑ ↓ to change the order.</div>
+          <div class="help"><b>Products for the Shopping page.</b> Add a product with its price, stock, photos and delivery options, then press <b>Save product</b>. It goes live on the shop straight away, with no Publish needed. Use the switch on each row to show or hide a product instantly, and ↑ ↓ to change the order.</div>
           <div class="sh-top"><button type="button" id="shopadd">+ Add product</button><span class="mut" id="shopcount"></span></div>
           <div class="box" id="catbox" style="margin:0 0 14px"><h2>Product categories</h2><p class="mut">Make your categories here once, then pick them when you add a product. Use ↑ ↓ to set the order shoppers see.</p><div id="catlist"></div><div class="row"><input type="text" id="catnew" maxlength="40" placeholder="New category, e.g. Batik"><button type="button" id="catadd">Add</button></div><div class="row" style="margin-top:8px"><button type="button" class="ghost" id="catsug">Add suggested categories</button><button type="button" id="catsave">Save categories</button></div><div class="st" id="catst" role="status"></div></div><datalist id="hk-cats"></datalist>
           <div id="shoplist"></div>
@@ -1222,89 +1274,118 @@ setInterval(bkAuto,20000);document.addEventListener("visibilitychange",()=>{if(!
 /* ---------------- SHOP: products + payment options (saved in site_theme, keys "shop" and "payment") ---------------- */
 const lkr=n=>"LKR "+(+n||0).toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2});
 const uid=()=>"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const PMS=[["whatsapp","Order on WhatsApp","Send your order on WhatsApp. We confirm availability, the total and how to pay."],["bank","Bank transfer","",],["cod","Pay on delivery or pickup",""],["other","Another option",""]];
+const PMS=[["whatsapp","Order on WhatsApp","Send your order on WhatsApp. We confirm availability, the total and how to pay."],["bank","Bank transfer","",],["cod","Cash on delivery","Pay the courier in cash when your parcel arrives."],["other","Another option",""]];
 let SHOP={items:[]},PAY=null;const openS=new Set();
-const payDef=()=>({wa:"94717505506",info:"",methods:Object.fromEntries(PMS.map(([k,l,n])=>[k,{on:k==="whatsapp",label:k==="other"?"":l,note:n||""}]))});
+const COD0={feeUsd:0.99,fallback:"",dmin:3,dmax:5,area:"Island-wide"};const codX=(m,d)=>({feeUsd:m.feeUsd===undefined||m.feeUsd===""||!isFinite(+m.feeUsd)?d.feeUsd:Math.max(0,+m.feeUsd),fallback:+m.fallback>0?+m.fallback:"",dmin:+m.dmin>0?+m.dmin:d.dmin,dmax:+m.dmax>0?+m.dmax:d.dmax,area:String(m.area||d.area)});
+const payDef=()=>{const m=Object.fromEntries(PMS.map(([k,l,n])=>[k,{on:k==="whatsapp",label:k==="other"?"":l,note:n||""}]));Object.assign(m.cod,COD0);return{wa:"94717505506",info:"",methods:m}};
 const saveKey=(key,value)=>sb.from("site_theme").upsert([{key,value,updated_at:new Date().toISOString()}],{onConflict:"key"});
-const saveShop=()=>saveKey("shop",{cats:SHOP.cats||[],items:SHOP.items.filter(x=>!x._new).map(x=>{const{_new,...r}=x;return r})});
+const saveShop=()=>(lastSave=Date.now(),saveKey("shop",{cats:SHOP.cats||[],items:SHOP.items.filter(x=>!x._new).map(x=>{const{_new,...r}=x;return r})}));
 async function loadShop(){
   const r=await sb.from("site_theme").select("key,value").in("key",["shop","payment"]);
   if(r.error)toast("Could not load products: "+r.error.message,"no");
   const g=k=>((r.data||[]).find(x=>x.key===k)||{}).value;
   const s=g("shop");SHOP={cats:Array.isArray(s&&s.cats)?s.cats.map(String).filter(Boolean):[],items:Array.isArray(s&&s.items)?s.items.filter(x=>x&&x.id):[]};
   const d=payDef(),p=g("payment")||{};PAY={wa:String(p.wa||d.wa),info:String(p.info||""),methods:{}};
-  PMS.forEach(([k])=>{const m=(p.methods||{})[k];PAY.methods[k]=m?{on:!!m.on,label:String(m.label||""),note:String(m.note||"")}:d.methods[k]});
+  PMS.forEach(([k])=>{const m=(p.methods||{})[k];PAY.methods[k]=m?{on:!!m.on,label:String(m.label||""),note:String(m.note||""),...(k==="cod"?codX(m,d.methods.cod):{})}:d.methods[k]});
   buildShop();buildPay();buildCats()}
-function buildShop(){
-  const L=$("#shoplist");L.replaceChildren();
-  $("#shopcount").textContent=SHOP.items.filter(x=>!x._new).length+" saved";
-  if(!SHOP.items.length)L.innerHTML='<p class="mut">No products yet. Press <b>+ Add product</b>.</p>';
-  SHOP.items.forEach(p=>L.append(prodCard(p)))}
-$("#shopadd").onclick=()=>{if(!SHOP.items.some(x=>x._new))SHOP.items.push({id:uid(),title:"",price:0,status:"in",cat:"",desc:"",imgs:[],show:true,_new:true});buildShop();const d=$("#shoplist details:last-child");if(d){d.open=true;d.scrollIntoView({block:"center"})}};
+let SHDIRTY=false,lastSave=0;
+const STL={in:"In stock",order:"Made to order",out:"Sold out"};
+const lowQ=p=>p.qty!==""&&p.qty!=null&&p.qty>0&&p.qty<=3;
+function shopTools(){let T=$("#shtools");if(T)return T;T=document.createElement("div");T.id="shtools";T.className="shtools";
+  T.innerHTML='<div class="shstats" id="shstats"></div><div class="shfilter"><input type="search" id="sh-q" placeholder="Search by name, category or SKU" aria-label="Search products"><select id="sh-f" aria-label="Filter products"><option value="">All products</option><option value="vis">Visible</option><option value="hid">Hidden</option><option value="out">Sold out</option><option value="low">Low stock</option></select></div>';
+  $("#shoplist").before(T);T.addEventListener("input",shopFilter);T.addEventListener("change",shopFilter);return T}
+function shopFilter(){const k=(($("#sh-q")||{}).value||"").trim().toLowerCase(),f=($("#sh-f")||{}).value||"";
+  $$("#shoplist details.pc").forEach(d=>{const p=d._p;d.hidden=!((!k||(p.title+" "+(p.cat||"")+" "+(p.sku||"")).toLowerCase().includes(k))&&(!f||(f==="vis"?p.show!==false:f==="hid"?p.show===false:f==="out"?p.status==="out":lowQ(p))))})}
+function buildShop(){const L=$("#shoplist");shopTools();L.replaceChildren();
+  const v=SHOP.items.filter(x=>!x._new);$("#shopcount").textContent=v.length+" saved";
+  $("#shstats").innerHTML=[["Products",v.length],["Visible",v.filter(x=>x.show!==false).length],["Hidden",v.filter(x=>x.show===false).length],["Sold out",v.filter(x=>x.status==="out").length],["Low stock",v.filter(lowQ).length]].map(([a,b])=>`<span><b>${b}</b>${a}</span>`).join("");
+  if(!SHOP.items.length)L.innerHTML='<div class="shempty"><b>No products yet</b><p>Add your first product with a photo, a price and delivery options. It appears on the shop the moment you save it.</p></div>';
+  SHOP.items.forEach(p=>L.append(prodCard(p)));shopFilter();SHDIRTY=false}
+$("#shopadd").onclick=()=>{if(!SHOP.items.some(x=>x._new))SHOP.items.push({id:uid(),title:"",price:0,status:"in",cat:"",desc:"",imgs:[],show:true,cod:true,qty:"",_new:true});buildShop();const d=$("#shoplist details:last-child");if(d){d.open=true;d.scrollIntoView({block:"center"})}};
 function prodCard(p){
-  const d=document.createElement("details");d.className="grp";d.open=openS.has(p.id)||!!p._new;d.ontoggle=()=>d.open?openS.add(p.id):openS.delete(p.id);
+  const d=document.createElement("details");d.className="grp pc";d._p=p;d.open=openS.has(p.id)||!!p._new;d.ontoggle=()=>d.open?openS.add(p.id):openS.delete(p.id);
   const urls=(p.imgs||[]).slice(0,3);while(urls.length<3)urls.push(null);const stage=[null,null,null];
   const opt=(v,a)=>a.map(([k,l])=>`<option value="${k}"${k===v?" selected":""}>${l}</option>`).join("");
-  d.innerHTML=`<summary><span>${esc(p.title||"New product (not saved yet)")}</span><small>${p.show===false?"Hidden · ":""}${p._new?"":lkr(p.price)}</small></summary><div class="sh-b">
-    <label>Product name<input type="text" class="f-t" maxlength="80" value="${esc(p.title)}"></label>
-    <div class="sh-two"><label>Price (LKR)<input type="number" class="f-p" min="0" step="0.01" value="${p.price||""}" placeholder="e.g. 2500"></label>
-    <label>Availability<select class="f-s">${opt(p.status||"in",[["in","In stock"],["order","Made to order"],["out","Sold out"]])}</select></label></div>
-    <label>Category (optional, e.g. Fashion, Batik)<input type="text" class="f-c" list="hk-cats" maxlength="40" value="${esc(p.cat||"")}"></label>
-    <label>Fashion collection<select class="f-g">${opt(p.gender||"",[["","Not fashion"],["women","Women"],["men","Men"],["unisex","Unisex (shows under both)"]])}</select></label>
-    <div class="sh-two"><label>Sizes (comma separated)<input type="text" class="f-sz" maxlength="120" value="${esc(p.sizes||"")}" placeholder="S, M, L, XL"></label>
-    <label>Colours (comma separated)<input type="text" class="f-cl" maxlength="200" value="${esc(p.colors||"")}" placeholder="Indigo, Cream:#f1e8d4, Black"></label></div>
-    <label>Description<textarea class="f-d" maxlength="1500" placeholder="Material, size, who made it, care instructions...">${esc(p.desc||"")}</textarea></label>
-    <label>Photos (the first is the main photo)</label><div class="sh-imgs"></div>
-    <label class="sh-cb"><input type="checkbox" class="f-v"${p.show===false?"":" checked"}> Show on the website</label>
-    <div class="row"><button type="button" class="save">Save product</button><button type="button" class="ghost up" aria-label="Move up">↑</button><button type="button" class="ghost dn" aria-label="Move down">↓</button><button type="button" class="ghost rm">Delete</button></div>
-    <div class="st" role="status"></div></div>`;
+  const stt=p.status||"in",cmp=+p.compare>+p.price?`<s>${lkr(p.compare)}</s>`:"";
+  d.innerHTML=`<summary class="pcs"><span class="pct">${p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="">`:"<i></i>"}</span><span class="pcm"><b>${esc(p.title||"New product (not saved yet)")}</b><small>${esc(p.cat||"No category")}${p.sku?" · "+esc(p.sku):""}</small></span><span class="pcp">${p._new?"":lkr(p.price)}${cmp}</span><span class="pcb s-${stt}">${lowQ(p)?"Only "+p.qty+" left":STL[stt]||STL.in}</span>${p._new?"":`<label class="sw" title="Show on the website"><input type="checkbox" class="f-vq" aria-label="Show on the website"${p.show===false?"":" checked"}><span></span></label>`}</summary>
+  <div class="sh-b pcb2">
+   <section class="pf"><h4>Basics</h4><label>Product name<input type="text" class="f-t" maxlength="80" value="${esc(p.title)}"></label>
+    <div class="sh-two"><label>Category<input type="text" class="f-c" list="hk-cats" maxlength="40" value="${esc(p.cat||"")}" placeholder="e.g. Batik"></label><label>Fashion collection<select class="f-g">${opt(p.gender||"",[["","Not fashion"],["women","Women"],["men","Men"],["unisex","Unisex (shows under both)"]])}</select></label></div>
+    <label>Description<textarea class="f-d" maxlength="1500" placeholder="Material, size, who made it, care instructions...">${esc(p.desc||"")}</textarea></label></section>
+   <section class="pf"><h4>Price and stock</h4><div class="sh-two"><label>Price (LKR)<input type="number" class="f-p" min="0" step="0.01" value="${p.price||""}" placeholder="2500"></label><label>Original price (optional)<input type="number" class="f-o" min="0" step="0.01" value="${p.compare||""}" placeholder="Shown crossed out"></label></div>
+    <div class="sh-two"><label>Availability<select class="f-s">${opt(stt,[["in","In stock"],["order","Made to order"],["out","Sold out"]])}</select></label><label>Units in stock (optional)<input type="number" class="f-q" min="0" step="1" value="${p.qty===""||p.qty==null?"":p.qty}" placeholder="Leave empty if not counted"></label></div>
+    <label>SKU (optional)<input type="text" class="f-k" maxlength="40" value="${esc(p.sku||"")}"></label><p class="mut pfn">At 0 units the product shows as sold out. At 5 or fewer, shoppers see "Only N left".</p></section>
+   <section class="pf"><h4>Sizes and colours</h4><div class="sh-two"><label>Sizes (comma separated)<input type="text" class="f-sz" maxlength="120" value="${esc(p.sizes||"")}" placeholder="S, M, L, XL"></label><label>Colours (comma separated)<input type="text" class="f-cl" maxlength="200" value="${esc(p.colors||"")}" placeholder="Indigo, Cream:#f1e8d4, Black"></label></div></section>
+   <section class="pf"><h4>Photos</h4><p class="mut pfn">The first photo is the main one.</p><div class="sh-imgs"></div></section>
+   <section class="pf"><h4>Payment and delivery</h4><label class="sh-cb"><input type="checkbox" class="f-cod"${p.cod===false?"":" checked"}> Allow cash on delivery for this product</label><p class="mut pfn">The cash on delivery fee and delivery time are set once, in the Payment tab.</p>
+    <label class="sh-cb"><input type="checkbox" class="f-v"${p.show===false?"":" checked"}> Show on the website</label></section>
+   <div class="pcf"><span class="dirtyn" hidden>Unsaved changes</span><div class="row"><button type="button" class="save">Save product</button><button type="button" class="ghost dup"${p._new?" hidden":""}>Duplicate</button><button type="button" class="ghost up" aria-label="Move up">↑</button><button type="button" class="ghost dn" aria-label="Move down">↓</button><button type="button" class="ghost rm">Delete</button></div></div>
+   <div class="st" role="status"></div></div>`;
   const st=$(".st",d),msg=(t,c)=>{st.textContent=t;st.className="st "+(c||"")},box=$(".sh-imgs",d);
+  d.addEventListener("input",()=>{SHDIRTY=true;$(".dirtyn",d).hidden=false});
   const draw=()=>{box.replaceChildren();[0,1,2].forEach(k=>{
     const w=document.createElement("div");w.className="sh-pi";const src=stage[k]?stage[k].url:urls[k];
     w.innerHTML=`<div class="sh-pv">${src?`<img src="${esc(src)}" alt="">`:"No photo"}</div><input type="file" accept="image/*" aria-label="Photo ${k+1}"><button type="button" class="ghost"${src?"":" disabled"}>Remove</button>`;
     $("input",w).onchange=async e=>{const f=e.target.files[0];if(!f)return;msg("Preparing image...");
-      try{const blob=await toWebp(f);stage[k]={blob,url:URL.createObjectURL(blob)};draw();msg("")}catch(x){msg("Could not read that image.","no")}};
-    $("button",w).onclick=()=>{stage[k]=null;urls[k]=null;draw()};box.append(w)})};
+      try{const blob=await toWebp(f);stage[k]={blob,url:URL.createObjectURL(blob)};draw();msg("");SHDIRTY=true;$(".dirtyn",d).hidden=false}catch(x){msg("Could not read that image.","no")}};
+    $("button",w).onclick=()=>{stage[k]=null;urls[k]=null;draw();SHDIRTY=true;$(".dirtyn",d).hidden=false};box.append(w)})};
   draw();
+  const q=$(".f-vq",d);if(q)q.onchange=async()=>{p.show=q.checked;const r=await saveShop();if(r.error){p.show=!q.checked;q.checked=p.show;toast("Could not update: "+r.error.message,"no");return}toast(p.show?"Now visible on the shop.":"Hidden from the shop.","ok");buildShop()};
   $(".save",d).onclick=async e=>{const b=e.target;
-    const title=$(".f-t",d).value.trim(),pr=parseFloat($(".f-p",d).value);
+    const title=$(".f-t",d).value.trim(),pr=parseFloat($(".f-p",d).value),co=$(".f-o",d).value.trim(),qv=$(".f-q",d).value.trim();
     if(!title){msg("Enter the product name.","no");return}
     if(!isFinite(pr)||pr<0){msg("Enter a valid price in LKR (0 shows \"Ask for price\").","no");return}
-    b.disabled=true;msg("Saving...");
+    if(co!==""&&!(parseFloat(co)>pr)){msg("The original price must be higher than the selling price, or leave it empty.","no");return}
+    if(qv!==""&&!(/^\d+$/.test(qv))){msg("Units in stock must be a whole number, or leave it empty.","no");return}
+    const qty=qv===""?"":+qv;b.disabled=true;msg("Saving...");
     try{const out=[];
       for(let k=0;k<3;k++){let u=urls[k];
         if(stage[k]){u=await putBlob(`shop-${p.id}-${Date.now()}-${k}`,stage[k].blob)}
         if(u)out.push(u)}
-      Object.assign(p,{title,price:Math.round(pr*100)/100,status:$(".f-s",d).value,cat:(c=>{if(c&&!(SHOP.cats=SHOP.cats||[]).includes(c))SHOP.cats.push(c);return c})($(".f-c",d).value.trim()),gender:$(".f-g",d).value,sizes:$(".f-sz",d).value.trim(),colors:$(".f-cl",d).value.trim(),desc:$(".f-d",d).value.trim(),show:$(".f-v",d).checked,imgs:out});delete p._new;
+      Object.assign(p,{title,price:Math.round(pr*100)/100,compare:co===""?0:Math.round(parseFloat(co)*100)/100,qty,sku:$(".f-k",d).value.trim(),status:qty===0?"out":$(".f-s",d).value,cat:(c=>{if(c&&!(SHOP.cats=SHOP.cats||[]).includes(c))SHOP.cats.push(c);return c})($(".f-c",d).value.trim()),gender:$(".f-g",d).value,sizes:$(".f-sz",d).value.trim(),colors:$(".f-cl",d).value.trim(),desc:$(".f-d",d).value.trim(),cod:$(".f-cod",d).checked,show:$(".f-v",d).checked,imgs:out});delete p._new;
       const r=await saveShop();if(r.error)throw r.error;
-      openS.add(p.id);buildShop();toast("Product saved. The live Shopping page now shows it.","ok");$("#reload").click()
+      openS.add(p.id);buildShop();toast("Saved. The shop shows it now.","ok");$("#reload").click()
     }catch(x){msg("Save failed: "+(x.message||"unknown error")+". Make sure you are signed in as the admin email.","no");b.disabled=false}};
   const mv=async dir=>{const i=SHOP.items.indexOf(p),j=i+dir;if(j<0||j>=SHOP.items.length)return;
     [SHOP.items[i],SHOP.items[j]]=[SHOP.items[j],SHOP.items[i]];openS.add(p.id);
     const r=await saveShop();if(r.error)toast("Could not save the order: "+r.error.message,"no");buildShop();$("#reload").click()};
-  $(".sp-rqgo",d).onclick=()=>{sfPid=p.id;sfS="all";openTab("book");buildBookings();const x=$(".sf-req");if(x)x.scrollIntoView({block:"start"})};
   $(".up",d).onclick=()=>mv(-1);$(".dn",d).onclick=()=>mv(1);
+  $(".dup",d).onclick=async()=>{const c={...clone(p),id:uid(),title:p.title+" (copy)",show:false};delete c._new;SHOP.items.splice(SHOP.items.indexOf(p)+1,0,c);openS.add(c.id);
+    const r=await saveShop();if(r.error){toast("Could not duplicate: "+r.error.message,"no");await loadShop();return}toast("Duplicated as a hidden product. Edit it, then switch it on.","ok");buildShop()};
   $(".rm",d).onclick=async()=>{if(!confirm(p._new?"Discard this new product?":"Delete this product from the shop?"))return;
     SHOP.items=SHOP.items.filter(x=>x!==p);
     if(!p._new){const r=await saveShop();if(r.error){toast("Delete failed: "+r.error.message,"no");await loadShop();return}toast("Product deleted.","ok");$("#reload").click()}
     buildShop()};
   return d}
+let ADMFX=0;
+const codTxt=(m,r)=>(m.area||"Island-wide")+" delivery in "+(m.dmin===m.dmax?m.dmin:m.dmin+" to "+m.dmax)+" working days. Cash on delivery adds USD "+m.feeUsd.toFixed(2)+" to each order"+(r?" (about "+lkr(Math.round(m.feeUsd*r))+" today).":", charged in LKR at the day's rate.")
 function buildPay(){
   const box=$("#paybox");if(!PAY)return;
   box.innerHTML=`<div class="box sh-pm"><label for="pay-wa">WhatsApp number for orders (country code first, digits only)</label><input type="text" id="pay-wa" inputmode="numeric" maxlength="15" value="${esc(PAY.wa)}" placeholder="94717505506"></div>`+
     PMS.map(([k,l])=>{const m=PAY.methods[k];return `<div class="box sh-pm" data-k="${k}"><label class="sh-cb"><input type="checkbox" class="pm-on"${m.on?" checked":""}> <b>${esc(l)}</b></label>
       <label>Name shown to customers<input type="text" class="pm-l" maxlength="60" value="${esc(m.label)}" placeholder="${k==="other"?"e.g. Pay at the shop":""}"></label>
-      <label>Instructions shown to customers<textarea class="pm-n" maxlength="800" placeholder="${k==="bank"?"Bank, account name and what to write in the payment reference":"What the customer should do"}">${esc(m.note)}</textarea></label></div>`}).join("")+
-    `<div class="box sh-pm"><label for="pay-info">Message shown under every product (delivery areas, delivery time, returns...)</label><textarea id="pay-info" maxlength="800">${esc(PAY.info)}</textarea></div>
+      <label>Instructions shown to customers<textarea class="pm-n" maxlength="800" placeholder="${k==="bank"?"Bank, account name and what to write in the payment reference":"What the customer should do"}">${esc(m.note)}</textarea></label>`+
+      (k==="cod"?`<div class="codx"><div class="sh-two"><label>Cash on delivery fee (USD, per order)<input type="number" class="pm-fee" min="0" step="0.01" value="${m.feeUsd}"></label><label>Area<input type="text" class="pm-area" maxlength="40" value="${esc(m.area)}"></label></div>
+        <div class="sh-two"><label>Delivery from (working days)<input type="number" class="pm-d1" min="1" max="60" step="1" value="${m.dmin}"></label><label>Delivery to (working days)<input type="number" class="pm-d2" min="1" max="60" step="1" value="${m.dmax}"></label></div>
+        <label>Backup rate (LKR per 1 USD, optional)<input type="number" class="pm-fb" min="0" step="0.01" value="${m.fallback||""}" placeholder="Used only if the live rate cannot load"></label><p class="mut pfn">At each order the shop reads the live USD to LKR rate and charges the fee in whole rupees.</p><p class="codpv" aria-live="polite"></p></div>`:"")+`</div>`}).join("")+
+    `<div class="box sh-pm"><label for="pay-info">Message shown under every product (returns, packaging, contact...)</label><textarea id="pay-info" maxlength="800">${esc(PAY.info)}</textarea></div>
     <div class="row"><button type="button" id="pay-save">Save payment options</button></div><div class="st" id="pay-st" role="status"></div>`;
+  const cx=$("#paybox .box[data-k=cod]"),cur=()=>({feeUsd:Math.max(0,+$(".pm-fee",cx).value||0),fallback:+$(".pm-fb",cx).value>0?+$(".pm-fb",cx).value:"",area:$(".pm-area",cx).value.trim()||"Island-wide",dmin:Math.floor(+$(".pm-d1",cx).value)||0,dmax:Math.floor(+$(".pm-d2",cx).value)||0});
+  const pv=()=>{const c=cur();$(".codpv",cx).textContent=c.dmin>0&&c.dmax>=c.dmin?"Customers will see: "+codTxt(c,ADMFX):"Enter the delivery time in working days, for example 3 to 5."};pv();cx.addEventListener("input",pv);fetch("https://open.er-api.com/v6/latest/USD").then(r=>r.json()).then(d=>{if(d.result==="success"&&+d.rates.LKR>0){ADMFX=+d.rates.LKR;pv()}}).catch(()=>{});
   $("#pay-save").onclick=async e=>{const b=e.target,st=$("#pay-st"),wa=$("#pay-wa").value.replace(/\D/g,"");
-    if(wa.length<9){st.textContent="Enter the WhatsApp number with the country code, digits only.";st.className="st no";return}
+    const bad=t=>{st.textContent=t;st.className="st no"};
+    if(wa.length<9)return bad("Enter the WhatsApp number with the country code, digits only.");
     const methods={};$$("#paybox .box[data-k]").forEach(x=>{methods[x.dataset.k]={on:$(".pm-on",x).checked,label:$(".pm-l",x).value.trim(),note:$(".pm-n",x).value.trim()}});
-    if(methods.other.on&&!methods.other.label){st.textContent="Give the extra option a name, or untick it.";st.className="st no";return}
+    if(methods.other.on&&!methods.other.label)return bad("Give the extra option a name, or untick it.");
+    const c=cur();if(methods.cod.on&&!(c.dmin>0&&c.dmax>=c.dmin))return bad("Delivery time: enter whole working days, with \"to\" equal to or more than \"from\".");
+    if(methods.cod.on&&c.feeUsd>20)return bad("That fee looks too high for US dollars. Enter it in USD, for example 0.99.");Object.assign(methods.cod,c);
     b.disabled=true;st.textContent="Saving...";st.className="st";
-    const v={wa,info:$("#pay-info").value.trim(),methods},r=await saveKey("payment",v);b.disabled=false;
+    const v={wa,info:$("#pay-info").value.trim(),methods};lastSave=Date.now();const r=await saveKey("payment",v);b.disabled=false;
     if(r.error){st.textContent="Save failed: "+r.error.message+". Make sure you are signed in as the admin email.";st.className="st no";return}
-    PAY=v;st.textContent="Saved. The Shopping page now shows these options.";st.className="st ok";$("#reload").click()}}
+    PAY={...v,methods:{...v.methods}};st.textContent="Saved. The shop shows these options now.";st.className="st ok";$("#reload").click()}}
+/* real time: another device changed products or payment */
+try{sb.channel("shop-admin").on("postgres_changes",{event:"*",schema:"public",table:"site_theme"},p=>{const k=(p.new&&p.new.key)||(p.old&&p.old.key)||"";if(k!=="shop"&&k!=="payment")return;if(Date.now()-lastSave<3000)return;
+  if(SHDIRTY){toast("Products were changed on another device. Save or reload to see them.","no");return}loadShop()}).subscribe()}catch(e){}
 /* ---------------- SURF PARTNERS (saved in site_theme, key "surfpartners") ---------------- */
 const SP_LV=["Beginner","Intermediate","Advanced","Kids","Women only","Groups"];
 const SP_TY=["Group lesson","Private lesson","Semi-private","Coaching","Board rental","Camp / multi-day","Boat trip","Fishing trip","Snorkelling","Coast cruise"];
@@ -1998,6 +2079,21 @@ else{const b=document.createElement("button");b.type="button";b.className="hk-cs
   bar.onclick=e=>{const b=e.target.closest("[data-d]");if(b){page+=+b.dataset.d;show()}};
   const pn=tb.closest(".pn");if(pn)["input","change"].forEach(t=>pn.addEventListener(t,()=>{page=0;show()}));
   new MutationObserver(show).observe(tb,{childList:true});show()})})();
+</script>
+<script>
+/* minimal line icons: swaps emoji for inline SVG everywhere in the Studio */
+(()=>{const P={"📅": "M4 5h16v15H4zM4 10h16M9 3v4M15 3v4", "🤝": "M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 6.5M18 14a6 6 0 013.5 6", "🏄": "M3 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 11c3 0 3-2 6-2s3 2 6 2 3-2 6-2", "🏨": "M3 20V8l9-5 9 5v12zM9 20v-6h6v6", "🍽": "M7 3v7a2 2 0 004 0V3M9 10v11M17 3c-2.5 2-2.5 7 0 9v9", "💰": "M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l2.5-3H17M16 14h2", "🛍": "M5 8h14l-1 12H6zM9 8a3 3 0 016 0", "🏷": "M3 12V4h8l10 10-7 7zM7.5 7.5h.01", "💳": "M3 6h18v12H3zM3 10h18M7 15h3", "🖼": "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6", "✏": "M4 20h4L19 9l-4-4L4 16z", "🎨": "M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2 1.5-2H18a3 3 0 003-3c0-6-4-11-9-11z", "⚙": "M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4", "📨": "M3 5h18v14H3zM3 7l9 7 9-7", "✉": "M3 5h18v14H3zM3 7l9 7 9-7", "🔔": "M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0", "📞": "M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z", "🆕": "M12 5v14M5 12h14", "🧾": "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6", "📈": "M3 17l6-6 4 4 8-8M15 7h6v6", "📦": "M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8", "🧮": "M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2", "🚀": "M4 12l16-8-6 16-3-7z", "🛺": "M4 16V9l3-4h10l3 4v7zM7 16v3M17 16v3", "🧭": "M12 3a9 9 0 100 18 9 9 0 000-18zM15.5 8.5l-2 5-5 2 2-5z", "🏁": "M5 21V4M5 4h13l-2 4 2 4H5", "✔": "M5 13l4 4 10-10", "✓": "M5 13l4 4 10-10", "✕": "M6 6l12 12M18 6L6 18", "↗": "M7 17L17 7M8 7h9v9", "▦": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "👋": ""},K=Object.keys(P).sort((a,b)=>b.length-a.length),RE=new RegExp("("+K.join("|")+")\\uFE0F?","g"),SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE|IFRAME)$/;
+const mk=d=>{if(!d)return null;const s=document.createElement("span");s.className="i-s";s.setAttribute("aria-hidden","true");s.innerHTML='<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';return s};
+function fix(n){if(n.nodeType===3){const t=n.nodeValue;RE.lastIndex=0;if(!RE.test(t)||SKIP.test(n.parentNode.nodeName))return;RE.lastIndex=0;
+ const f=document.createDocumentFragment();let i=0,m;while((m=RE.exec(t))){if(m.index>i)f.append(t.slice(i,m.index));const e=mk(P[m[1]]);if(e)f.append(e);i=m.index+m[0].length}
+ if(i<t.length)f.append(t.slice(i));n.replaceWith(f);return}
+ if(n.nodeType!==1||SKIP.test(n.nodeName))return;[...n.childNodes].forEach(fix)}
+let q=false;const run=()=>{q=false;obs.disconnect();fix(document.body);obs.observe(document.body,{childList:true,subtree:true,characterData:true})};
+const obs=new MutationObserver(()=>{if(!q){q=true;requestAnimationFrame(run)}});run();
+/* editor toolbar: search + page chips stay together while the fields scroll */
+const s=document.getElementById("cq"),b=document.getElementById("pgbar"),p=document.getElementById("p-content");
+if(s&&b&&p&&!p.querySelector(".edbar")){const w=document.createElement("div");w.className="edbar";p.insertBefore(w,s);w.append(s,b)}
+})();
 </script>
 </body>
 </html>
