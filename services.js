@@ -23,7 +23,7 @@ const price=g=>!g.price?Infinity:g.cur==='LKR'?g.price:rates&&rates[g.cur]?g.pri
 /* provider's own price, or an approximate conversion in the visitor's currency */
 const show=g=>{const c=cs.value;if(c===g.cur||!rates||!rates[c]||price(g)===Infinity)return money(g.price,g.cur);return '≈ '+money(Math.round(price(g)*rates[c]*100)/100,c)};
 function loadRates(){if(asked||cs.value==='LKR')return;asked=true;fetch('https://open.er-api.com/v6/latest/LKR').then(r=>r.json()).then(d=>{if(d.result!=='success')throw 0;rates=d.rates;draw()}).catch(()=>{asked=false;note.textContent='Currency conversion is unavailable right now. Prices are shown as the provider lists them.'})}
-const SORT={lo:(a,b)=>price(a)-price(b),top:(a,b)=>b.rating-a.rating||b.count-a.count,rev:(a,b)=>b.count-a.count||b.rating-a.rating};
+const cmp=(x,y)=>x===y?0:x-y,SORT={lo:(a,b)=>cmp(price(a),price(b)),top:(a,b)=>b.rating-a.rating||b.count-a.count,rev:(a,b)=>b.count-a.count||b.rating-a.rating};
 const card=g=>`<button type="button" class="mk-card" data-k="${esc(g.key)}"><span class="mk-im">${g.img?`<img src="${esc(g.img)}" alt="" loading="lazy" decoding="async">`:''}</span><span class="mk-bd"><b>${esc(g.partner)}</b><span>${esc(g.title)}</span><span class="mk-rt">${g.rating?`<i aria-hidden="true">★</i> ${g.rating.toFixed(1)} <small>(${g.count} review${g.count===1?'':'s'})</small>`:'<small>New, no reviews yet</small>'}</span><span class="mk-pr">${g.price?`<small>From</small> ${esc(show(g))}`:'Price on request'}</span></span></button>`;
 function draw(){
   chips.innerHTML=[['all','All']].concat(C).map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${esc(c[1])} <small>${gigs.filter(g=>c[0]==='all'||g.cat===c[0]).length}</small></button>`).join('');
