@@ -431,6 +431,10 @@ details.pc[hidden]{display:none}
 .pcf{position:sticky;bottom:-1px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;background:var(--card);border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}.pcf .row{margin:0!important;flex-wrap:nowrap}.pcf .row button{flex:0 0 auto;padding:7px 11px;font-size:.84rem}.pcf .row .up,.pcf .row .dn{padding:7px 9px}.dirtyn{color:var(--gold);font-size:.8rem;font-weight:600}
 .shempty{border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mut)}.shempty b{color:var(--ink)}
 .codx{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}.codpv{margin:8px 0 0;font-size:.82rem;color:var(--acc);font-weight:600}
+.stp{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}.stp button{padding:5px 11px;font-size:.78rem;border-radius:99px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.stp button[aria-current=step]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.sh-three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cr{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}.cr .row{margin:0 0 8px!important}.cr input[type=color]{width:46px;height:38px;padding:2px;flex:none}.cr input[type=text]{flex:1;min-width:0}
+.stkm{overflow-x:auto}.stkm table{border-collapse:collapse}.stkm th,.stkm td{padding:4px 6px;font-size:.8rem;text-align:left}.stkm input{width:74px}.rcp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.rcp img{width:84px;border-radius:8px;border:1px solid var(--line)}
+@media(max-width:560px){.sh-three{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1279,57 +1283,30 @@ let SHOP={items:[]},PAY=null;const openS=new Set();
 const COD0={feeUsd:0.99,fallback:"",dmin:3,dmax:5,area:"Island-wide"};const codX=(m,d)=>({feeUsd:m.feeUsd===undefined||m.feeUsd===""||!isFinite(+m.feeUsd)?d.feeUsd:Math.max(0,+m.feeUsd),fallback:+m.fallback>0?+m.fallback:"",dmin:+m.dmin>0?+m.dmin:d.dmin,dmax:+m.dmax>0?+m.dmax:d.dmax,area:String(m.area||d.area)});
 const payDef=()=>{const m=Object.fromEntries(PMS.map(([k,l,n])=>[k,{on:k==="whatsapp",label:k==="other"?"":l,note:n||""}]));Object.assign(m.cod,COD0);return{wa:"94717505506",info:"",methods:m}};
 const saveKey=(key,value)=>sb.from("site_theme").upsert([{key,value,updated_at:new Date().toISOString()}],{onConflict:"key"});
-const saveShop=()=>(lastSave=Date.now(),saveKey("shop",{cats:SHOP.cats||[],items:SHOP.items.filter(x=>!x._new).map(x=>{const{_new,...r}=x;return r})}));
-async function loadShop(){
-  const r=await sb.from("site_theme").select("key,value").in("key",["shop","payment"]);
-  if(r.error)toast("Could not load products: "+r.error.message,"no");
-  const g=k=>((r.data||[]).find(x=>x.key===k)||{}).value;
-  const s=g("shop");SHOP={cats:Array.isArray(s&&s.cats)?s.cats.map(String).filter(Boolean):[],items:Array.isArray(s&&s.items)?s.items.filter(x=>x&&x.id):[]};
-  const d=payDef(),p=g("payment")||{};PAY={wa:String(p.wa||d.wa),info:String(p.info||""),methods:{}};
-  PMS.forEach(([k])=>{const m=(p.methods||{})[k];PAY.methods[k]=m?{on:!!m.on,label:String(m.label||""),note:String(m.note||""),...(k==="cod"?codX(m,d.methods.cod):{})}:d.methods[k]});
-  buildShop();buildPay();buildCats()}
-let SHDIRTY=false,lastSave=0;
-const STL={in:"In stock",order:"Made to order",out:"Sold out"};
-const lowQ=p=>p.qty!==""&&p.qty!=null&&p.qty>0&&p.qty<=3;
-function shopTools(){let T=$("#shtools");if(T)return T;T=document.createElement("div");T.id="shtools";T.className="shtools";
-  T.innerHTML='<div class="shstats" id="shstats"></div><div class="shfilter"><input type="search" id="sh-q" placeholder="Search by name, category or SKU" aria-label="Search products"><select id="sh-f" aria-label="Filter products"><option value="">All products</option><option value="vis">Visible</option><option value="hid">Hidden</option><option value="out">Sold out</option><option value="low">Low stock</option></select></div>';
-  $("#shoplist").before(T);T.addEventListener("input",shopFilter);T.addEventListener("change",shopFilter);return T}
-function shopFilter(){const k=(($("#sh-q")||{}).value||"").trim().toLowerCase(),f=($("#sh-f")||{}).value||"";
-  $$("#shoplist details.pc").forEach(d=>{const p=d._p;d.hidden=!((!k||(p.title+" "+(p.cat||"")+" "+(p.sku||"")).toLowerCase().includes(k))&&(!f||(f==="vis"?p.show!==false:f==="hid"?p.show===false:f==="out"?p.status==="out":lowQ(p))))})}
-function buildShop(){const L=$("#shoplist");shopTools();L.replaceChildren();
-  const v=SHOP.items.filter(x=>!x._new);$("#shopcount").textContent=v.length+" saved";
-  $("#shstats").innerHTML=[["Products",v.length],["Visible",v.filter(x=>x.show!==false).length],["Hidden",v.filter(x=>x.show===false).length],["Sold out",v.filter(x=>x.status==="out").length],["Low stock",v.filter(lowQ).length]].map(([a,b])=>`<span><b>${b}</b>${a}</span>`).join("");
-  if(!SHOP.items.length)L.innerHTML='<div class="shempty"><b>No products yet</b><p>Add your first product with a photo, a price and delivery options. It appears on the shop the moment you save it.</p></div>';
-  SHOP.items.forEach(p=>L.append(prodCard(p)));shopFilter();SHDIRTY=false}
-$("#shopadd").onclick=()=>{if(!SHOP.items.some(x=>x._new))SHOP.items.push({id:uid(),title:"",price:0,status:"in",cat:"",desc:"",imgs:[],show:true,cod:true,qty:"",_new:true});buildShop();const d=$("#shoplist details:last-child");if(d){d.open=true;d.scrollIntoView({block:"center"})}};
-function prodCard(p){
-  const d=document.createElement("details");d.className="grp pc";d._p=p;d.open=openS.has(p.id)||!!p._new;d.ontoggle=()=>d.open?openS.add(p.id):openS.delete(p.id);
-  const urls=(p.imgs||[]).slice(0,3);while(urls.length<3)urls.push(null);const stage=[null,null,null];
-  const opt=(v,a)=>a.map(([k,l])=>`<option value="${k}"${k===v?" selected":""}>${l}</option>`).join("");
-  const stt=p.status||"in",cmp=+p.compare>+p.price?`<s>${lkr(p.compare)}</s>`:"";
-  d.innerHTML=`<summary class="pcs"><span class="pct">${p.imgs&&p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="">`:"<i></i>"}</span><span class="pcm"><b>${esc(p.title||"New product (not saved yet)")}</b><small>${esc(p.cat||"No category")}${p.sku?" · "+esc(p.sku):""}</small></span><span class="pcp">${p._new?"":lkr(p.price)}${cmp}</span><span class="pcb s-${stt}">${lowQ(p)?"Only "+p.qty+" left":STL[stt]||STL.in}</span>${p._new?"":`<label class="sw" title="Show on the website"><input type="checkbox" class="f-vq" aria-label="Show on the website"${p.show===false?"":" checked"}><span></span></label>`}</summary>
-  <div class="sh-b pcb2">
-   <section class="pf"><h4>Basics</h4><label>Product name<input type="text" class="f-t" maxlength="80" value="${esc(p.title)}"></label>
-    <div class="sh-two"><label>Category<input type="text" class="f-c" list="hk-cats" maxlength="40" value="${esc(p.cat||"")}" placeholder="e.g. Batik"></label><label>Fashion collection<select class="f-g">${opt(p.gender||"",[["","Not fashion"],["women","Women"],["men","Men"],["unisex","Unisex (shows under both)"]])}</select></label></div>
-    <label>Description<textarea class="f-d" maxlength="1500" placeholder="Material, size, who made it, care instructions...">${esc(p.desc||"")}</textarea></label></section>
-   <section class="pf"><h4>Price and stock</h4><div class="sh-two"><label>Price (LKR)<input type="number" class="f-p" min="0" step="0.01" value="${p.price||""}" placeholder="2500"></label><label>Original price (optional)<input type="number" class="f-o" min="0" step="0.01" value="${p.compare||""}" placeholder="Shown crossed out"></label></div>
-    <div class="sh-two"><label>Availability<select class="f-s">${opt(stt,[["in","In stock"],["order","Made to order"],["out","Sold out"]])}</select></label><label>Units in stock (optional)<input type="number" class="f-q" min="0" step="1" value="${p.qty===""||p.qty==null?"":p.qty}" placeholder="Leave empty if not counted"></label></div>
-    <label>SKU (optional)<input type="text" class="f-k" maxlength="40" value="${esc(p.sku||"")}"></label><p class="mut pfn">At 0 units the product shows as sold out. At 5 or fewer, shoppers see "Only N left".</p></section>
-   <section class="pf"><h4>Sizes and colours</h4><div class="sh-two"><label>Sizes (comma separated)<input type="text" class="f-sz" maxlength="120" value="${esc(p.sizes||"")}" placeholder="S, M, L, XL"></label><label>Colours (comma separated)<input type="text" class="f-cl" maxlength="200" value="${esc(p.colors||"")}" placeholder="Indigo, Cream:#f1e8d4, Black"></label></div></section>
-   <section class="pf"><h4>Photos</h4><p class="mut pfn">The first photo is the main one.</p><div class="sh-imgs"></div></section>
-   <section class="pf"><h4>Payment and delivery</h4><label class="sh-cb"><input type="checkbox" class="f-cod"${p.cod===false?"":" checked"}> Allow cash on delivery for this product</label><p class="mut pfn">The cash on delivery fee and delivery time are set once, in the Payment tab.</p>
-    <label class="sh-cb"><input type="checkbox" class="f-v"${p.show===false?"":" checked"}> Show on the website</label></section>
-   <div class="pcf"><span class="dirtyn" hidden>Unsaved changes</span><div class="row"><button type="button" class="save">Save product</button><button type="button" class="ghost dup"${p._new?" hidden":""}>Duplicate</button><button type="button" class="ghost up" aria-label="Move up">↑</button><button type="button" class="ghost dn" aria-label="Move down">↓</button><button type="button" class="ghost rm">Delete</button></div></div>
-   <div class="st" role="status"></div></div>`;
-  const st=$(".st",d),msg=(t,c)=>{st.textContent=t;st.className="st "+(c||"")},box=$(".sh-imgs",d);
-  d.addEventListener("input",()=>{SHDIRTY=true;$(".dirtyn",d).hidden=false});
-  const draw=()=>{box.replaceChildren();[0,1,2].forEach(k=>{
-    const w=document.createElement("div");w.className="sh-pi";const src=stage[k]?stage[k].url:urls[k];
-    w.innerHTML=`<div class="sh-pv">${src?`<img src="${esc(src)}" alt="">`:"No photo"}</div><input type="file" accept="image/*" aria-label="Photo ${k+1}"><button type="button" class="ghost"${src?"":" disabled"}>Remove</button>`;
-    $("input",w).onchange=async e=>{const f=e.target.files[0];if(!f)return;msg("Preparing image...");
-      try{const blob=await toWebp(f);stage[k]={blob,url:URL.createObjectURL(blob)};draw();msg("");SHDIRTY=true;$(".dirtyn",d).hidden=false}catch(x){msg("Could not read that image.","no")}};
-    $("button",w).onclick=()=>{stage[k]=null;urls[k]=null;draw();SHDIRTY=true;$(".dirtyn",d).hidden=false};box.append(w)})};
-  draw();
+const saveShop=()=>(lastSave=Date.now(),saveKey("shop",{cats:SHOP.cats||[],tree:SHOP.tree||TREE0,items:SHOP.items.filter(x=>!x._new).map(x=>{const{_new,...r}=x;return r})}));
+/* Fashion builder helpers: category tree (Department > Collection > Type), 6-photo sets, colour rows */
+const TREE0={"Fashion":{"Women":["T-shirts","Tops","Dresses","Sarongs","Batik shirts","Trousers"],"Men":["T-shirts","Shirts","Sarongs","Shorts","Batik shirts"],"Unisex":["T-shirts","Hoodies","Caps","Beachwear"],"Kids":["T-shirts","Dresses"]},"Art & Crafts":{},"Home & Gifts":{}};
+const GN={Women:"women",Men:"men",Unisex:"unisex",Kids:"kids"};
+const lstCols=s=>String(s||"").split(/[,\n]/).map(x=>x.trim()).filter(Boolean).map(x=>{const[n,h]=x.split(":").map(y=>y.trim());return{n,hx:/^#[0-9a-f]{6}$/i.test(h||"")?h:"#cccccc",imgs:[]}});
+function imgSet(src,n){const u=(src||[]).slice(0,n);while(u.length<n)u.push(null);const st=Array(n).fill(null),box=document.createElement("div");box.className="sh-imgs";
+  const tree=()=>SHOP.tree||(SHOP.tree=clone(TREE0)),c1=$(".f-c1",d),c2=$(".f-c2",d),c3=$(".f-c3",d),sm=$(".stkm",d),crs=$(".crs",d);
+  const fill=()=>{const t=tree();if(path[0]&&!t[path[0]])t[path[0]]={};const l2=path[0]?t[path[0]]:{},l3=path[1]&&l2[path[1]]?l2[path[1]]:[];
+    const set=(el,a,v)=>{el.innerHTML='<option value="">Choose…</option>'+a.map(k=>`<option${k===v?" selected":""}>${esc(k)}</option>`).join("")+'<option value="+">+ Add new…</option>'};
+    set(c1,Object.keys(t),path[0]);set(c2,Array.isArray(l2)?[]:Object.keys(l2),path[1]);set(c3,l3,path[2]);c2.disabled=!path[0];c3.disabled=!path[1];$(".crumb",d).textContent=path.length?"Shoppers will find it under: "+path.join(" › "):"No category chosen yet."};
+  const pick=l=>e=>{let v=e.target.value;if(v==="+"){v=(prompt("New name")||"").trim().replace(/[,|]/g," ").slice(0,40);if(!v){fill();return}const t=tree();if(l===0&&!t[v])t[v]={};if(l===1&&!t[path[0]][v])t[path[0]][v]=[];if(l===2&&!t[path[0]][path[1]].includes(v))t[path[0]][path[1]].push(v)}path=path.slice(0,l);if(v)path[l]=v;fill();SHDIRTY=true;$(".dirtyn",d).hidden=false};
+  c1.onchange=pick(0);c2.onchange=pick(1);c3.onchange=pick(2);fill();
+  const stkm=()=>{const sz=$(".f-sz",d).value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean),cn=CR.length?CR.map(c=>c.n.trim()||"(unnamed)"):[""],cur={},base=p.stk||{};$$("input",sm).forEach(i=>{cur[i.dataset.k]=i.value});
+    if(!sz.length){sm.innerHTML='<p class="mut pfn">Add sizes above to enter stock.</p>';return}
+    sm.innerHTML='<table><tr><th></th>'+sz.map(s=>`<th>${esc(s)}</th>`).join("")+'</tr>'+cn.map(c=>`<tr><th>${esc(c||"All")}</th>`+sz.map(s=>{const k=c+"|"+s,v=k in cur?cur[k]:(base[k]??"");return `<td><input type="number" min="0" step="1" data-k="${esc(k)}" value="${v}" placeholder="–"></td>`}).join("")+"</tr>").join("")+"</table>"};
+  const drawCR=()=>{crs.replaceChildren();CR.forEach((c,i)=>{const w=document.createElement("div");w.className="cr";
+    w.innerHTML=`<div class="row"><input type="color" value="${esc(c.hx)}" aria-label="Colour"><input type="text" maxlength="30" value="${esc(c.n)}" placeholder="Colour name, e.g. Indigo" aria-label="Colour name"><button type="button" class="ghost">Remove colour</button></div>`;
+    const h=$("input[type=color]",w),t=$("input[type=text]",w);h.oninput=()=>{c.hx=h.value};t.oninput=()=>{c.n=t.value.replace(/[,:|]/g," ")};$("button",w).onclick=()=>{CR.splice(i,1);drawCR()};w.append(c.set.box);crs.append(w)});stkm()};
+  $(".cadd",d).onclick=()=>{if(CR.length>=12)return toast("Up to 12 colours.","no");CR.push({n:"",hx:"#cccccc",set:imgSet([],6)});drawCR();SHDIRTY=true;$(".dirtyn",d).hidden=false};
+  $(".gal",d).append(gal.box);drawCR();$(".f-sz",d).addEventListener("input",stkm);$$("[data-sz]",d).forEach(b=>b.onclick=()=>{$(".f-sz",d).value=b.dataset.sz;stkm()});
+  $(".rcb",d).onclick=async()=>{const u=gal.first(),o=$(".rcp",d);o.textContent="";if(!u){o.textContent="Upload a main photo first.";return}if(!CR.length){o.textContent="Add a colour first.";return}
+    for(const c of CR){try{const im=new Image();im.src=await hkRecolor(u,c.hx,+$(".f-rt",d).value||24);im.title=c.n;o.append(im)}catch(x){o.textContent="Could not recolour this photo.";return}}};
+  const go=i=>{S=i;$$(".pf[data-s]",d).forEach(s=>{s.hidden=+s.dataset.s!==i});$$(".stp button",d).forEach((b,j)=>j===i?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current"));$(".bk",d).disabled=!i;$(".nx",d).disabled=i===5;if(i===4)stkm()};
+  $(".stp",d).onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.s)};$(".bk",d).onclick=()=>go(S-1);$(".nx",d).onclick=()=>go(S+1);go(0);
   const q=$(".f-vq",d);if(q)q.onchange=async()=>{p.show=q.checked;const r=await saveShop();if(r.error){p.show=!q.checked;q.checked=p.show;toast("Could not update: "+r.error.message,"no");return}toast(p.show?"Now visible on the shop.":"Hidden from the shop.","ok");buildShop()};
   $(".save",d).onclick=async e=>{const b=e.target;
     const title=$(".f-t",d).value.trim(),pr=parseFloat($(".f-p",d).value),co=$(".f-o",d).value.trim(),qv=$(".f-q",d).value.trim();
@@ -1337,12 +1314,14 @@ function prodCard(p){
     if(!isFinite(pr)||pr<0){msg("Enter a valid price in LKR (0 shows \"Ask for price\").","no");return}
     if(co!==""&&!(parseFloat(co)>pr)){msg("The original price must be higher than the selling price, or leave it empty.","no");return}
     if(qv!==""&&!(/^\d+$/.test(qv))){msg("Units in stock must be a whole number, or leave it empty.","no");return}
+    const nm=CR.map(c=>c.n.trim());if(nm.some(x=>!x)){msg("Give every colour a name.","no");go(3);return}if(new Set(nm.map(x=>x.toLowerCase())).size<nm.length){msg("Two colours have the same name.","no");go(3);return}
+    if(!path.length){msg("Choose a category in step 1.","no");go(0);return}
     const qty=qv===""?"":+qv;b.disabled=true;msg("Saving...");
-    try{const out=[];
-      for(let k=0;k<3;k++){let u=urls[k];
-        if(stage[k]){u=await putBlob(`shop-${p.id}-${Date.now()}-${k}`,stage[k].blob)}
-        if(u)out.push(u)}
-      Object.assign(p,{title,price:Math.round(pr*100)/100,compare:co===""?0:Math.round(parseFloat(co)*100)/100,qty,sku:$(".f-k",d).value.trim(),status:qty===0?"out":$(".f-s",d).value,cat:(c=>{if(c&&!(SHOP.cats=SHOP.cats||[]).includes(c))SHOP.cats.push(c);return c})($(".f-c",d).value.trim()),gender:$(".f-g",d).value,sizes:$(".f-sz",d).value.trim(),colors:$(".f-cl",d).value.trim(),desc:$(".f-d",d).value.trim(),cod:$(".f-cod",d).checked,show:$(".f-v",d).checked,imgs:out});delete p._new;
+    try{const T0=Date.now(),out=await gal.get(`shop-${p.id}-${T0}-g`),cs=[];
+      for(let i=0;i<CR.length;i++)cs.push({n:CR[i].n.trim(),hx:CR[i].hx,imgs:await CR[i].set.get(`shop-${p.id}-${T0}-c${i}`)});
+      const stk={};$$(".stkm input",d).forEach(i=>{if(i.value!=="")stk[i.dataset.k]=Math.max(0,Math.floor(+i.value||0))});
+      const rc=$(".f-rc",d).checked?{on:true,tol:+$(".f-rt",d).value||24}:null;
+      Object.assign(p,{title,price:Math.round(pr*100)/100,compare:co===""?0:Math.round(parseFloat(co)*100)/100,qty,sku:$(".f-k",d).value.trim(),status:qty===0?"out":$(".f-s",d).value,path:path.slice(),cat:path[path.length-1]||"",gender:GN[path[1]]||"",sizes:$(".f-sz",d).value.trim(),colors:cs.map(c=>c.n+":"+c.hx).join(", "),cols:cs,stk,rc,desc:$(".f-d",d).value.trim(),cod:$(".f-cod",d).checked,show:$(".f-v",d).checked,imgs:out.length?out:((cs.find(c=>c.imgs.length)||{imgs:[]}).imgs.slice(0,1))});delete p._new;
       const r=await saveShop();if(r.error)throw r.error;
       openS.add(p.id);buildShop();toast("Saved. The shop shows it now.","ok");$("#reload").click()
     }catch(x){msg("Save failed: "+(x.message||"unknown error")+". Make sure you are signed in as the admin email.","no");b.disabled=false}};
@@ -2095,5 +2074,6 @@ const s=document.getElementById("cq"),b=document.getElementById("pgbar"),p=docum
 if(s&&b&&p&&!p.querySelector(".edbar")){const w=document.createElement("div");w.className="edbar";p.insertBefore(w,s);w.append(s,b)}
 })();
 </script>
+<script src="recolor.js"></script>
 </body>
 </html>

@@ -17,14 +17,20 @@ let items=[],q='',sort='new',cat='',gen='';
 let FX={r:0,t:0};
 const fxGet=()=>(FX.r&&Date.now()-FX.t<60000)?Promise.resolve(FX.r):fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{if(d.result!=='success'||!d.rates||!(+d.rates.LKR>0))throw 0;FX={r:+d.rates.LKR,t:Date.now()};return FX.r});
 const tagOf=p=>ST[p.status]||(p.status==='in'&&p.qty>0&&p.qty<=5?'Only '+p.qty+' left':'');
-const st0=document.createElement('style');st0.textContent='.sp-pr s{opacity:.55;font-weight:400;margin-left:6px;font-size:.85em}.pd-cod{margin:6px 0 0;font-size:.88em;opacity:.85}';document.head.append(st0);
-const GL={men:"Men's",women:"Women's",unisex:'Unisex'};
+const st0=document.createElement('style');st0.textContent='.sp-pr s{opacity:.55;font-weight:400;margin-left:6px;font-size:.85em}.pd-cod{margin:6px 0 0;font-size:.88em;opacity:.85}.pd-sz input:disabled+span{opacity:.35;text-decoration:line-through;cursor:not-allowed}.pd-main img{transition:opacity .2s}';document.head.append(st0);
+const GL={men:"Men's",women:"Women's",unisex:'Unisex',kids:'Kids'};
 const lst=s=>String(s||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean).slice(0,24);
 const HEX={black:'#141414',white:'#f7f4ec',ivory:'#f1e8d4',cream:'#f1e8d4',indigo:'#2b3a67',navy:'#1b2a4a',red:'#a3262a',maroon:'#7b2038',green:'#2f5a45',olive:'#6b6b3a',tan:'#b08d5b',brown:'#6b4a32',beige:'#d8c7a3',grey:'#8a8a86',gray:'#8a8a86',blue:'#2f5f8f',teal:'#0b6b6f',yellow:'#e0b53a',mustard:'#c79a2b',pink:'#d98ba0',orange:'#d9722e',gold:'#c2a15a'};
 const col=s=>{const [n,h]=s.split(':').map(x=>x.trim());return{n,hx:/^#[0-9a-f]{3,8}$/i.test(h||'')?h:(HEX[n.toLowerCase()]||'')}};
 
-const fromAdmin=x=>({id:'a-'+x.id,title:String(x.title||''),description:String(x.desc||''),price_cents:Math.round((+x.price||0)*100),
+const fromAdmin0=x=>({id:'a-'+x.id,title:String(x.title||''),description:String(x.desc||''),price_cents:Math.round((+x.price||0)*100),
   image_url:(x.imgs||[])[0]||'',imgs:(x.imgs||[]).slice(0,3),by:'HIRIKETIYO',cat:String(x.cat||''),status:(x.qty===0||x.qty==='0')?'out':(ST[x.status]!==undefined?x.status:'in'),src:'admin',cod:x.cod!==false,compare:Math.round((+x.compare||0)*100),qty:x.qty===''||x.qty==null||!isFinite(+x.qty)?null:Math.max(0,Math.floor(+x.qty)),gender:GL[x.gender]?x.gender:'',sizes:lst(x.sizes),colors:lst(x.colors).map(col)});
+const fromAdmin=x=>{const p=fromAdmin0(x);p.imgs=(x.imgs||[]).slice(0,6);p.cimgs={};
+  if(x.cols&&x.cols.length){p.colors=x.cols.map(c=>({n:c.n,hx:c.hx||''}));x.cols.forEach(c=>{p.cimgs[c.n]=(c.imgs||[]).slice(0,6)})}
+  p.stk=x.stk&&Object.keys(x.stk).length?x.stk:null;p.rc=x.rc&&x.rc.on?x.rc:null;
+  if(x.path&&x.path.length)p.cats=x.path.filter(Boolean);
+  if(p.stk){const t=Object.values(p.stk).reduce((a,b)=>a+(+b||0),0);p.qty=t;if(t===0)p.status='out'}
+  return p};
 const fromListing=l=>({id:'l-'+l.id,title:l.title,description:l.description||'',price_cents:l.price_cents,image_url:l.image_url||'',imgs:l.image_url?[l.image_url]:[],
   by:(l.partners&&l.partners.name)||'HIRIKETIYO',cat:'',status:'in',src:'listing',raw:l,gender:'',sizes:[],colors:[]});
 const fromV2=(x,cm)=>{const vs=(x.shop_variants||[]).map(v=>({id:v.id,sku:v.sku,size:v.size||'',color:v.color_name||'',hex:v.color_hex||'',price:v.price_cents==null?x.price_cents:v.price_cents,stock:v.stock}));
@@ -64,7 +70,7 @@ window.hkProducts=loadAll();
 if(!app)return;
 const empty=app.querySelector('.empty');
 const bar=document.createElement('div');bar.className='shop-bar';bar.hidden=true;
-bar.innerHTML='<div class="shop-gen" id="shop-g" role="group" aria-label="Collection" hidden><button type="button" data-g="" aria-pressed="true">All</button><button type="button" data-g="women" aria-pressed="false">Women</button><button type="button" data-g="men" aria-pressed="false">Men</button></div><input type="search" id="shop-q" placeholder="Search products" aria-label="Search products" maxlength="60" autocomplete="off">'+
+bar.innerHTML='<div class="shop-gen" id="shop-g" role="group" aria-label="Collection" hidden><button type="button" data-g="" aria-pressed="true">All</button><button type="button" data-g="women" aria-pressed="false">Women</button><button type="button" data-g="men" aria-pressed="false">Men</button><button type="button" data-g="kids" aria-pressed="false">Kids</button></div><input type="search" id="shop-q" placeholder="Search products" aria-label="Search products" maxlength="60" autocomplete="off">'+
   '<select id="shop-k" aria-label="Category" hidden><option value="">All categories</option></select>'+
   '<select id="shop-s" aria-label="Sort products"><option value="new">Our order</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name: A to Z</option></select>'+
   '<span class="shop-n" id="shop-c" aria-live="polite"></span>';
@@ -89,6 +95,13 @@ function view(){
 
 /* product detail dialog */
 const dlg=document.createElement('dialog');dlg.id='pd';dlg.setAttribute('aria-labelledby','pd-t');document.body.append(dlg);
+const thumbsOf=a=>a.length>1?'<div class="pd-th">'+a.map((u,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"${i?'':' aria-current="true"'}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')+'</div>':'';
+/* gallery follows the chosen colour: its own photos, else the main photo auto-recoloured, else the general photos */
+const setG=l=>{dlg._g=l;const b=dlg.querySelector('.pd-im');if(b)b.innerHTML='<div class="pd-main">'+(l[0]?`<img src="${esc(l[0])}" alt="" decoding="async">`:PH)+'</div>'+thumbsOf(l)};
+const chosen=()=>(dlg.querySelector('input[name=pd-c]:checked')||{}).value||'';
+const swap=async(p,n)=>{const ci=p.cimgs&&p.cimgs[n]||[];if(ci.length)return setG(ci);const c=p.colors.find(x=>x.n===n);
+  if(p.rc&&c&&c.hx&&p.imgs[0]&&window.hkRecolor){try{const u=await window.hkRecolor(p.imgs[0],c.hx,p.rc.tol);if(chosen()===n)setG([u])}catch(e){setG(p.imgs)}}else setG(p.imgs)};
+const syncSz=p=>{if(!p.stk)return;const c=chosen(),need=p.colors.length>0;dlg.querySelectorAll('input[name=pd-z]').forEach(i=>{const n=+p.stk[(need?c:'')+'|'+i.value],off=(!need||!!c)&&n<=0;i.disabled=off;if(off&&i.checked)i.checked=false})};
 function open(id){
   const p=items.find(x=>x.id===String(id));if(!p)return;
   if(p.src==='v2'){window.hkShopV2&&window.hkShopV2.open(p);return}
@@ -97,7 +110,7 @@ function open(id){
   const dl=m=>(m.area||'Island-wide')+' delivery'+(m.dmin&&m.dmax?' in '+(m.dmin===m.dmax?m.dmin:m.dmin+' to '+m.dmax)+' working days':'');
   const det=m=>(m.note?m.note+' ':'')+(m.k==='cod'?dl(m)+'.'+(m.feeUsd>0?" Cash on delivery adds a fee of USD "+m.feeUsd.toFixed(2)+" per order, charged in LKR at the day's exchange rate.":''):'');
   const im=p.imgs.length?p.imgs:[''];
-  const thumbs=im.length>1?'<div class="pd-th">'+im.map((u,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"${i?'':' aria-current="true"'}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')+'</div>':'';
+  const thumbs=thumbsOf(im);
   let h='<button type="button" class="pd-x" aria-label="Close">\u2715</button><div class="pd-g"><div class="pd-im"><div class="pd-main">'+(im[0]?`<img src="${esc(im[0])}" alt="${esc(p.title)}" decoding="async">`:PH)+'</div>'+thumbs+'</div><div class="pd-tx">'+
     `<p class="pd-by">${esc((p.gender?GL[p.gender]+' ':'')+(p.cat||p.by))}</p><h3 id="pd-t">${esc(p.title)}</h3><p class="pd-pr">${price(p)}${ST[p.status]?` <span class="pd-badge">${ST[p.status]}</span>`:''}</p>`+
     (p.description?`<p class="pd-ds">${esc(p.description)}</p>`:'');
@@ -116,7 +129,7 @@ function open(id){
   if(!adm)h+='<p class="note">Service fee and total are shown at checkout.</p>';
   h+='<div class="pd-act">'+(out?'<button type="button" class="btn" disabled>Sold out</button>':adm?'<button type="button" class="btn pd-buy" data-order="1">'+(pay.methods.some(m=>m.k==='whatsapp')||!pay.methods.length?'Order on WhatsApp':'Send order by email')+'</button>':`<button type="button" class="btn pd-buy" data-buy="${esc(p.id)}">Buy now</button>`)+
     `<a class="btn" href="https://wa.me/${pay.wa}?text=${encodeURIComponent('Hi HIRIKETIYO, I have a question about: '+p.title)}" target="_blank" rel="noopener">Ask a question</a></div></div></div>`;
-  dlg.innerHTML=h;dlg.dataset.id=p.id;
+  dlg.innerHTML=h;dlg.dataset.id=p.id;dlg._g=im;syncSz(p);
   const qe=dlg.querySelector('#pd-q'),me=dlg.querySelector('#pd-m'),te=dlg.querySelector('#pd-t2');
   const qty=()=>Math.min(20,Math.max(1,parseInt(qe&&qe.value,10)||1));
   const cur=()=>me?pm.find(m=>m.label===me.value):(pm.length===1?pm[0]:null);
@@ -143,12 +156,12 @@ function open(id){
   };
   dlg.showModal();
 }
-dlg.addEventListener('change',e=>{if(e.target.name==='pd-c'){const n=dlg.querySelector('#pd-cn');if(n)n.textContent=e.target.value}const er=dlg.querySelector('#pd-e');if(er)er.hidden=true});
+dlg.addEventListener('change',e=>{const p0=items.find(x=>x.id===dlg.dataset.id);if(e.target.name==='pd-c'){const n=dlg.querySelector('#pd-cn');if(n)n.textContent=e.target.value;if(p0&&p0.src==='admin')swap(p0,e.target.value)}if(p0&&p0.src==='admin')syncSz(p0);const er=dlg.querySelector('#pd-e');if(er)er.hidden=true});
 dlg.addEventListener('click',e=>{
   if(e.target===dlg||e.target.closest('.pd-x')){dlg.close();return}
   const t=e.target.closest('.pd-th button');
   if(t){const p=items.find(x=>x.id===dlg.dataset.id);if(!p)return;
-    dlg.querySelector('.pd-main').innerHTML=`<img src="${esc(p.imgs[+t.dataset.i])}" alt="${esc(p.title)}" decoding="async">`;
+    dlg.querySelector('.pd-main').innerHTML=`<img src="${esc((dlg._g||p.imgs)[+t.dataset.i])}" alt="${esc(p.title)}" decoding="async">`;
     dlg.querySelectorAll('.pd-th button').forEach(b=>b.removeAttribute('aria-current'));t.setAttribute('aria-current','true');return}
   if(e.target.closest('[data-order]')){dlg._order&&dlg._order();return}
   const b=e.target.closest('[data-buy]');if(!b)return;
